@@ -50,3 +50,22 @@ test("mobile navigation and download",async({page})=>{
   await page.getByRole("button",{name:"Close dialog"}).click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+for (const width of [320, 393, 1440]) {
+  test(`shared product navigation and theme at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width,height:900});
+    for (const route of ["index","dashboard","incident","manifests","demo"]) {
+      await page.goto(`http://127.0.0.1:8080/${route}.html`);
+      const nav = page.getByRole("navigation",{name:"Product navigation",exact:true});
+      await expect(nav.getByRole("link")).toHaveCount(4);
+      await expect(nav.getByRole("link",{name:/Open dashboard/})).toBeVisible();
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mint").trim())).toBe("#6af2b8");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    await page.goto("http://127.0.0.1:8080/index.html");
+    await page.getByRole("link",{name:"Open the dashboard",exact:true}).click();
+    await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
+    await page.getByRole("link",{name:"YAML examples",exact:true}).click();
+    await expect(page.locator("pre")).toHaveCount(3);
+  });
+}
