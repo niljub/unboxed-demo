@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unboxed — Incident replay walkthrough</title><link rel="stylesheet" href="./site.css"><style>
+.walk{max-width:1000px;margin:auto;padding:30px 20px 70px}.walk h1{font-size:clamp(35px,6vw,65px);margin:14px 0}.sim{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin-top:25px}.panel{border:1px solid #354354;background:#111b26;border-radius:12px;padding:20px;min-width:0}.panel label{display:block;color:#a6b8c5;margin:12px 0 5px}.panel input,.panel select,.panel button{font:inherit;color:inherit;background:#0b1118;border:1px solid #435365;padding:10px;border-radius:6px;max-width:100%}.panel select,.panel input{width:100%}.panel button{margin:8px 5px 0 0;cursor:pointer}.panel button:disabled{opacity:.4;cursor:default}.panel pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px;background:#090f15;padding:15px;border-radius:7px}.panel li{margin:7px 0;color:#a6b8c5}.status{color:#7be1b6;font-size:22px;font-weight:700}.panel h2{font-size:22px}.panel h3{font-size:15px;margin-top:20px}@media(max-width:700px){.sim{grid-template-columns:1fr}}
+</style></head><body><main class="walk"><p><a href="./index.html">← Unboxed</a></p><p class="kicker">BROWSER SIMULATION / NO REAL EXECUTION</p><h1>Reproduce an incident.</h1><p>Experience the developer/operator workflow with a fictional order-processing application. The same synthetic fixture is used by the local Podman pilot. Nothing is sent to a server.</p><div class="sim"><section class="panel"><h2>Request</h2><label for="role">Act as</label><select id="role"><option>developer</option><option>operator</option><option>observer</option></select><label for="template">Template</label><select id="template"><option>incident-replay</option><option>quick-replay</option></select><label for="mode">Implementation</label><select id="mode"><option>baseline</option><option>patched</option></select><label for="ticket">Ticket</label><input id="ticket" value="INC-1234"><button id="submit">Request run</button><button id="reset">Reset</button><p id="feedback" aria-live="polite"></p><p>Try baseline, switch to operator and approve, then request patched as developer. The expected total is 40.</p></section><section class="panel"><h2>Run evidence</h2><p id="status" class="status">No run</p><p id="meta"></p><button id="approve" disabled>Approve</button><button id="cancel" disabled>Cancel</button><h3>Output</h3><pre id="logs">Awaiting a request.</pre><h3>Audit timeline</h3><ol id="audit"></ol><p><a href="./manifests.html">Explore YAML examples →</a></p></section></div></main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+let run=null,timer=null,seq=0;
+function event(actor,action){run.audit.push(actor+" · "+action);}
+function view(){
+ const role=$("role").value,visible=run&&(role==="operator"||role===run.owner);
+ $("submit").disabled=role==="observer"||Boolean(run&&["running","queued","pending_approval"].includes(run.state));
+ $("approve").disabled=!(visible&&role==="operator"&&role!==run.owner&&run.state==="pending_approval");
+ $("cancel").disabled=!(visible&&["running","queued","pending_approval"].includes(run.state));
+ $("status").textContent=visible?run.state:run?"No run visible to this role":"No run";
+ $("meta").textContent=visible?run.id+" · "+run.template+" · "+run.mode+" · "+(run.ticket||"no ticket"):"";
+ $("logs").textContent=visible?run.logs.join("\n")||"No execution output yet.":"Awaiting a visible run.";
+ $("audit").replaceChildren(...(visible?run.audit.map(x=>{const li=document.createElement("li");li.textContent=x;return li;}):[]));
+}
+function execute(){
+ run.state="running";event("system","running");view();
+ const steps=run.mode==="baseline"?["Fixture loaded: 4 events","INCIDENT REPRODUCED: null amount cannot be aggregated"]:["Fixture loaded: 4 events","Null amount normalized to zero: A-101","Duplicate ignored: A-100","Computed total: 40; expected total: 40","Regression passed"];
+ let index=0;
+ timer=setInterval(()=>{run.logs.push(steps[index++]);if(index===steps.length){clearInterval(timer);timer=null;run.state=run.mode==="baseline"?"failed":"succeeded";event("system",run.state);event("system","cleanup_cleaned");run.logs.push("Exit code: "+(run.mode==="baseline"?1:0)+" · cleanup: cleaned");}view();},550);
+}
+$("submit").onclick=()=>{
+ const owner=$("role").value,template=$("template").value,ticket=$("ticket").value.trim();
+ if(owner==="observer")return;
+ if(template==="incident-replay"&&!ticket){$("feedback").textContent="A ticket is required.";return;}
+ run={id:"demo-"+(++seq),owner,template,ticket,mode:$("mode").value,state:template==="incident-replay"?"pending_approval":"queued",audit:[],logs:[]};event(owner,"requested");event("system",run.state);
+ $("feedback").textContent=run.state==="pending_approval"?"Switch to a different operator identity to approve.":"Run accepted.";
+ if(run.state==="queued")execute();view();
+};
+$("approve").onclick=()=>{if(!run||$("role").value!=="operator"||run.owner==="operator"||run.state!=="pending_approval")return;event("operator","approved");event("system","queued");$("feedback").textContent="Approved.";execute();};
+$("cancel").onclick=()=>{if(!run)return;clearInterval(timer);timer=null;event($("role").value,"cancel_requested");run.state="cancelled";event("system","cancelled");view();};
+$("reset").onclick=()=>{clearInterval(timer);timer=null;run=null;seq=0;$("role").value="developer";$("feedback").textContent="";view();};
+$("role").onchange=view;view();
+</script></body></html>
