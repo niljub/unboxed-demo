@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -12,8 +12,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock @playwright/test@1.51.1
-      - run: npx playwright install --with-deps chromium
       - run: node --check dashboard.js
+      - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8080 > /tmp/unboxed-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/dashboard.html >/dev/null && break; sleep 1; done
           npx playwright test dashboard.spec.cjs --workers=1
