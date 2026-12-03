@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unboxed manifest examples</title><link rel="stylesheet" href="./site.css"></head><body><main class="wrap section"><p><a href="./index.html">← Unboxed</a></p><p class="kicker">CONFIGURATION AS CODE</p><h1>Define the boundaries.</h1><p>Fictional examples from the v1alpha1 local policy planner. No real workloads or data are provisioned.</p><h2>Run template</h2><pre style="overflow:auto;padding:1rem;border:1px solid #536070;border-radius:8px">apiVersion: unboxed.io/v1alpha1
+kind: RunTemplate
+metadata:
+  name: incident-replay
+spec:
+  image: registry.example.invalid/unboxed/diagnostics@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  command: ["/opt/tests/replay"]
+  dataset: masked-orders
+  runner: dedicated-podman
+  network: none
+  resources:
+    cpuMillis: 2000
+    memoryMiB: 4096
+    timeoutSeconds: 900
+  parameters:
+    mode: [validate, replay]
+  ticketRequired: true</pre><h2>Approval rule</h2><pre style="overflow:auto;padding:1rem;border:1px solid #536070;border-radius:8px">apiVersion: unboxed.io/v1alpha1
+kind: Policy
+metadata:
+  name: masked-approval
+spec:
+  effect: requireApproval
+  match:
+    classifications: [masked]
+  approverGroups: [data-owners, operators]</pre><p>Explicit denial wins. No matching allow means denial. An approval requirement is not an independent allow.</p><h2>Dataset</h2><pre style="overflow:auto;padding:1rem;border:1px solid #536070;border-radius:8px">apiVersion: unboxed.io/v1alpha1
+kind: Dataset
+metadata:
+  name: masked-orders
+spec:
+  classification: masked
+  snapshotId: masked-orders-example-001
+  access: readOnly</pre><p><a href="./demo.html">Try the simulated run workflow →</a></p></main></body></html>
