@@ -64,8 +64,8 @@
       <p class="kicker">THE WORKFLOW</p>
       <h2 id="workflow-title">One run, three steps.</h2>
       <div class="cards">
-        <article class="card"><span class="num">01 / APPROVE</span><h3>Define the environment</h3><p>Ops sets the image, repository, command, resource limits and network policy in an approved template.</p></article>
-        <article class="card"><span class="num">02 / LAUNCH</span><h3>Test your branch</h3><p>Choose an approved template and, where allowed, a Git branch. Unboxed records the resolved commit and starts a short-lived rootless Podman run.</p></article>
+        <article class="card"><span class="num">01 / APPROVE</span><h3>Define the environment</h3><p>Ops sets the image, command, dataset, resource limits and network policy in an approved template.</p></article>
+        <article class="card"><span class="num">02 / LAUNCH</span><h3>Request a replay</h3><p>Choose an approved template and parameter values. The local pilot records the resolved image and policy decision, and queues a short-lived rootless Podman run after any required approval.</p></article>
         <article class="card"><span class="num">03 / REVIEW</span><h3>See what happened</h3><p>Follow live logs, see the exit code or cancel a run. Operators can review run activity in the local audit log.</p></article>
       </div>
     </section>
@@ -73,14 +73,14 @@
       <div class="wrap trust-inner">
         <div><p class="kicker">THE TRUST MODEL</p><h2 id="trust-title">Self-service, with boundaries.</h2><p class="trust-intro">The operator controls where workloads run and what they can reach. The browser demo is simulated. The platform is in early development; production execution, identity verification and data isolation require further implementation and testing.</p></div>
         <dl class="roles">
-          <div><dt>Operator</dt><dd>All runs, custom YAML, and audit history.</dd></div>
-          <div><dt>Developer</dt><dd>Approved templates and their own runs and logs.</dd></div>
-          <div><dt>Viewer</dt><dd>Run status and metadata, not logs or controls.</dd></div>
+          <div><dt>Operator</dt><dd>Review and independently approve eligible runs, manage the protected catalog on the host.</dd></div>
+          <div><dt>Developer</dt><dd>Request approved templates and inspect their own runs and logs.</dd></div>
+          <div><dt>Viewer</dt><dd>Cannot launch runs; no access to other users' run evidence in the local pilot.</dd></div>
         </dl>
       </div>
     </section>
     <section class="wrap final" aria-labelledby="final-title">
-      <div><p class="kicker">TRY IT IN YOUR BROWSER</p><h2 id="final-title">Launch a sample run.</h2><p>Switch roles and watch what changes. Everything is simulated in this tab.</p></div>
+      <div><p class="kicker">TRY IT IN YOUR BROWSER</p><h2 id="final-title">Launch a sample run.</h2><p>Reproduce a synthetic incident, switch roles for independent approval, then verify the fix. Everything is simulated in this tab.</p></div>
       <a class="button primary" href="./demo.html">Open demo <span aria-hidden="true">→</span></a>
     </section>
   </main>
