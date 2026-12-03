@@ -42,7 +42,8 @@ test("dashboard replay, independent approval and role restrictions",async({page}
 test("mobile navigation and download",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("http://127.0.0.1:8080/dashboard.html");
-  await page.locator("[data-page=templates]").click();
+  await page.getByRole("button",{name:"More",exact:true}).click();
+  await page.getByRole("button",{name:"Run templates",exact:true}).click();
   await page.getByRole("button",{name:"View YAML"}).first().click();
   const promise=page.waitForEvent("download");
   await page.getByRole("button",{name:"Download YAML"}).click();
@@ -57,15 +58,45 @@ for (const width of [320, 393, 1440]) {
     for (const route of ["index","dashboard","incident","manifests","demo"]) {
       await page.goto(`http://127.0.0.1:8080/${route}.html`);
       const nav = page.getByRole("navigation",{name:"Product navigation",exact:true});
-      await expect(nav.getByRole("link")).toHaveCount(4);
-      await expect(nav.getByRole("link",{name:/Open dashboard/})).toBeVisible();
+      if (route==="dashboard" && width<=680) {
+        await expect(page.getByRole("navigation",{name:"Workspace",exact:true})).toBeVisible();
+        await expect(nav).toBeHidden();
+      } else {
+        await expect(nav.getByRole("link")).toHaveCount(4);
+        await expect(nav.getByRole("link",{name:/Open dashboard/})).toBeVisible();
+      }
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mint").trim())).toBe("#6af2b8");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     await page.goto("http://127.0.0.1:8080/index.html");
     await page.getByRole("link",{name:"Open the dashboard",exact:true}).click();
     await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
+    if(width<=680) await page.getByRole("button",{name:"More",exact:true}).click();
     await page.getByRole("link",{name:"YAML examples",exact:true}).click();
     await expect(page.locator("pre")).toHaveCount(3);
   });
 }
+
+test("phone approval flow keeps the bottom navigation and logs usable",async({page})=>{
+  await page.setViewportSize({width:360,height:720});
+  await page.goto("http://127.0.0.1:8080/dashboard.html");
+  const nav=page.getByRole("navigation",{name:"Workspace",exact:true});
+  await nav.getByRole("button",{name:"More",exact:true}).click();
+  await expect(page.locator("#more-nav")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#more-nav")).toBeHidden();
+  await expect(nav.getByRole("button",{name:"More",exact:true})).toBeFocused();
+  await page.getByRole("button",{name:"+ New run",exact:true}).click();
+  await page.locator("#new-template").selectOption("incident-replay");
+  await page.locator("#new-ticket").fill("INC-1234");
+  await page.getByRole("button",{name:"Submit request",exact:true}).click();
+  await page.locator("#role").selectOption("operator");
+  await nav.getByRole("button",{name:/Approvals/}).click();
+  const request=page.getByRole("row").filter({hasText:"UBX-046"});
+  await expect(request).toContainText("INC-1234");
+  await request.getByRole("button",{name:"Review",exact:true}).click();
+  await page.getByRole("button",{name:"Approve",exact:true}).click();
+  await expect(page.locator("#log-output")).toContainText("INCIDENT REPRODUCED",{timeout:10000});
+  expect(await nav.evaluate(n=>getComputedStyle(n).position)).toBe("fixed");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});

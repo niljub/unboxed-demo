@@ -74,3 +74,19 @@ a:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
 #use-cases .caption{margin-block:12px}
 
 @media(max-width:610px){.hero-preview::before{inset-inline:-14px}}
+
+/* Bring the phone-sized hero's main action and preview into the first screen. */
+@media(max-width:610px){
+  .hero{padding-block:29px 28px;gap:22px}
+  .hero h1{margin-block:13px 15px}
+  .hero .lede{font-size:16px;line-height:1.48}
+  .hero .actions{margin-block:19px 10px;gap:8px}
+  .hero .actions .primary{flex:1 1 100%;min-height:49px}
+  .hero .actions .secondary{min-height:44px;justify-content:flex-start;padding-inline:0;border-color:transparent;color:var(--muted)}
+  .hero .actions .secondary:hover{color:var(--mint);background:none}
+  .hero .console-body{padding:12px}
+  .hero .run-meta dd{overflow-wrap:anywhere}
+  .doc .example{padding:16px}
+  .doc select,.doc input{font-size:16px}
+  .doc button{min-height:44px}
+}
