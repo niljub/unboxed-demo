@@ -25,9 +25,9 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="kicker"><span class="pulse" aria-hidden="true"></span> SELF-HOSTED TEST RUNNER</p>
+        <p class="kicker"><span class="pulse" aria-hidden="true"></span> GOVERNED SELF-SERVICE EXECUTION</p>
         <h1 id="headline">Run the test.<br><em>Skip the SSH.</em></h1>
-        <p class="lede">Give developers self-service test runs without handing out shell access. Ops defines the environment. Developers pick the branch, launch an approved run, and follow the logs.</p>
+        <p class="lede">For application operations and platform teams: give developers repeatable test and diagnostic workflows without unrestricted infrastructure access. Operators define the approved workload, dataset and execution boundaries.</p>
         <div class="actions">
           <a class="button primary" href="./demo.html">Try the interactive demo <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
@@ -57,7 +57,7 @@
     </section>
     <div class="strip">
       <div class="wrap strip-inner" aria-label="Technology">
-        <span><b>01</b> Rootless Podman</span><span><b>02</b> YAML policies</span><span><b>03</b> Live logs over SSE</span><span><b>04</b> Local SQLite</span>
+        <span><b>01</b> Approved workloads</span><span><b>02</b> YAML policies</span><span><b>03</b> Controlled datasets</span><span><b>04</b> Auditable decisions</span>
       </div>
     </div>
     <section class="wrap section" id="workflow" aria-labelledby="workflow-title">
@@ -69,9 +69,9 @@
         <article class="card"><span class="num">03 / REVIEW</span><h3>See what happened</h3><p>Follow live logs, see the exit code or cancel a run. Operators can review run activity in the local audit log.</p></article>
       </div>
     </section>
-    <section class="trust" id="boundaries" aria-labelledby="trust-title">
+    <section class="wrap section" id="use-cases"><p class="kicker">WHO IT IS FOR</p><h2>Built for stateful enterprise applications.</h2><div class="cards"><article class="card"><h3>Incident reproduction</h3><p>Replay a sanitized fixture without handing out production credentials.</p></article><article class="card"><h3>Migration rehearsal</h3><p>Validate a schema change against a disposable database clone.</p></article><article class="card"><h3>Batch replay</h3><p>Reprocess sample events without writing to production systems.</p></article></div><p class="caption">Target use cases, not yet implemented production capabilities.</p><p><a href="./manifests.html">Explore example YAML definitions →</a></p></section><section class="trust" id="boundaries" aria-labelledby="trust-title">
       <div class="wrap trust-inner">
-        <div><p class="kicker">THE TRUST MODEL</p><h2 id="trust-title">Self-service, with boundaries.</h2><p class="trust-intro">The operator controls where workloads run and what they can reach. The current version is built for a dedicated Linux host and trusted users, not for untrusted multi-tenant workloads or production data.</p></div>
+        <div><p class="kicker">THE TRUST MODEL</p><h2 id="trust-title">Self-service, with boundaries.</h2><p class="trust-intro">The operator controls where workloads run and what they can reach. The browser demo is simulated. The platform is in early development; production execution, identity verification and data isolation require further implementation and testing.</p></div>
         <dl class="roles">
           <div><dt>Operator</dt><dd>All runs, custom YAML, and audit history.</dd></div>
           <div><dt>Developer</dt><dd>Approved templates and their own runs and logs.</dd></div>
