@@ -3,7 +3,7 @@ test("dashboard replay, independent approval and role restrictions",async({page}
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("http://127.0.0.1:8080/dashboard.html");
   await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
-  await page.getByRole("button",{name:"Run templates",exact:false}).click();
+  await page.locator("[data-page=templates]").click();
   await expect(page.getByRole("heading",{name:"Run templates",exact:true})).toBeVisible();
   await page.getByRole("button",{name:"View YAML"}).first().click();
   await expect(page.locator("#yaml-content")).toContainText("kind: RunTemplate");
@@ -20,7 +20,7 @@ test("dashboard replay, independent approval and role restrictions",async({page}
   await expect(page.locator("#log-output")).toContainText("INCIDENT REPRODUCED",{timeout:10000});
   await expect(page.locator("#log-output")).toContainText("cleanup: cleaned");
   await page.locator("#role").selectOption("developer");
-  await page.getByRole("button",{name:"Runs",exact:true}).click();
+  await page.locator("[data-page=runs]").click();
   await page.getByRole("button",{name:"+ New run"}).click();
   await page.locator("#new-mode").selectOption("patched");
   await page.getByRole("button",{name:"Submit request"}).click();
@@ -33,8 +33,8 @@ test("dashboard replay, independent approval and role restrictions",async({page}
   await page.locator("#search").fill("INC-1234");
   await expect(page.getByRole("button",{name:"UBX-046"})).toBeVisible();
   await expect(page.getByRole("button",{name:"UBX-047"})).toHaveCount(0);
-  for(const name of ["Datasets","Policies","Runners","Audit trail","Approvals"]){
-    await page.getByRole("button",{name,exact:name!=="Approvals"}).click();
+  for(const [id,name] of [["datasets","Datasets"],["policies","Policies"],["runners","Runners"],["audit","Audit trail"],["approvals","Approvals"]]){
+    await page.locator("[data-page="+id+"]").click();
     await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -42,7 +42,7 @@ test("dashboard replay, independent approval and role restrictions",async({page}
 test("mobile navigation and download",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("http://127.0.0.1:8080/dashboard.html");
-  await page.getByRole("button",{name:"Run templates",exact:false}).click();
+  await page.locator("[data-page=templates]").click();
   await page.getByRole("button",{name:"View YAML"}).first().click();
   const promise=page.waitForEvent("download");
   await page.getByRole("button",{name:"Download YAML"}).click();
