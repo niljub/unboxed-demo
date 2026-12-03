@@ -1,2 +1,27 @@
-# unboxed-demo
-Unboxed landing page and browser-only interactive demo.
+# Unboxed Pages
+Public-facing Unboxed landing page and browser-only demonstration. The demo
+uses fictional data. It requires no sign-in, secrets, network calls, Go server,
+or Podman. No real workloads run here. The private platform source is not
+included in this publication directory.
+
+## Preview
+Open `index.html` in a browser to view the landing page. Or run
+`python3 -m http.server 8080` from this directory and open
+`http://localhost:8080/`. To try the workflow, open the demo, select an
+approved template, launch a sample run, and then switch between Developer,
+Operator, and Viewer.
+
+## Publish on GitHub Pages
+1. Create a separate **public website-only** repository, e.g.
+   `unboxed-demo`. GitHub Free supports Pages for public repositories.
+   Do not make the private Unboxed platform repository public for this.
+2. Commit the contents of this folder (including `.nojekyll`) to the root
+   of its `main` branch. Do not copy the backend repository, Git bundle,
+   operations configs, or credentials into the Pages repository.
+3. In the new repo, go to **Settings → Pages → Build and deployment**.
+   Choose **Deploy from a branch**, select **main** and **/(root)**,
+   then **Save**.
+4. After the Pages deployment finishes, open the URL shown in **Settings →
+   Pages** and verify the link from the landing page to the demo.
+
+Official instructions: [Configure a GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

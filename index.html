@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Unboxed lets developers run approved test workloads without shell access to the runner. Try the interactive browser demo.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+  <title>Unboxed — Self-hosted test runs</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./index.html"><img src="./mark.svg" width="31" height="31" alt="">unboxed<span class="brand-dot">.</span></a>
+      <nav aria-label="Primary">
+        <a href="#workflow" class="nav-secondary">Workflow</a>
+        <a href="#boundaries" class="nav-secondary">Trust model</a>
+        <a href="./demo.html" class="nav-demo">Open demo <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="kicker"><span class="pulse" aria-hidden="true"></span> SELF-HOSTED TEST RUNNER</p>
+        <h1 id="headline">Run the test.<br><em>Skip the SSH.</em></h1>
+        <p class="lede">Give developers self-service test runs without handing out shell access. Ops defines the environment. Developers pick the branch, launch an approved run, and follow the logs.</p>
+        <div class="actions">
+          <a class="button primary" href="./demo.html">Try the interactive demo <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="caption">No sign-in. Sample data only. No code runs from this site.</p>
+      </div>
+      <div class="hero-preview" aria-label="Illustration of a completed sample test run">
+        <div class="console">
+          <div class="console-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><b>UNBOXED / RUN DETAIL</b><span>EXAMPLE</span></div>
+          <div class="console-body">
+            <div class="console-title"><div><p>RUN UBX-042</p><h2>API regression</h2></div><span class="pass"><i aria-hidden="true"></i> Succeeded</span></div>
+            <dl class="run-meta">
+              <div><dt>BRANCH</dt><dd>feature/pagination</dd></div>
+              <div><dt>COMMIT</dt><dd>e8f4c10</dd></div>
+              <div><dt>NETWORK</dt><dd>none</dd></div>
+            </dl>
+            <div class="terminal" role="presentation">
+              <div><span>01</span> Policy checked <strong>✓</strong></div>
+              <div><span>02</span> Read-only source mounted <strong>✓</strong></div>
+              <div><span>03</span> 24 tests passed <strong>✓</strong></div>
+              <div><span>04</span> Container removed <strong>✓</strong></div>
+            </div>
+          </div>
+        </div>
+        <p class="console-caption"><span>FIG. 01</span> &nbsp; A run from branch to result</p>
+      </div>
+    </section>
+    <div class="strip">
+      <div class="wrap strip-inner" aria-label="Technology">
+        <span><b>01</b> Rootless Podman</span><span><b>02</b> YAML policies</span><span><b>03</b> Live logs over SSE</span><span><b>04</b> Local SQLite</span>
+      </div>
+    </div>
+    <section class="wrap section" id="workflow" aria-labelledby="workflow-title">
+      <p class="kicker">THE WORKFLOW</p>
+      <h2 id="workflow-title">One run, three steps.</h2>
+      <div class="cards">
+        <article class="card"><span class="num">01 / APPROVE</span><h3>Define the environment</h3><p>Ops sets the image, repository, command, resource limits and network policy in an approved template.</p></article>
+        <article class="card"><span class="num">02 / LAUNCH</span><h3>Test your branch</h3><p>Choose an approved template and, where allowed, a Git branch. Unboxed records the resolved commit and starts a short-lived rootless Podman run.</p></article>
+        <article class="card"><span class="num">03 / REVIEW</span><h3>See what happened</h3><p>Follow live logs, see the exit code or cancel a run. Operators can review run activity in the local audit log.</p></article>
+      </div>
+    </section>
+    <section class="trust" id="boundaries" aria-labelledby="trust-title">
+      <div class="wrap trust-inner">
+        <div><p class="kicker">THE TRUST MODEL</p><h2 id="trust-title">Self-service, with boundaries.</h2><p class="trust-intro">The operator controls where workloads run and what they can reach. The current version is built for a dedicated Linux host and trusted users, not for untrusted multi-tenant workloads or production data.</p></div>
+        <dl class="roles">
+          <div><dt>Operator</dt><dd>All runs, custom YAML, and audit history.</dd></div>
+          <div><dt>Developer</dt><dd>Approved templates and their own runs and logs.</dd></div>
+          <div><dt>Viewer</dt><dd>Run status and metadata, not logs or controls.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="wrap final" aria-labelledby="final-title">
+      <div><p class="kicker">TRY IT IN YOUR BROWSER</p><h2 id="final-title">Launch a sample run.</h2><p>Switch roles and watch what changes. Everything is simulated in this tab.</p></div>
+      <a class="button primary" href="./demo.html">Open demo <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="./index.html"><img src="./mark.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a>
+    <span>Self-hosted on your infrastructure. This demo is static.</span>
+  </footer>
+</body>
+</html>
