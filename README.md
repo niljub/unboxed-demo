@@ -25,3 +25,7 @@ Operator, and Viewer.
    Pages** and verify the link from the landing page to the demo.
 
 Official instructions: [Configure a GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+## Operations console
+
+Open `dashboard.html` for the full interactive demo. It includes eight navigation sections, fictional run history, filters, template YAML downloads, independent approval and role switching, simulated execution with logs, cancellation, and JSON evidence export. The dashboard keeps state in page memory; reset or reload restores the initial fixtures. Planned resources are marked and cannot be launched. No external service or real infrastructure is connected. The original demos remain available.
