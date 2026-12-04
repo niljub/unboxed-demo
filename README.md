@@ -1,4 +1,6 @@
 # Unboxed Pages
+
+The front page and dashboard lead with **Postgres branch**: a synthetic baseline fails at 65, the candidate passes at 40, and both simulate cleanup. `dashboard.html#postgres` opens the request dialog without submitting a job. No PostgreSQL server, repository checkout, or production data runs on this site. The local pilot is different: it uses a real disposable database with bundled synthetic data.
 Public-facing Unboxed landing page and browser-only demonstration. The demo
 uses fictional data. It requires no sign-in, secrets, network calls, Go server,
 or Podman. No real workloads run here. The private platform source is not

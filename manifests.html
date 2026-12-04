@@ -9,38 +9,38 @@
         <a href="./dashboard.html" class="nav-demo">Open dashboard <span aria-hidden="true">→</span></a>
       </nav>
     </div>
-  </header><main class="wrap doc" id="main"><div class="doc-intro"><p class="kicker">CONFIGURATION AS CODE</p><h1>Define the boundaries.</h1><p class="lede">Fictional examples from the v1alpha1 local policy planner. No real workloads or data are provisioned.</p></div><section class="card example"><h2>Run template</h2><pre tabindex="0">apiVersion: unboxed.io/v1alpha1
-kind: RunTemplate
-metadata:
-  name: incident-replay
-spec:
-  image: registry.example.invalid/unboxed/diagnostics@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-  command: ["/opt/tests/replay"]
-  dataset: masked-orders
-  runner: dedicated-podman
-  network: none
-  resources:
-    cpuMillis: 2000
-    memoryMiB: 4096
-    timeoutSeconds: 900
-  parameters:
-    mode: [validate, replay]
-  ticketRequired: true</pre></section><section class="card example"><h2>Approval rule</h2><pre tabindex="0">apiVersion: unboxed.io/v1alpha1
-kind: Policy
-metadata:
-  name: masked-approval
-spec:
-  effect: requireApproval
-  match:
-    classifications: [masked]
-  approverGroups: [data-owners, operators]</pre><p>Explicit denial wins. No matching allow means denial. An approval requirement is not an independent allow.</p></section><section class="card example"><h2>Dataset</h2><pre tabindex="0">apiVersion: unboxed.io/v1alpha1
-kind: Dataset
-metadata:
-  name: masked-orders
-spec:
-  classification: masked
-  snapshotId: masked-orders-example-001
-  access: readOnly</pre></section><p><a class="button primary" href="./dashboard.html">Open the dashboard <span aria-hidden="true">→</span></a></p></main><footer class="wrap footer">
+  </header><main class="wrap doc" id="main"><div class="doc-intro"><p class="kicker">CONFIGURATION AS CODE</p><h1>One catalog, not seven files.</h1><p class="lede">Ops configures the fixture, runner and limits once. Developers select a revision in the dashboard and don’t edit YAML. This is an example of the compact format; the image ID is a placeholder.</p></div>
+<section class="card example"><h2>catalog.yaml</h2><pre tabindex="0">version: 1
+
+runDefaults:
+  image: localhost/unboxed-pilot@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  dataset: synthetic-orders
+  runner: pilot-podman
+  parameters: {mode: [baseline, patched]}
+
+runs:
+  postgres-branch:
+    command: [/usr/local/bin/python, /app/postgres_branch.py]
+    resources: {cpuMillis: 1000, memoryMiB: 384, timeoutSeconds: 60}
+
+datasets:
+  synthetic-orders:
+    classification: synthetic
+    snapshotId: orders-fixture-v1
+    access: readOnly
+
+runners:
+  pilot-podman:
+    backend: podman
+    classifications: [synthetic]
+    limits: {cpuMillis: 2000, memoryMiB: 1024, timeoutSeconds: 120}
+
+policies:
+  engineer-allow:
+    effect: allow
+    match: {groups: [developers, operators], classifications: [synthetic]}</pre>
+<p>Networking defaults to off. The source fixture is read-only; each run gets a writable clone. Routine synthetic runs need no manual approval. Keep separate approval policies for workflows that need them.</p></section>
+<p><a class="button primary" href="./dashboard.html#postgres">Try a Postgres run <span aria-hidden="true">→</span></a></p></main><footer class="wrap footer">
     <a class="brand" href="./index.html" aria-label="Unboxed home"><img src="./mark.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a>
     <span>Self-hosted on your infrastructure. This public site uses sample data.</span>
   </footer></body></html>

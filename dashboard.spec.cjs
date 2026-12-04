@@ -69,11 +69,12 @@ for (const width of [320, 393, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     await page.goto("http://127.0.0.1:8080/index.html");
-    await page.getByRole("link",{name:"Open the dashboard",exact:true}).click();
-    await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
+    await page.getByRole("link",{name:"Try a Postgres run",exact:true}).first().click();
+    await expect(page.getByRole("heading",{name:"Request a run",exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Close dialog"}).click();
     if(width<=680) await page.getByRole("button",{name:"More",exact:true}).click();
     await page.getByRole("link",{name:"YAML examples",exact:true}).click();
-    await expect(page.locator("pre")).toHaveCount(3);
+    await expect(page.locator("pre")).toContainText("runDefaults:");
   });
 }
 
@@ -99,4 +100,25 @@ test("phone approval flow keeps the bottom navigation and logs usable",async({pa
   await expect(page.locator("#log-output")).toContainText("INCIDENT REPRODUCED",{timeout:10000});
   expect(await nav.evaluate(n=>getComputedStyle(n).position)).toBe("fixed");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test("Postgres baseline, next revision and fresh rerun need no ticket",async({page})=>{
+  await page.setViewportSize({width:393,height:852});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await page.getByRole("link",{name:"Try a Postgres run",exact:true}).first().click();
+  await expect(page.locator("#new-template")).toHaveValue("postgres-branch");
+  await expect(page.locator("#new-ticket")).toBeHidden();
+  await page.getByRole("button",{name:"Submit request",exact:true}).click();
+  await expect(page.locator("#log-output")).toContainText("Computed total: 65",{timeout:10000});
+  await expect(page.getByRole("button",{name:"Approve",exact:true})).toHaveCount(0);
+  await page.getByRole("button",{name:"Try the candidate",exact:true}).click();
+  await expect(page.locator("#new-mode")).toHaveValue("patched");
+  await page.getByRole("button",{name:"Submit request",exact:true}).click();
+  await expect(page.locator("#log-output")).toContainText("Computed total: 40",{timeout:10000});
+  await expect(page.locator("#log-output")).toContainText("cleanup: cleaned");
+  await page.getByRole("button",{name:"Run again",exact:true}).click();
+  await expect(page.locator("#new-mode")).toHaveValue("patched");
+  await page.getByRole("button",{name:"Submit request",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"UBX-048 · Postgres branch",exact:true})).toBeVisible();
+  await expect(page.locator("#log-output")).toContainText("New writable PostgreSQL branch ready",{timeout:10000});
 });
