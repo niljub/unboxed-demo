@@ -72,8 +72,15 @@ for (const width of [320, 393, 1440]) {
     await page.getByRole("link",{name:"Try a Postgres run",exact:true}).first().click();
     await expect(page.getByRole("heading",{name:"Request a run",exact:true})).toBeVisible();
     await page.getByRole("button",{name:"Close dialog"}).click();
-    if(width<=680) await page.getByRole("button",{name:"More",exact:true}).click();
-    await page.getByRole("link",{name:"YAML examples",exact:true}).click();
+    if(width<=680) {
+      await page.getByRole("button",{name:"More",exact:true}).click();
+      await page.getByRole("navigation",{name:"Product guides",exact:true})
+        .getByRole("link",{name:"YAML examples",exact:true}).click();
+    } else {
+      await expect(page.locator(".phone-guides")).toBeHidden();
+      await page.getByRole("navigation",{name:"Product navigation",exact:true})
+        .getByRole("link",{name:"YAML examples",exact:true}).click();
+    }
     await expect(page.locator("pre")).toContainText("runDefaults:");
   });
 }

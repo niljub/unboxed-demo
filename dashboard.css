@@ -17,7 +17,7 @@
 }
 
 /* The console's phone layout prioritizes actions and run evidence over charts. */
-#more-toggle,.phone-guides{display:none}
+#more-toggle,.sidebar .phone-guides{display:none}
 .sidebar nav button .nav-title{width:auto;text-align:inherit;font-size:inherit;color:inherit}
 .overview-surface,.detail-body{display:flex;flex-direction:column}
 .overview-charts,.detail-envelope{order:1}
