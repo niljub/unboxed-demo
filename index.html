@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1118">
-  <meta name="description" content="Run trusted revisions against disposable PostgreSQL branches without SSH. Try the interactive Unboxed demo.">
+  <meta name="description" content="Rehearse a PostgreSQL-backed release on disposable databases. Compare baseline and candidate before shipping.">
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./theme.css">
 <link rel="stylesheet" href="./site.css">
-  <title>Unboxed — Self-hosted test runs</title>
+  <title>Unboxed — PostgreSQL release rehearsals</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,12 +27,12 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="kicker"><span class="pulse" aria-hidden="true"></span> SELF-SERVICE TEST ISOLATION</p>
-        <h1 id="headline">Your test.<br><em>Your database.</em></h1>
-        <p class="lede">Pick a trusted revision and run it against its own disposable PostgreSQL branch. No SSH, no shared staging database, and no manual approval for routine synthetic tests.</p>
+        <p class="kicker"><span class="pulse" aria-hidden="true"></span> RELEASE REHEARSALS FOR EXISTING POSTGRES</p>
+        <h1 id="headline">Rehearse it.<br><em>Then release it.</em></h1>
+        <p class="lede">Find out whether your migration and app still work together. Compare baseline and candidate on disposable copies of the same PostgreSQL fixture, without waiting for shared staging.</p>
         <div class="actions">
-          <a class="button primary" href="./dashboard.html#postgres">Try a Postgres run <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="./dashboard.html#rehearsal">Try a release rehearsal <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="./dashboard.html#postgres">Try a Postgres run <span aria-hidden="true">→</span></a>
         </div>
         <p class="caption">No sign-in. This browser demo simulates the workflow; it does not start a database.</p>
       </div>
@@ -40,21 +40,21 @@
         <div class="console">
           <div class="console-bar"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><b>UNBOXED / RUN DETAIL</b><span>EXAMPLE</span></div>
           <div class="console-body">
-            <div class="console-title"><div><p>RUN UBX-042</p><h2>Postgres branch</h2></div><span class="pass"><i aria-hidden="true"></i> Succeeded</span></div>
+            <div class="console-title"><div><p>RUN UBX-042</p><h2>Release rehearsal</h2></div><span class="pass"><i aria-hidden="true"></i> Fix verified</span></div>
             <dl class="run-meta">
-              <div><dt>REVISION</dt><dd>candidate</dd></div>
+              <div><dt>REVISION</dt><dd>baseline + candidate</dd></div>
               <div><dt>DATASET</dt><dd>synthetic-orders</dd></div>
               <div><dt>ACCESS</dt><dd>private</dd></div>
             </dl>
             <div class="terminal" role="presentation">
-              <div><span>01</span> Trusted revision selected <strong>✓</strong></div>
-              <div><span>02</span> Private database cloned <strong>✓</strong></div>
-              <div><span>03</span> SQL test passed · total 40 <strong>✓</strong></div>
-              <div><span>04</span> Database and container removed <strong>✓</strong></div>
+              <div><span>01</span> Baseline: total 65 · expected 40 <strong>✓</strong></div>
+              <div><span>02</span> Candidate migration applied <strong>✓</strong></div>
+              <div><span>03</span> App check passed · total 40 <strong>✓</strong></div>
+              <div><span>04</span> Both test databases removed <strong>✓</strong></div>
             </div>
           </div>
         </div>
-        <p class="console-caption"><span>FIG. 01</span> &nbsp; An isolated run from revision to cleanup</p>
+        <p class="console-caption"><span>FIG. 01</span> &nbsp; One comparison, two disposable databases</p>
       </div>
     </section>
     <div class="strip">
@@ -66,17 +66,17 @@
       <p class="kicker">THE WORKFLOW</p>
       <h2 id="workflow-title">One run, three steps.</h2>
       <div class="cards">
-        <article class="card"><span class="num">01 / PICK</span><h3>Choose a revision</h3><p>Developers pick a trusted Git revision in the dashboard. Ops configures the fixture, runner, and limits once.</p></article>
-        <article class="card"><span class="num">02 / RUN</span><h3>Get a database of your own</h3><p>The local pilot clones a bundled synthetic fixture into a writable PostgreSQL database for that run. It has no exposed database port.</p></article>
-        <article class="card"><span class="num">03 / RERUN</span><h3>Prove the fix on a fresh branch</h3><p>Follow the logs, see the result and cleanup, then rerun the same revision or try the candidate on a fresh database.</p></article>
+        <article class="card"><span class="num">01 / COMPARE</span><h3>Start from the same data</h3><p>Run a trusted baseline and candidate on separate disposable copies of one fixture. No shared staging state to reset.</p></article>
+        <article class="card"><span class="num">02 / REHEARSE</span><h3>Exercise the migration and app</h3><p>Apply the candidate migration, then check whether the application returns the right result and the new constraint holds.</p></article>
+        <article class="card"><span class="num">03 / DECIDE</span><h3>Read the verdict</h3><p>See what changed, which checks passed, and whether both databases were cleaned up. Rerun without resetting staging.</p></article>
       </div>
     </section>
     <section class="wrap section" id="use-cases" aria-labelledby="pilot-title">
       <p class="kicker">PILOT VS. ROADMAP</p><h2 id="pilot-title">Start with one repeatable test.</h2>
       <div class="cards">
-        <article class="card"><span class="num">LOCAL PILOT</span><h3>Trusted SQL, real Postgres</h3><p>Compare baseline and candidate SQL pinned to Git commits using a fictional order dataset. No production credentials or data are connected.</p></article>
-        <article class="card"><span class="num">PUBLIC DEMO</span><h3>Click through the workflow</h3><p>The dashboard simulates revision selection, logs, branch cleanup, and a fresh rerun. Nothing actually executes on GitHub Pages.</p></article>
-        <article class="card"><span class="num">NEXT MILESTONE</span><h3>Recent, sanitized snapshots</h3><p>Bring production-like data and full application tests to disposable environments. Snapshot import and app execution are not available yet.</p></article>
+        <article class="card"><span class="num">LOCAL PILOT</span><h3>Real Postgres, bundled app check</h3><p>The self-hosted pilot runs the migration and a bundled app check against fictional orders. No production credentials or data are connected.</p></article>
+        <article class="card"><span class="num">PUBLIC DEMO</span><h3>Click through the workflow</h3><p>The dashboard simulates the comparison, logs, cleanup and reruns. Nothing actually executes on GitHub Pages.</p></article>
+        <article class="card"><span class="num">NEXT MILESTONE</span><h3>Recent, sanitized snapshots</h3><p>Rehearse a change against a recent, sanitized snapshot and your own service. Those integrations aren’t available yet.</p></article>
       </div><p class="caption"><a class="text-link" href="./manifests.html">See the compact YAML catalog →</a></p>
     </section><section class="trust" id="boundaries" aria-labelledby="trust-title">
       <div class="wrap trust-inner">
@@ -89,8 +89,8 @@
       </div>
     </section>
     <section class="wrap final" aria-labelledby="final-title">
-      <div><p class="kicker">TRY IT IN YOUR BROWSER</p><h2 id="final-title">Try baseline, then the fix.</h2><p>See the baseline fail at 65, the candidate pass at 40, and both databases get cleaned up. This is a browser simulation.</p></div>
-      <a class="button primary" href="./dashboard.html#postgres">Try a Postgres run <span aria-hidden="true">→</span></a>
+      <div><p class="kicker">TRY IT IN YOUR BROWSER</p><h2 id="final-title">See whether the fix holds.</h2><p>See the baseline fail at 65, the candidate pass at 40, and both databases get cleaned up. This is a browser simulation.</p></div>
+      <a class="button primary" href="./dashboard.html#rehearsal">Try a release rehearsal <span aria-hidden="true">→</span></a>
     </section>
   </main>
   <footer class="wrap footer">

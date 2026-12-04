@@ -129,3 +129,21 @@ test("Postgres baseline, next revision and fresh rerun need no ticket",async({pa
   await expect(page.getByRole("heading",{name:"UBX-048 · Postgres branch",exact:true})).toBeVisible();
   await expect(page.locator("#log-output")).toContainText("New writable PostgreSQL branch ready",{timeout:10000});
 });
+
+test("mobile release rehearsal compares both revisions and records cleanup", async ({page}) => {
+  await page.setViewportSize({width:320,height:760});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await page.getByRole("link",{name:"Try a release rehearsal",exact:true}).first().click();
+  await expect(page.locator("#new-template")).toHaveValue("release-rehearsal");
+  await expect(page.locator("#new-mode")).toBeHidden();
+  await expect(page.locator("#new-ticket")).toBeHidden();
+  await page.getByRole("button",{name:"Submit request",exact:true}).click();
+  await expect(page.getByRole("heading",{name:"Fix verified",exact:true})).toBeVisible({timeout:10000});
+  await expect(page.getByRole("heading",{name:"Baseline · Failed check"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Candidate · Passed"})).toBeVisible();
+  await expect(page.locator(".rehearsal-results")).toContainText("cleanup: cleaned");
+  await expect(page.getByRole("button",{name:"Approve",exact:true})).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("button",{name:"Run again",exact:true}).click();
+  await expect(page.locator("#new-template")).toHaveValue("release-rehearsal");
+});

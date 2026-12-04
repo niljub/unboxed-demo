@@ -98,3 +98,5 @@
   .pg-intro .primary{flex:1}
   .pg-link{padding-block:12px}
 }
+.rehearsal-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rehearsal-results article{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px}.rehearsal-results h3,.rehearsal-results p{margin:0 0 6px}.rehearsal-results .note{grid-column:1/-1}@media(max-width:500px){.rehearsal-results{grid-template-columns:1fr}}
+#new-form [hidden]{display:none!important}
