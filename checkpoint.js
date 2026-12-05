@@ -78,7 +78,7 @@ if (["#postgres","#rehearsal"].includes(location.hash)) {
   function renderEvidence() {
     const cp=evidence?catalog.find(c=>c.id===evidence.checkpoint):baseline();
     const label=$("proof-label");
-    label.className="tag"+(evidence?.verified?" mint":"");
+    label.className="tag"+(evidence?.verified?" is-verified":"");
     label.textContent=evidence?.verified?"VERIFIED IN DEMO":"WAITING";
     $("proof-note").textContent=evidence
       ? evidence.verified

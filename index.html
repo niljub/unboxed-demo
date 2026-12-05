@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1118">
+<meta name="theme-color" content="#0B1422">
 <meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
 <title>Unboxed · Fork the whole app</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css">
+<link rel="icon" href="./mark-blue.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=blueprint">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
-<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
-<nav aria-label="Product navigation"><a class="header-link" href="#workflow">How it works</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">↗</span></a></nav>
+<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-blue.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+<nav aria-label="Product navigation"><a class="header-link" href="#workflow">How it works</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">→</span></a></nav>
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
 <div class="hero-copy"><p class="label"><span class="pulse"></span> APPLICATION CHECKPOINTS</p>
-<h1>Fork the<br>whole app<span class="mint">.</span></h1>
+<h1>Fork the<br>whole app<span class="accent-text">.</span></h1>
 <p class="intro">Run your tests on a private copy of a known application state. The API, its database, and its configuration start together, without resetting shared UAT.</p>
 <div class="actions"><a class="button primary" href="./dashboard.html">Try the dashboard <span aria-hidden="true">→</span></a><a class="button outline" href="#workflow">See how it works</a></div>
 <p class="fine">Interactive prototype. Fictional data; nothing runs on a server.</p></div>
 <figure class="topology" aria-label="One read-only application checkpoint becomes independent writable sandboxes">
-<div class="topology-head"><span class="label">CHECKPOINT / CP-021</span><span class="tag mint">READ-ONLY</span></div>
+<div class="topology-head"><span class="label">CHECKPOINT / CP-021</span><span class="tag info">READ-ONLY</span></div>
 <div class="topology-body">
 <div class="topology-title"><span class="tile" aria-hidden="true">◇</span><div><h2>Orders API</h2><p class="fine">One verified starting point</p></div></div>
 <div class="layers"><span>API v1.4.2</span><span>PostgreSQL</span><span>App config</span></div>
@@ -43,5 +43,5 @@
 </section>
 <section class="wrap landing-section example"><div><p class="label">FIRST WORKLOAD / ORDERS API</p><h2>A small app. A real isolation question.</h2><p>In the demo, run an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The REST API + database implementation comes next.</p></div><a class="button primary" href="./dashboard.html">Try it yourself <span aria-hidden="true">→</span></a></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="./mark.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
+<footer class="wrap footer"><a class="brand" href="./"><img src="./mark-blue.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
 </body></html>

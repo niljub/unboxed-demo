@@ -206,3 +206,19 @@ test("publishing a refreshed checkpoint does not rebase existing forks",async({p
  await expect(page.locator("#proof-label")).toHaveText("WAITING");
  await expect(page.locator("#proof-note")).toContainText("same checkpoint");
 });
+
+test("Blueprint Blue reserves mint for verified evidence",async({page})=>{
+  const color=id=>page.locator(id).evaluate(node=>getComputedStyle(node).color);
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(11, 20, 34)");
+  await expect(page.locator(".hero-copy .primary")).toHaveCSS("background-color","rgb(124, 199, 255)");
+  await page.getByRole("link",{name:/Try the dashboard/}).click();
+  await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(20, 35, 56)");
+  expect(await color(".cp-source .tag")).toBe("rgb(124, 199, 255)");
+  expect(await color("#proof-label")).not.toBe("rgb(106, 242, 184)");
+  const fork=page.getByRole("button",{name:/Create fork/});
+  await fork.click();await fork.click();
+  await page.getByLabel("Target fork").selectOption("Fork A");
+  await page.getByRole("button",{name:/Run on fork/}).click();
+  await expect(page.locator("#proof-label")).toHaveCSS("color","rgb(106, 242, 184)");
+});
