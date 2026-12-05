@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-<path fill="#102019" stroke="#5d8870" d="M1 1h34v34H1z"/>
-<path fill="#19352a" stroke="#82f7b8" stroke-linejoin="round" stroke-width="1.5" d="m18 7 11 5.3L18 17.6 7 12.3 18 7Zm-11 5.3v3.5l11 5.3 11-5.3v-3.5"/>
-<path fill="none" stroke="#82f7b8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m7 21 11 5.3L29 21M7 25l11 5.3L29 25"/>
+  <title>Unboxed cube</title>
+  <rect x="1" y="1" width="34" height="34" fill="#000" stroke="#56ff00" stroke-width="2"/>
+  <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="#56ff00" stroke-width="2"/>
 </svg>

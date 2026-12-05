@@ -10,7 +10,8 @@ ROUTES = {"index": "01 / PRODUCT", "dashboard": "02 / WORKSPACE", "run-lab": "03
 LINKS = [("index", "Workflow", "./index.html#workflow"), ("dashboard", "Workspace", "./dashboard.html"),
          ("run-lab", "Run lab", "./run-lab.html"), ("manifests", "Guides", "./manifests.html")]
 GUIDES = [("manifests", "YAML examples"), ("incident", "Incident replay"), ("demo", "Run control")]
-MARK = '<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>'
+CUBE = (ROOT / "cube-glyph.svg").read_text().strip()
+MARK = f'<a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true">{CUBE}</span>unboxed<span class="brand-dot">.</span></a>'
 PICKER = '''<details class="theme-menu" hidden>
       <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
       <div class="theme-panel" aria-label="Choose a color preset">

@@ -167,6 +167,7 @@ for(const width of [320,393,1440]){
   await expect(comparison.locator("div").nth(1)).toContainText("5 orders · 150 credits");
   await expect(comparison.locator("div").nth(2)).toContainText("4 orders · 120 credits");
   await expect(comparison.locator("div").nth(1)).toContainText("+1 order · +30 credits");
+  await expect(comparison.locator("[data-outcome=changed] .delta-label")).toHaveCSS("background-color","rgb(255, 114, 0)");
   await expect(comparison.locator("div").nth(2)).toContainText("No change in this run");
   await run.click();
   await expect(page.getByRole("heading",{name:"Batch already applied"})).toBeVisible();
@@ -212,8 +213,8 @@ test("CRT Green uses pure black and full-bright terminal actions",async({page})=
   const color=id=>page.locator(id).evaluate(node=>getComputedStyle(node).color);
   await page.goto("http://127.0.0.1:8080/index.html");
   await expect(page.locator("body")).toHaveCSS("background-color","rgb(0, 0, 0)");
-  await expect(page.getByRole("img",{name:/Exploded view of an API/})).toBeVisible();
-  expect(await page.locator(".drawing-svg").evaluate(svg=>svg.getBoundingClientRect().width>0)).toBe(true);
+  await expect(page.getByRole("figure",{name:"Checkpoint preview"})).toBeVisible();
+  await expect(page.locator(".map-source")).toContainText("PostgreSQL");
   await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(86, 255, 0)");
   await page.getByRole("link",{name:"Open checkpoint workspace"}).click();
   await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(5, 8, 5)");
@@ -247,7 +248,7 @@ for(const width of [320,1440]){
 test("twenty presets change the full palette and persist onto the dashboard",async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto("http://127.0.0.1:8080/index.html");
-  await expect(page.locator("header .brand img")).toHaveAttribute("src","./mark.svg");
+  await expect(page.locator("header .brand .cube-mark svg path")).toBeVisible();
   const theme=page.getByLabel("Theme picker",{exact:true});
   const workflow=page.getByRole("link",{name:"Workflow"});
   expect((await theme.boundingBox()).x).toBeLessThan((await workflow.boundingBox()).x);
@@ -262,7 +263,7 @@ test("twenty presets change the full palette and persist onto the dashboard",asy
   await expect(page.locator(".theme-panel")).toBeHidden();
   await page.getByRole("link",{name:"Open checkpoint workspace"}).click();
   await expect(page.locator("body")).toHaveCSS("background-color","rgb(145, 255, 0)");
-  await expect(page.locator("header .brand img")).toHaveAttribute("src","./mark.svg");
+  await expect(page.locator("header .brand .cube-mark svg path")).toBeVisible();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","reverse-lime");
   await theme.click();
@@ -288,7 +289,7 @@ test("the preset picker fits a narrow mobile header",async({page})=>{
 test("flat CRT panels and self-hosted typography on every route", async ({page})=>{
   const base="http://127.0.0.1:8080";
   const routes={
-    "index":".bento-specimen,.bento-ledger,.steps article",
+    "index":".map-source,.map-fork,.steps article",
     "dashboard":".cp-panel",
     "run-lab":".panel,.stat",
     "incident":".sim .panel",
@@ -342,4 +343,32 @@ test("the shared shell links the workspace, run lab, and guides without resettin
   await guides.getByRole("link",{name:"Run control"}).click();
   await expect(page.getByRole("heading",{name:"Run control."})).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","crt-amber");
+});
+
+test("the cube and checkpoint schematic track the active palette",async({page})=>{
+  const origin="http://127.0.0.1:8080";
+  for(const width of [320,393,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto(origin+"/");
+    const logo=page.locator(".console-mast .cube-mark path");
+    await expect(logo).toHaveCSS("stroke","rgb(86, 255, 0)");
+    await page.getByRole("button",{name:/Replay/}).click();
+    const [a,b]=["a","b"].map(key=>page.locator(`.map-fork[data-fork=${key}]`));
+    await expect(a).toContainText("CHANGED");
+    await expect(a).toContainText("5 orders · +1");
+    await expect(b).toContainText("UNCHANGED");
+    await expect(b).toContainText("4 orders");
+    await expect(a.locator(".map-status")).toHaveCSS("background-color","rgb(255, 114, 0)");
+    await expect(page.locator(".map-source .map-total")).toHaveText("4 orders");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.getByLabel("Theme picker").click();
+  await page.getByRole("button",{name:"Amber CRT",exact:true}).click();
+  await expect(page.locator(".console-mast .cube-mark path")).toHaveCSS("stroke","rgb(255, 176, 0)");
+  await expect(page.locator(".map-source")).toHaveCSS("border-top-color","rgb(255, 176, 0)");
+  await page.getByRole("button",{name:"Done",exact:true}).click();
+  await page.getByRole("navigation",{name:"Product navigation"}).getByRole("link",{name:"Workspace"}).click();
+  await expect(page.locator(".console-mast .cube-mark path")).toHaveCSS("stroke","rgb(255, 176, 0)");
+  const favicon=await page.locator('link[rel=icon]').getAttribute("href");
+  expect(await (await page.request.get(new URL(favicon,page.url()).href)).text()).toContain("#56ff00");
 });

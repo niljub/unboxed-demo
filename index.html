@@ -5,16 +5,18 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
 <title>Unboxed · Fork the whole app</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml">
 <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=console">
-<script src="./drawing.js?v=bento" defer></script>
+<script src="./drawing.js?v=crt-art" defer></script>
 <link rel="stylesheet" href="./palette.css?v=system">
 <script src="./palette.js?v=system"></script>
-<link rel="stylesheet" href="./terminal.css?v=system"></head>
+<link rel="stylesheet" href="./terminal.css?v=crt-art"></head>
 <body class="field-landing bento-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="console-mast"><div class="wrap console-mast-inner">
-  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">01 / PRODUCT</span></div>
+  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">01 / PRODUCT</span></div>
   <details class="theme-menu" hidden>
       <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
       <div class="theme-panel" aria-label="Choose a color preset">
@@ -28,100 +30,65 @@
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
-<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">ORDERS API / WALKTHROUGH</span></div>
+<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">01 / CONCEPT</span></div>
 <div class="field-lead">
 <div class="hero-copy"><h1>Fork the<br>whole app<span class="accent-text">.</span></h1></div>
 <div class="hero-aside"><p class="intro">Start from the same API, database, and config. Run your test on a private copy without resetting shared UAT.</p>
 <div class="actions"><a class="button primary" href="./dashboard.html">Open checkpoint workspace <span aria-hidden="true">→</span></a></div>
 <p class="fine">Browser simulation · sample data only</p></div>
 </div>
-<div class="bento-demo" data-stage="capture">
-<figure class="drawing live-drawing" data-stage="capture">
-<div class="drawing-top"><b>Checkpoint preview</b><span class="drawing-mode">ORDERS API</span></div>
-<div class="drawing-controls" role="group" aria-label="Checkpoint walkthrough">
- <button type="button" data-stage="capture" aria-pressed="true"><span>01</span> Capture</button>
- <button type="button" data-stage="fork" aria-pressed="false"><span>02</span> Fork</button>
- <button type="button" data-stage="replay" aria-pressed="false"><span>03</span> Replay</button>
-</div>
-<svg class="drawing-svg" role="img" aria-label="Exploded view of an API, database and configuration checkpoint with separate branches for Fork A and Fork B" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" fill="none">
-<title>Orders API checkpoint expanded into three layers and forked twice</title>
-<defs>
- <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#304039" stroke-opacity=".53"/></pattern>
- <pattern id="ticks" width="11" height="8" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#556860"/></pattern>
- <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0v7" stroke="#82f7b8" stroke-opacity=".45"/></pattern>
- <g id="cross"><path d="M-5 0H5M0 -5V5" stroke="#729085"/></g>
- <g id="pin"><circle r="3.5" fill="#121c18" stroke="#86f7be" stroke-width="1.25"/></g>
- <g id="layer">
-  <path d="m148 99 104-50 104 50-104 50z" fill="#142820" stroke="#82f7b8" stroke-width="1.45"/>
-  <path d="M148 99v13l104 50v-13zm104 50v13l104-50V99z" fill="#192d25" stroke="#82f7b8" stroke-width="1.45"/>
-  <path d="m166 99 86-41 86 41-86 41zm26 12 86-41m-60 53 86-41m-112 5 86 41m-60-53 86 41" stroke="#82f7b8" stroke-opacity=".31"/>
-  <path d="m227 98 25-12 25 12-25 12z" fill="url(#hatch)" stroke="#82f7b8"/>
-  <use href="#pin" x="170" y="99"/><use href="#pin" x="334" y="99"/>
- </g>
- <g id="bay">
-  <path d="m36 24 74-35 74 35-74 35z" fill="#1b362b" stroke="#82f7b8" stroke-width="1.4"/>
-  <path d="M36 24v13l74 35V59zm74 35v13l74-35V24z" fill="#13251e" stroke="#82f7b8" stroke-width="1.4"/>
-  <path d="m61 24 49-23 49 23-49 23z" fill="url(#hatch)" stroke="#82f7b8" stroke-opacity=".7"/>
- </g>
-</defs>
-<path d="M15 12h930v326H15z" fill="url(#grid)" stroke="#35463f"/>
-<path d="M15 16h930v8H15zM15 326h930v8H15z" fill="url(#ticks)"/>
-<use href="#cross" x="15" y="12"/><use href="#cross" x="945" y="12"/><use href="#cross" x="15" y="338"/><use href="#cross" x="945" y="338"/>
-<path d="M135 100h-15H48m87 58h-15H48m87 58h-15H48" stroke="#779087"/>
-<path d="M252 51v229m104-181v144m-208-144v144" stroke="#82f7b8" stroke-opacity=".35" stroke-dasharray="4 5"/>
-<use href="#layer" y="116"/><use href="#layer" y="58"/><use href="#layer"/>
-<path d="M356 99h44v116h-44m0-58h108m-1 0h62m0-56v113" stroke="#82f7b8" stroke-width="1.5"/>
-<path class="wire wire-a" d="M525 101h57m-6-5 6 5-6 5" stroke="#82f7b8" stroke-width="1.5"/><path class="wire wire-b" d="M525 214h57m-6-5 6 5-6 5" stroke="#82f7b8" stroke-width="1.5"/>
-<use href="#pin" x="400" y="157"/><use href="#pin" x="525" y="157"/>
-<use class="fork-ink fork-ink-a" href="#bay" x="565" y="76"/><use class="fork-ink fork-ink-b" href="#bay" x="565" y="189"/>
-<path d="M753 99h37m-37 113h37" stroke="#779087"/>
-<g fill="#e1eee9" font-family="ui-monospace,monospace" font-size="12" font-weight="650">
- <text x="48" y="93">01 / API</text><text x="48" y="151">02 / DB</text><text x="48" y="209">03 / CONFIG</text>
- <text x="792" y="93">FORK A</text><text x="792" y="207">FORK B</text>
-</g>
-<g fill="#93b3a5" font-family="ui-monospace,monospace" font-size="11">
- <text x="48" y="116">v1.4.2</text><text x="48" y="174">PostgreSQL</text><text x="48" y="232">rules v3</text>
- <text x="792" y="115" data-fork-total>A · not started</text><text x="792" y="229" data-fork-total>B · not started</text>
- <text x="48" y="302">CP-021  /  VIEW: EXPLODED</text><text x="620" y="302">NO SHARED WRITE PATH</text>
-</g>
-<path d="M463 87v64m0 13v63" stroke="#779087" stroke-dasharray="2 5"/>
-<text x="444" y="76" fill="#82f7b8" font-family="ui-monospace,monospace" font-size="10">FORK</text>
-</svg>
-<figcaption class="drawing-readout">
- <div role="status"><b id="drawing-outcome">One read-only checkpoint.</b><p id="drawing-note">Pin the API, database, and config together. The checkpoint holds 4 orders.</p></div>
-</figcaption>
-</figure>
-<div class="bento-side">
- <section class="bento-ledger" aria-labelledby="sample-orders">
-  <div class="ledger-heading"><h2 id="sample-orders">Order counts</h2><span class="tag">SAMPLE</span></div>
-  <dl class="preview-ledger">
-   <div><dt>Baseline</dt><dd data-preview-total>4 orders</dd></div>
-   <div><dt>Fork A</dt><dd data-preview-total>Not created</dd></div>
-   <div><dt>Fork B</dt><dd data-preview-total>Not created</dd></div>
-  </dl>
- </section>
- <section class="bento-specimen" aria-labelledby="sample-id">
-  <div class="specimen-top"><span class="specimen-mark" aria-hidden="true"><img src="./mark.svg" alt="" width="33" height="33"></span><span class="tag info">READ-ONLY</span></div>
-  <div class="specimen-stack" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="specimen-body"><p class="label">APPLICATION CHECKPOINT</p><h2 id="sample-id">CP-021</h2><p>API v1.4.2 · PostgreSQL · Rules v3</p></div>
- </section>
-
-</div>
+<div class="bento-demo checkpoint-preview" data-stage="capture">
+  <figure class="drawing live-drawing" data-stage="capture" aria-labelledby="visual-title">
+    <div class="drawing-top"><b id="visual-title">Checkpoint preview</b><span class="drawing-mode">FIXTURE / ORDERS API</span></div>
+    <div class="drawing-controls" role="group" aria-label="Checkpoint walkthrough">
+      <button type="button" data-stage="capture" aria-pressed="true"><span>01</span> Capture</button>
+      <button type="button" data-stage="fork" aria-pressed="false"><span>02</span> Fork</button>
+      <button type="button" data-stage="replay" aria-pressed="false"><span>03</span> Replay</button>
+    </div>
+    <div class="state-map">
+      <div class="map-source">
+        <div class="map-heading"><p class="map-label">SOURCE</p><span class="map-status">READ-ONLY</span></div>
+        <p class="map-title">CP-021</p>
+        <dl class="map-components">
+          <div><dt>API</dt><dd>v1.4.2</dd></div>
+          <div><dt>Database</dt><dd>PostgreSQL</dd></div>
+          <div><dt>Config</dt><dd>Rules v3</dd></div>
+        </dl>
+        <p class="map-total" data-preview-total>4 orders</p>
+      </div>
+      <div class="map-bus" aria-hidden="true"><span></span><i></i><i></i></div>
+      <div class="map-forks">
+        <div class="map-fork" data-fork="a" data-state="pending">
+          <div class="map-heading"><p class="map-title">Fork A</p><span class="map-status" data-fork-status>NOT CREATED</span></div>
+          <p class="map-total" data-preview-total>Not created</p>
+        </div>
+        <div class="map-fork" data-fork="b" data-state="pending">
+          <div class="map-heading"><p class="map-title">Fork B</p><span class="map-status" data-fork-status>NOT CREATED</span></div>
+          <p class="map-total" data-preview-total>Not created</p>
+        </div>
+      </div>
+    </div>
+    <figcaption class="drawing-readout">
+      <div role="status"><b id="drawing-outcome">One read-only checkpoint.</b><p id="drawing-note">Pin the API, database, and config together. The checkpoint holds 4 orders.</p></div>
+    </figcaption>
+  </figure>
 </div>
 </section>
 
 <section class="wrap landing-section" id="workflow">
-<div class="section-title"><p class="label">FIELD GUIDE / WORKFLOW</p><h2>From checkpoint to proof.</h2></div>
+<div class="section-title"><p class="label">02 / WORKFLOW</p><h2>From checkpoint to proof.</h2></div>
 <div class="steps">
 <article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Record the app version, database state, and runtime config as one read-only checkpoint. In a real deployment, only approved test data belongs here.</p></article>
 <article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Start from the same checkpoint, then change or reset your own copy without touching another developer’s work.</p></article>
 <article><p class="label">03 / RUN</p><h3>Check what changed.</h3><p>Run a defined test or replay, then compare the result against the baseline. You can trace the run back to its original checkpoint.</p></article>
 </div>
 </section>
-<section class="wrap landing-section example"><div><p class="label">THE FIRST EXPERIMENT / ORDERS API</p><h2>Write to A. Check B.</h2><p>Replay an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The public workspace runs this experiment with sample data in your browser.</p></div><a class="button primary" href="./dashboard.html">Run the experiment <span aria-hidden="true">→</span></a></section>
+<section class="wrap landing-section example"><div><p class="label">03 / TRY IT</p><h2>Write to A. Check B.</h2><p>Replay an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The public workspace runs this experiment with sample data in your browser.</p></div><a class="button primary" href="./dashboard.html">Run the experiment <span aria-hidden="true">→</span></a></section>
 </main>
 <footer class="product-footer"><div class="wrap console-footer">
-  <a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+  <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a>
   <span>Browser simulation · sample data only</span>
   <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
 </div></footer>

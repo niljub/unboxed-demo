@@ -1,44 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" fill="none">
-<title>Orders API checkpoint expanded into three layers and forked twice</title>
-<defs>
- <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#304039" stroke-opacity=".53"/></pattern>
- <pattern id="ticks" width="11" height="8" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#556860"/></pattern>
- <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0v7" stroke="#82f7b8" stroke-opacity=".45"/></pattern>
- <g id="cross"><path d="M-5 0H5M0 -5V5" stroke="#729085"/></g>
- <g id="pin"><circle r="3.5" fill="#121c18" stroke="#86f7be" stroke-width="1.25"/></g>
- <g id="layer">
-  <path d="m148 99 104-50 104 50-104 50z" fill="#142820" stroke="#82f7b8" stroke-width="1.45"/>
-  <path d="M148 99v13l104 50v-13zm104 50v13l104-50V99z" fill="#192d25" stroke="#82f7b8" stroke-width="1.45"/>
-  <path d="m166 99 86-41 86 41-86 41zm26 12 86-41m-60 53 86-41m-112 5 86 41m-60-53 86 41" stroke="#82f7b8" stroke-opacity=".31"/>
-  <path d="m227 98 25-12 25 12-25 12z" fill="url(#hatch)" stroke="#82f7b8"/>
-  <use href="#pin" x="170" y="99"/><use href="#pin" x="334" y="99"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="title description">
+ <title id="title">Unboxed checkpoint schematic</title>
+ <desc id="description">One read-only Orders API checkpoint forks into two isolated copies. A replay writes only to Fork A.</desc>
+ <rect width="1040" height="420" fill="#000"/>
+ <rect x="28" y="28" width="984" height="364" fill="none" stroke="#525752"/>
+ <rect x="28" y="28" width="285" height="54" fill="#56ff00"/>
+ <path d="M28 82H1012" stroke="#525752"/>
+ <g font-family="monospace">
+  <text x="50" y="62" fill="#000" font-weight="700" font-size="18">CHECKPOINT PREVIEW</text>
+  <text x="985" y="62" fill="#c2c7c2" text-anchor="end" font-size="15">FIXTURE / ORDERS API</text>
+  <rect x="68" y="117" width="401" height="231" fill="#0d140c" stroke="#56ff00"/>
+  <rect x="598" y="117" width="372" height="106" fill="#050805" stroke="#ff7200"/>
+  <rect x="598" y="242" width="372" height="106" fill="#050805" stroke="#56ff00"/>
+  <path d="M469 232h64v63h65M533 232v-62" fill="none" stroke="#56ff00"/>
+  <path d="M533 170h65l-8-6m8 6-8 6" fill="none" stroke="#ff7200"/>
+  <path d="m590 289 8 6-8 6" fill="none" stroke="#56ff00"/>
+  <text x="92" y="151" fill="#56ff00" font-size="15">SOURCE / READ-ONLY</text>
+  <text x="92" y="200" fill="#56ff00" font-weight="700" font-size="41">CP-021</text>
+  <path d="M92 218H444M92 270H444" stroke="#525752"/>
+  <text x="92" y="251" fill="#ddd" font-size="16">API · POSTGRESQL · CONFIG</text>
+  <text x="92" y="311" fill="#fff" font-size="23">4 orders</text>
+  <text x="619" y="154" fill="#fff" font-size="23">Fork A</text>
+  <text x="619" y="195" fill="#fff" font-size="18">5 orders · +1</text>
+  <rect x="850" y="132" width="99" height="28" fill="#ff7200"/>
+  <text x="899" y="151" fill="#000" text-anchor="middle" font-weight="700" font-size="14">CHANGED</text>
+  <text x="619" y="279" fill="#fff" font-size="23">Fork B</text>
+  <text x="619" y="320" fill="#fff" font-size="18">4 orders</text>
+  <rect x="838" y="257" width="111" height="28" fill="#56ff00"/>
+  <text x="893" y="276" fill="#000" text-anchor="middle" font-weight="700" font-size="14">UNCHANGED</text>
  </g>
- <g id="bay">
-  <path d="m36 24 74-35 74 35-74 35z" fill="#1b362b" stroke="#82f7b8" stroke-width="1.4"/>
-  <path d="M36 24v13l74 35V59zm74 35v13l74-35V24z" fill="#13251e" stroke="#82f7b8" stroke-width="1.4"/>
-  <path d="m61 24 49-23 49 23-49 23z" fill="url(#hatch)" stroke="#82f7b8" stroke-opacity=".7"/>
- </g>
-</defs>
-<path d="M15 12h930v326H15z" fill="url(#grid)" stroke="#35463f"/>
-<path d="M15 16h930v8H15zM15 326h930v8H15z" fill="url(#ticks)"/>
-<use href="#cross" x="15" y="12"/><use href="#cross" x="945" y="12"/><use href="#cross" x="15" y="338"/><use href="#cross" x="945" y="338"/>
-<path d="M135 100h-15H48m87 58h-15H48m87 58h-15H48" stroke="#779087"/>
-<path d="M252 51v229m104-181v144m-208-144v144" stroke="#82f7b8" stroke-opacity=".35" stroke-dasharray="4 5"/>
-<use href="#layer" y="116"/><use href="#layer" y="58"/><use href="#layer"/>
-<path d="M356 99h44v116h-44m0-58h108m-1 0h62m0-56v113m0-113h57m-57 113h57" stroke="#82f7b8" stroke-width="1.5"/>
-<path d="m576 96 6 5-6 5m0 103 6 5-6 5" stroke="#82f7b8" stroke-width="1.5"/>
-<use href="#pin" x="400" y="157"/><use href="#pin" x="525" y="157"/>
-<use href="#bay" x="565" y="76"/><use href="#bay" x="565" y="189"/>
-<path d="M753 99h37m-37 113h37" stroke="#779087"/>
-<g fill="#e1eee9" font-family="ui-monospace,monospace" font-size="12" font-weight="650">
- <text x="48" y="93">01 / API</text><text x="48" y="151">02 / DB</text><text x="48" y="209">03 / CONFIG</text>
- <text x="792" y="93">FORK A</text><text x="792" y="207">FORK B</text>
-</g>
-<g fill="#93b3a5" font-family="ui-monospace,monospace" font-size="11">
- <text x="48" y="116">v1.4.2</text><text x="48" y="174">PostgreSQL</text><text x="48" y="232">rules v3</text>
- <text x="792" y="115">write target: A</text><text x="792" y="229">write target: B</text>
- <text x="48" y="302">CP-021  /  VIEW: EXPLODED</text><text x="620" y="302">NO SHARED WRITE PATH</text>
-</g>
-<path d="M463 87v64m0 13v63" stroke="#779087" stroke-dasharray="2 5"/>
-<text x="444" y="76" fill="#82f7b8" font-family="ui-monospace,monospace" font-size="10">FORK</text>
 </svg>

@@ -190,3 +190,84 @@
 @media(max-width:360px){
  .console-mast .theme-trigger-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
+
+/* CRT artwork. All in-page marks and diagram colors come from the active preset. */
+.cube-mark{
+ display:inline-grid;place-items:center;inline-size:31px;block-size:31px;flex:none;
+ border:1px solid currentColor;color:var(--accent-fg);background:var(--well);
+}
+.cube-mark svg{display:block;width:100%;height:100%}
+.console-footer .cube-mark{inline-size:24px;block-size:24px}
+.terminal-mode .checkpoint-preview{display:block}
+.terminal-mode .checkpoint-preview .drawing{background:var(--well)}
+.terminal-mode .checkpoint-preview .drawing-mode{font:400 11px/1.2 var(--mono);letter-spacing:.06em}
+.terminal-mode .checkpoint-preview .drawing-controls button span{margin-inline-end:4px}
+.state-map{display:grid;grid-template-columns:minmax(0,1.05fr) clamp(36px,10vw,112px) minmax(0,1fr);align-items:stretch;padding:clamp(14px,3vw,32px);max-width:980px;width:100%;margin-inline:auto}
+.map-source,.map-fork{min-width:0;padding:clamp(12px,2vw,20px);background:var(--panel);border:1px solid var(--ui-border);font:400 .86rem/1.4 var(--mono)}
+.map-source{background:var(--ui-surface);border-color:var(--accent-edge)}
+.map-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.map-label,.map-status{font:600 .68rem/1.25 var(--mono);letter-spacing:.04em}
+.map-label{color:var(--accent-fg);padding-block:3px}
+.map-status{color:var(--muted);background:var(--well);border:1px solid var(--ui-border);padding:3px 6px}
+.map-source .map-status{color:var(--accent-fg);border-color:var(--accent-edge)}
+.map-title{font:600 clamp(1.25rem,3vw,2rem)/1.08 var(--mono);letter-spacing:-.05em;color:var(--text);margin:0}
+.map-source .map-title{font-size:clamp(1.85rem,4vw,3rem);margin-block:8px 14px;color:var(--accent-fg)}
+.map-components{display:grid;gap:0;margin:0}
+.map-components div{min-width:0;display:grid;grid-template-columns:1fr 1.18fr;align-items:start;gap:4px;border-block-start:1px solid var(--ui-border);padding-block:5px}
+.map-components dt{color:var(--muted)}
+.map-components dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.map-total{font-weight:600;margin-block-start:8px}
+.map-source .map-total{border-top:1px solid var(--ui-border);padding-block-start:9px}
+.map-forks{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.map-fork[data-state=pending]{border-style:dashed}
+.map-fork[data-state=pending] .map-total{color:var(--muted)}
+.map-fork[data-state=ready]{border-color:var(--accent-edge)}
+.map-fork[data-state=ready] .map-status{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-ink)}
+.map-fork[data-state=changed]{border-color:var(--write-edge);box-shadow:inset 4px 0 var(--write-edge)}
+.map-fork[data-state=changed] .map-status{background:var(--write-bg);border-color:var(--write-edge);color:var(--write)}
+.map-bus{position:relative;display:grid;align-items:center;color:var(--ui-border)}
+.map-bus::after{content:"";position:absolute;inset:calc(25% - 3px) 50% calc(25% - 3px) auto;border-inline-start:1px solid currentColor}
+.map-bus span,.map-bus i{position:absolute;height:1px;background:currentColor;width:50%}
+.map-bus span{left:0;top:50%}
+.map-bus i{right:0;top:calc(25% - 3px)}
+.map-bus i:last-child{top:auto;bottom:calc(25% - 3px)}
+.map-bus i::after{content:"";position:absolute;right:2px;inline-size:6px;block-size:6px;border-block-start:1px solid currentColor;border-inline-end:1px solid currentColor;transform:translateY(-42%) rotate(45deg)}
+.checkpoint-preview:not([data-stage=capture]) .map-bus{color:var(--accent-edge)}
+.checkpoint-preview[data-stage=replay] .map-bus i:first-of-type{color:var(--write-edge)}
+.terminal-mode .checkpoint-preview .drawing-readout{border-color:var(--ui-border);min-height:0}
+.terminal-mode .checkpoint-preview .drawing-readout b{font:600 clamp(1rem,2vw,1.35rem)/1.2 var(--mono);letter-spacing:-.035em}
+.terminal-mode .checkpoint-preview .drawing-readout p{font-size:.92rem}
+.terminal-mode .checkpoint-preview .drawing-controls button:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+.terminal-mode .checkpoint-preview .drawing-controls button[aria-pressed=true]:focus-visible{outline-color:var(--accent-ink)}
+@media(max-width:600px){
+ .state-map{grid-template-columns:minmax(0,1fr);max-width:480px}
+ .map-forks{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr;gap:10px}
+ .map-bus{height:24px}
+ .map-bus::after{inset:50% 25% 0;border:1px solid currentColor;border-bottom:0}
+ .map-bus span{width:1px;height:50%;left:50%;top:0}
+ .map-bus i{display:none}
+ .map-components{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .map-components div{display:block;font-size:.73rem}
+ .map-components dd{text-align:left}
+ .map-title{font-size:1.15rem}
+ .map-heading{display:grid}
+ .map-source .map-heading{display:flex}
+ .map-status{justify-self:start}
+ .map-total{font-size:.78rem}
+ .terminal-mode .checkpoint-preview .drawing-mode{font-size:.58rem}
+}
+.terminal-mode .console-page .sidebar nav i{border-radius:0;background:var(--write-bg);color:var(--write)}
+.terminal-mode .console-page .track{border-radius:0;background:var(--ui-surface)}
+.terminal-mode .console-page .event i{background:var(--accent-edge)}
+.terminal-mode .console-page .skip:focus{background:var(--accent);color:var(--accent-ink)}
+.terminal-mode .playground .feedback{color:var(--alert-ink)}
+.terminal-mode .console-page .badge:not(.succeeded,.online,.allowed,.cleaned,.failed,.denied,.cleanup-failed){border:1px solid var(--ui-border)}
+/* The workspace uses the same outlined mutation state as the walkthrough. */
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed]{background:var(--panel)}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed] span{color:var(--muted)}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed] .delta-label{
+ justify-self:start;padding:3px 6px;background:var(--write-bg);color:var(--write);font-weight:600
+}
+@media(max-width:600px){
+ .checkpoint-preview[data-stage=replay] .map-bus::after{border-left-color:var(--write-edge)}
+}

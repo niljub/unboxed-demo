@@ -40,3 +40,8 @@ The six routes share the same static masthead, footer, theme picker, and CRT
 component styles. After editing navigation in `scripts/sync-shell.py`, run
 `python3 scripts/sync-shell.py` and commit the regenerated pages.
 `python3 scripts/sync-shell.py --check` detects markup drift without modifying files.
+
+The navigation uses the cube in `cube-glyph.svg` and colors it with the active
+preset. `mark.svg` is the CRT Green favicon. The interactive walkthrough uses
+HTML nodes and the same theme tokens as the workspace; `checkpoint-drawing.svg`
+is its standalone, static counterpart.
