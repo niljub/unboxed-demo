@@ -1,17 +1,19 @@
 <!doctype html>
 <html lang="en" class="terminal-mode theme-alternate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Unboxed — Operations console</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./theme.css">
-<link rel="stylesheet" href="./dashboard.css"><script defer src="./dashboard.js"></script><link rel="stylesheet" href="./palette.css?v=console"><script src="./palette.js?v=console"></script><link rel="stylesheet" href="./terminal.css?v=1"></head>
-<body class="console-page"><a class="skip" href="#content">Skip to content</a><header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="./index.html" aria-label="Unboxed home"><img src="./mark.svg" width="31" height="31" alt="">unboxed<span class="brand-dot">.</span></a>
-      <nav aria-label="Product navigation">
-        <a href="./index.html" class="nav-secondary">Product</a>
-        <a href="./manifests.html" class="nav-secondary">YAML examples</a>
-        <a href="./incident.html" class="nav-secondary">Incident replay</a>
-        <a href="./run-lab.html" class="nav-demo" aria-current="page">Open dashboard <span aria-hidden="true">→</span></a>
-      </nav>
-    </div>
-  </header><div class="shell">
+<link rel="stylesheet" href="./dashboard.css"><script defer src="./dashboard.js"></script><link rel="stylesheet" href="./palette.css?v=system"><script src="./palette.js?v=system"></script><link rel="stylesheet" href="./terminal.css?v=system"></head>
+<body class="console-page"><a class="skip" href="#content">Skip to content</a><header class="console-mast"><div class="wrap console-mast-inner">
+  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">03 / RUN LAB</span></div>
+  <details class="theme-menu" hidden>
+      <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
+      <div class="theme-panel" aria-label="Choose a color preset">
+        <div class="theme-heading"><div><h2>Terminal presets</h2><p>Current: <strong class="theme-now">CRT Green</strong></p></div><button type="button" class="theme-done">Done</button></div>
+        <div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
+      </div>
+    </details>
+  <nav class="console-links" aria-label="Product navigation">
+    <a href="./index.html#workflow">Workflow</a> <a href="./dashboard.html">Workspace</a> <a href="./run-lab.html" aria-current="page">Run lab</a> <a href="./manifests.html">Guides</a>
+  </nav>
+</div></header><div class="shell">
 <aside class="sidebar"><div class="workspace"><span class="avatar">A</span><div><b>Acme Engineering</b><small>Demo workspace</small></div></div><p class="navlabel">WORKSPACE</p>
 <nav class="primary-nav" aria-label="Workspace">
   <button data-page="overview"><span aria-hidden="true">▦</span><span class="nav-title">Overview</span></button>
@@ -28,4 +30,9 @@
 </div><div class="sidefoot"><span class="dot"></span> Browser simulation<br><small>No real infrastructure connected</small><a href="./index.html">← Product website</a></div></aside>
 <div class="main"><header class="console-top"><div class="crumb"><span>Workspace</span> / <strong id="breadcrumb">Overview</strong></div><div class="header-actions"><span class="demo-label">DEMO MODE</span><label for="role" class="sr">Act as role</label><select id="role"><option value="developer">Alex · Developer</option><option value="operator">Morgan · Operator</option><option value="observer">Casey · Observer</option></select><button class="ghost" id="reset">Reset</button></div></header>
 <main id="content" tabindex="-1"><div id="view"></div></main></div></div>
+<footer class="product-footer"><div class="wrap console-footer">
+  <a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+  <span>Browser simulation · sample data only</span>
+  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
+</div></footer>
 <dialog id="modal"><div class="modal-head"><div><p class="eyebrow" id="modal-kicker"></p><h2 id="modal-title"></h2></div><button class="ghost" id="close" aria-label="Close dialog">✕</button></div><div id="modal-body"></div></dialog><div id="toast" role="status" aria-live="polite"></div></body></html>

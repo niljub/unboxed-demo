@@ -33,3 +33,10 @@ Official instructions: [Configure a GitHub Pages publishing source](https://docs
 `run-lab.html` keeps the previous SQL-focused operations console and its
 role, approvals, logs, configuration, and export flows. The original
 `dashboard.html#postgres` and `dashboard.html#rehearsal` links redirect there.
+
+## Shared interface
+
+The six routes share the same static masthead, footer, theme picker, and CRT
+component styles. After editing navigation in `scripts/sync-shell.py`, run
+`python3 scripts/sync-shell.py` and commit the regenerated pages.
+`python3 scripts/sync-shell.py --check` detects markup drift without modifying files.
