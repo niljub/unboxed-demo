@@ -2,46 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B1422">
+<meta name="theme-color" content="#0d1311">
 <meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
 <title>Unboxed · Fork the whole app</title>
-<link rel="icon" href="./mark-blue.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=blueprint">
+<link rel="icon" href="./mark-field.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=field">
 </head>
-<body>
+<body class="field-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
-<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-blue.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
-<nav aria-label="Product navigation"><a class="header-link" href="#workflow">How it works</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">→</span></a></nav>
+<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-field.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+<span class="edition">FIELD GUIDE / 001</span>
+<nav aria-label="Product navigation"><a class="header-link" href="#workflow">The workflow</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">→</span></a></nav>
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
-<div class="hero-copy"><p class="label"><span class="pulse"></span> APPLICATION CHECKPOINTS</p>
-<h1>Fork the<br>whole app<span class="accent-text">.</span></h1>
-<p class="intro">Run your tests on a private copy of a known application state. The API, its database, and its configuration start together, without resetting shared UAT.</p>
-<div class="actions"><a class="button primary" href="./dashboard.html">Try the dashboard <span aria-hidden="true">→</span></a><a class="button outline" href="#workflow">See how it works</a></div>
-<p class="fine">Interactive prototype. Fictional data; nothing runs on a server.</p></div>
-<figure class="topology" aria-label="One read-only application checkpoint becomes independent writable sandboxes">
-<div class="topology-head"><span class="label">CHECKPOINT / CP-021</span><span class="tag info">READ-ONLY</span></div>
-<div class="topology-body">
-<div class="topology-title"><span class="tile" aria-hidden="true">◇</span><div><h2>Orders API</h2><p class="fine">One verified starting point</p></div></div>
-<div class="layers"><span>API v1.4.2</span><span>PostgreSQL</span><span>App config</span></div>
-<div class="branch-line" aria-hidden="true"></div>
-<div class="forks-preview"><div><p class="label">FORK A</p><strong>Run your job</strong><small>Writable copy</small></div><div><p class="label">FORK B</p><strong>Keep testing</strong><small>Independent copy</small></div></div>
+<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">TECHNICAL DRAWING / 01</span></div>
+<div class="field-lead">
+<div class="hero-copy"><h1>Fork the<br>whole app<span class="accent-text">.</span></h1></div>
+<div class="hero-aside"><p class="intro">Start from the same API, database, and config. Run your test on a private copy without resetting shared UAT.</p>
+<div class="actions"><a class="button primary" href="./dashboard.html">Try the dashboard <span aria-hidden="true">→</span></a></div>
+<p class="fine">Interactive prototype · fictional data</p></div>
 </div>
-<figcaption>Your changes stay in your fork.</figcaption>
+<figure class="drawing">
+<div class="drawing-top"><b>FIG. 01</b><span>ORDERS API / CP-021</span><span class="drawing-mode">EXPLODED VIEW</span></div>
+<img src="./checkpoint-drawing.svg" alt="The sample checkpoint holds three layers: API v1.4.2, PostgreSQL, and rules v3. It splits into two writable forks with separate write targets." width="960" height="356">
+<figcaption><span>01 API</span><span>02 DATABASE</span><span>03 CONFIG</span><strong>ONE BASELINE → TWO WRITABLE FORKS</strong></figcaption>
 </figure>
 </section>
-<section class="rule-band"><div class="wrap"><span><b>01</b> Capture once</span><span><b>02</b> Fork independently</span><span><b>03</b> Run a defined job</span></div></section>
+<section class="write-band" aria-label="One baseline, no shared writes"><div class="wrap"><b>One baseline.<br>No shared writes.</b><p>Change your fork.<br>Keep the original intact.</p></div></section>
 <section class="wrap landing-section" id="workflow">
-<p class="label">THE WORKFLOW</p><h2>Start from the same state.<br>Work without stepping on each other.</h2>
+<div class="section-title"><p class="label">FIELD GUIDE / WORKFLOW</p><h2>From checkpoint<br>to proof.</h2></div>
 <div class="steps">
-<article><p class="label">01 / CAPTURE</p><h3>Publish a known baseline.</h3><p>Pin the app version, database state, and runtime config as one read-only checkpoint. In a real deployment, only approved test data belongs here.</p></article>
-<article><p class="label">02 / FORK</p><h3>Give each developer a copy.</h3><p>Start from the same checkpoint but keep writes separate. Reset any fork without touching the baseline or another developer’s work.</p></article>
-<article><p class="label">03 / RUN</p><h3>Use the jobs you already know.</h3><p>Pick a defined test or replay, run it against your fork, and read the result alongside the checkpoint it used.</p></article>
+<article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Record the app version, database state, and runtime config as one read-only checkpoint. In a real deployment, only approved test data belongs here.</p></article>
+<article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Start from the same checkpoint, then change or reset your own copy without touching another developer’s work.</p></article>
+<article><p class="label">03 / RUN</p><h3>Check what changed.</h3><p>Run a defined test or replay, then compare the result against the baseline. You can trace the run back to its original checkpoint.</p></article>
 </div>
 </section>
-<section class="wrap landing-section example"><div><p class="label">FIRST WORKLOAD / ORDERS API</p><h2>A small app. A real isolation question.</h2><p>In the demo, run an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The REST API + database implementation comes next.</p></div><a class="button primary" href="./dashboard.html">Try it yourself <span aria-hidden="true">→</span></a></section>
+<section class="wrap landing-section example"><div><p class="label">THE FIRST EXPERIMENT / ORDERS API</p><h2>Write to A. Check B.</h2><p>Replay an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The REST API and database implementation comes next.</p></div><a class="button primary" href="./dashboard.html">Run the experiment <span aria-hidden="true">→</span></a></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="./mark-blue.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
+<footer class="wrap footer"><a class="brand" href="./"><img src="./mark-field.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
 </body></html>
