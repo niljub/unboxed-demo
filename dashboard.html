@@ -5,16 +5,23 @@
 <meta name="theme-color" content="#0b0d0c">
 <meta name="description" content="Try Unboxed application checkpoints, isolated forks, and defined runs in a browser simulation.">
 <title>Unboxed · Checkpoint workspace</title>
-<link rel="icon" href="./mark-field.svg" type="image/svg+xml">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css">
 <script src="./checkpoint.js" defer></script>
+<link rel="stylesheet" href="./palette.css">
+<script src="./palette.js"></script>
 </head>
 <body class="field-workspace bento-workspace">
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
-<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-field.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
 
-<nav aria-label="Product navigation"><a class="header-link" href="./">Product home</a><button type="button" class="button small outline" id="reset-demo">Reset demo</button></nav>
+<nav aria-label="Product navigation"><details class="theme-menu" hidden>
+<summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
+<div class="theme-panel" aria-label="Choose a color preset">
+<div class="theme-heading"><div><h2>Color presets</h2><p>Current: <strong class="theme-now">Bento Mint</strong></p></div><button type="button" class="theme-done">Done</button></div>
+<div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
+</div></details><a class="header-link" href="./">Product home</a><button type="button" class="button small outline" id="reset-demo">Reset demo</button></nav>
 </div></header>
 <main class="wrap workspace" id="main">
 
@@ -44,5 +51,5 @@
 <section class="cp-panel evidence-panel" aria-labelledby="evidence-title"><div class="panel-top"><div><p class="label">04 / VERIFY</p><h2 id="evidence-title">Verify isolation</h2></div><span class="tag" id="proof-label">WAITING</span></div><p class="fine" id="proof-note"></p><div id="comparison" class="component-grid"></div><details><summary>Activity log</summary><ol id="events"></ol></details></section>
 </div>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="./mark-field.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><span>Browser-only simulation · no API, database, or infrastructure is provisioned.</span></footer>
+<footer class="wrap footer"><a class="brand" href="./"><img src="./mark.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><span>Browser-only simulation · no API, database, or infrastructure is provisioned.</span></footer>
 </body></html>

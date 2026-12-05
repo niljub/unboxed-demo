@@ -245,3 +245,44 @@ for(const width of [320,1440]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  });
 }
+
+test("twenty presets change the full palette and persist onto the dashboard",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await expect(page.locator("header .brand img")).toHaveAttribute("src","./mark.svg");
+  const theme=page.getByLabel("Theme picker",{exact:true});
+  const workflow=page.getByRole("link",{name:"The workflow"});
+  expect((await theme.boundingBox()).x).toBeLessThan((await workflow.boundingBox()).x);
+  await theme.click();
+  const colors=page.locator(".theme-option");
+  await expect(colors).toHaveCount(20);
+  await page.getByRole("button",{name:"Paper Mint",exact:true}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(237, 244, 239)");
+  await expect(page.getByRole("button",{name:"Paper Mint",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.keyboard.press("Escape");
+  await expect(theme).toBeFocused();
+  await expect(page.locator(".theme-panel")).toBeHidden();
+  await page.getByRole("link",{name:/Try the dashboard/}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(237, 244, 239)");
+  await expect(page.locator("header .brand img")).toHaveAttribute("src","./mark.svg");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","paper");
+  await theme.click();
+  await expect(page.getByRole("button",{name:"Paper Mint",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"Bento Mint",exact:true}).click();
+  await page.getByRole("button",{name:"Done",exact:true}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(11, 13, 12)");
+});
+
+test("the preset picker fits a narrow mobile header",async({page})=>{
+  await page.setViewportSize({width:320,height:710});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await page.getByLabel("Theme picker").click();
+  await expect(page.getByRole("heading",{name:"Color presets"})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("button",{name:"Twilight",exact:true}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(19, 19, 39)");
+  await page.getByRole("button",{name:"Done",exact:true}).click();
+  await page.getByRole("group",{name:"Checkpoint walkthrough"}).getByRole("button",{name:/Replay/}).click();
+  await expect(page.locator("#drawing-outcome")).toContainText("Fork A changed");
+});

@@ -5,16 +5,23 @@
 <meta name="theme-color" content="#0b0d0c">
 <meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
 <title>Unboxed · Fork the whole app</title>
-<link rel="icon" href="./mark-field.svg" type="image/svg+xml">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=bento">
 <script src="./drawing.js?v=bento" defer></script>
+<link rel="stylesheet" href="./palette.css">
+<script src="./palette.js"></script>
 </head>
 <body class="field-landing bento-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
-<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-field.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
+<a class="brand" href="./" aria-label="Unboxed home"><img src="./mark.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
 
-<nav aria-label="Product navigation"><a class="header-link" href="#workflow">The workflow</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">→</span></a></nav>
+<nav aria-label="Product navigation"><details class="theme-menu" hidden>
+<summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
+<div class="theme-panel" aria-label="Choose a color preset">
+<div class="theme-heading"><div><h2>Color presets</h2><p>Current: <strong class="theme-now">Bento Mint</strong></p></div><button type="button" class="theme-done">Done</button></div>
+<div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
+</div></details><a class="header-link" href="#workflow">The workflow</a><a class="button small outline" href="./dashboard.html"><span class="dashboard-link-full">Open dashboard</span><span class="dashboard-link-short">Dashboard</span><span aria-hidden="true">→</span></a></nav>
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
@@ -91,7 +98,7 @@
   </dl>
  </section>
  <section class="bento-specimen" aria-labelledby="sample-id">
-  <div class="specimen-top"><span class="specimen-mark" aria-hidden="true"><img src="./mark-field.svg" alt="" width="33" height="33"></span><span class="tag info">READ-ONLY</span></div>
+  <div class="specimen-top"><span class="specimen-mark" aria-hidden="true"><img src="./mark.svg" alt="" width="33" height="33"></span><span class="tag info">READ-ONLY</span></div>
   <div class="specimen-stack" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="specimen-body"><p class="label">APPLICATION CHECKPOINT</p><h2 id="sample-id">CP-021</h2><p>API v1.4.2 · PostgreSQL · Rules v3</p></div>
  </section>
@@ -110,5 +117,5 @@
 </section>
 <section class="wrap landing-section example"><div><p class="label">THE FIRST EXPERIMENT / ORDERS API</p><h2>Write to A. Check B.</h2><p>Replay an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The REST API and database implementation comes next.</p></div><a class="button primary" href="./dashboard.html">Run the experiment <span aria-hidden="true">→</span></a></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="./mark-field.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
+<footer class="wrap footer"><a class="brand" href="./"><img src="./mark.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><a href="./run-lab.html">Earlier SQL demo</a><span>Checkpoint prototype · simulated</span></footer>
 </body></html>
