@@ -210,22 +210,22 @@ test("publishing a refreshed checkpoint does not rebase existing forks",async({p
  await expect(page.locator("#proof-note")).toContainText("same checkpoint");
 });
 
-test("bento uses mint actions and a distinct verified badge",async({page})=>{
+test("CRT Green uses pure black and full-bright terminal actions",async({page})=>{
   const color=id=>page.locator(id).evaluate(node=>getComputedStyle(node).color);
   await page.goto("http://127.0.0.1:8080/index.html");
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(11, 13, 12)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(0, 0, 0)");
   await expect(page.getByRole("img",{name:/Exploded view of an API/})).toBeVisible();
   expect(await page.locator(".drawing-svg").evaluate(svg=>svg.getBoundingClientRect().width>0)).toBe(true);
-  await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(130, 247, 184)");
+  await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(86, 255, 0)");
   await page.getByRole("link",{name:/Try the dashboard/}).click();
-  await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(23, 26, 24)");
-  expect(await color(".cp-source .tag")).toBe("rgb(130, 247, 184)");
-  expect(await color("#proof-label")).not.toBe("rgb(182, 255, 207)");
+  await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(5, 8, 5)");
+  expect(await color(".cp-source .tag")).toBe("rgb(86, 255, 0)");
+  await expect(page.locator("#proof-label")).not.toHaveCSS("background-color","rgb(86, 255, 0)");
   const fork=page.getByRole("button",{name:/Create fork/});
   await fork.click();await fork.click();
   await page.getByLabel("Target fork").selectOption("Fork A");
   await page.getByRole("button",{name:/Run on fork/}).click();
-  await expect(page.locator("#proof-label")).toHaveCSS("color","rgb(182, 255, 207)");
+  await expect(page.locator("#proof-label")).toHaveCSS("background-color","rgb(86, 255, 0)");
 });
 
 for(const width of [320,1440]){
@@ -256,32 +256,32 @@ test("twenty presets change the full palette and persist onto the dashboard",asy
   await theme.click();
   const colors=page.locator(".theme-option");
   await expect(colors).toHaveCount(20);
-  await page.getByRole("button",{name:"Paper Mint",exact:true}).click();
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(237, 244, 239)");
-  await expect(page.getByRole("button",{name:"Paper Mint",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"Reverse Lime",exact:true}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(145, 255, 0)");
+  await expect(page.getByRole("button",{name:"Reverse Lime",exact:true})).toHaveAttribute("aria-pressed","true");
   await page.keyboard.press("Escape");
   await expect(theme).toBeFocused();
   await expect(page.locator(".theme-panel")).toBeHidden();
   await page.getByRole("link",{name:/Try the dashboard/}).click();
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(237, 244, 239)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(145, 255, 0)");
   await expect(page.locator("header .brand img")).toHaveAttribute("src","./mark.svg");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","paper");
+  await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","reverse-lime");
   await theme.click();
-  await expect(page.getByRole("button",{name:"Paper Mint",exact:true})).toHaveAttribute("aria-pressed","true");
-  await page.getByRole("button",{name:"Bento Mint",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Reverse Lime",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button",{name:"CRT Green",exact:true}).click();
   await page.getByRole("button",{name:"Done",exact:true}).click();
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(11, 13, 12)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(0, 0, 0)");
 });
 
 test("the preset picker fits a narrow mobile header",async({page})=>{
   await page.setViewportSize({width:320,height:710});
   await page.goto("http://127.0.0.1:8080/index.html");
   await page.getByLabel("Theme picker").click();
-  await expect(page.getByRole("heading",{name:"Color presets"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Terminal presets"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  await page.getByRole("button",{name:"Twilight",exact:true}).click();
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(19, 19, 39)");
+  await page.getByRole("button",{name:"DOS Blue",exact:true}).click();
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(0, 0, 139)");
   await page.getByRole("button",{name:"Done",exact:true}).click();
   await page.getByRole("group",{name:"Checkpoint walkthrough"}).getByRole("button",{name:/Replay/}).click();
   await expect(page.locator("#drawing-outcome")).toContainText("Fork A changed");

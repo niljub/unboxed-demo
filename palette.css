@@ -93,3 +93,76 @@
  .dashboard-link-short{display:inline}
  .header-inner nav .button.small{white-space:nowrap;gap:6px;padding-inline:9px}
 }
+
+/* CRT presentation. Geometry stays still; contrast does the work. */
+:root.terminal-mode{
+ --bg:#000000;--panel:#050805;--well:#000000;--raised:#232623;--text:#FFFFFF;
+ --muted:#d5d9d5;--subtle:#b9c4b9;--line:#626862;--edge:#838d83;
+ --accent:#56FF00;--accent-fg:#56FF00;--accent-edge:#56FF00;--accent-ink:#000000;
+ --accent-well:#56FF00;--accent-well-fg:#000000;--accent-hover:#99ff64;--focus:#56FF00;
+ --success:#000000;--success-well:#56FF00;--success-edge:#56FF00;
+ --write:#000000;--write-bg:#FF7200;--write-edge:#FF7200;--radius:0px;--control-radius:0px;
+}
+.terminal-mode .bento-demo .drawing,.terminal-mode .bento-specimen,.terminal-mode .bento-ledger,
+.terminal-mode .bento-workspace .cp-panel,.terminal-mode .bento-landing .steps article,
+.terminal-mode .bento-workspace .fork-card,.terminal-mode .bento-workspace .component-grid>div,
+.terminal-mode .bento-ledger .preview-ledger>div,.terminal-mode .bento-workspace select,
+.terminal-mode .bento-progress .workflow-strip li,.terminal-mode .theme-trigger,.terminal-mode .theme-panel,
+.terminal-mode .theme-option,.terminal-mode .theme-done,.terminal-mode .theme-sample,
+.terminal-mode .bento-demo .drawing-controls,.terminal-mode .bento-demo .drawing-controls button,
+.terminal-mode .button,.terminal-mode .tag,.terminal-mode .fork-empty,.terminal-mode .specimen-mark img{border-radius:0}
+.terminal-mode .product-header{border-bottom-color:var(--accent-edge)}
+.terminal-mode .header-inner nav{font-family:var(--mono)}
+.terminal-mode .button{font-family:var(--mono);letter-spacing:-.03em}
+.terminal-mode .header-inner .brand{font-family:var(--mono);letter-spacing:-.08em}
+.terminal-mode .landing-hero h1,.terminal-mode .workspace-title h1{
+ font-family:var(--mono);font-weight:770;letter-spacing:-.085em;line-height:.96;color:var(--text)
+}
+.terminal-mode .landing-hero h1{font-size:clamp(3.15rem,6.65vw,6.1rem)}
+.terminal-mode .workspace-title h1{font-size:clamp(1.95rem,4.35vw,3.8rem)}
+.terminal-mode .field-kicker{display:flex;align-items:center;gap:12px}
+.terminal-mode .field-kicker::after{content:"";flex:1;height:1px;background:var(--accent-edge);opacity:.69}
+.terminal-mode .label,.terminal-mode .drawing-top .drawing-mode{font-family:var(--mono)}
+.terminal-mode .pulse,.terminal-mode .theme-dot{border-radius:0}
+.terminal-mode .hero-aside{border-left:2px solid var(--accent-edge);padding-left:12px}
+.terminal-mode .bento-demo .drawing,.terminal-mode .bento-specimen,.terminal-mode .bento-workspace .cp-source{border-color:var(--accent-edge)}
+.terminal-mode .bento-demo .drawing-top{border-bottom:1px solid var(--line);padding-left:11px}
+.terminal-mode .bento-demo .drawing-top b{font:700 .88rem var(--mono)}
+.terminal-mode .bento-demo .drawing-controls{margin:8px 8px 0;padding:0;gap:0}
+.terminal-mode .bento-demo .drawing-controls button+button{border-left:1px solid var(--edge)}
+.terminal-mode .bento-demo .drawing-controls button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.terminal-mode .bento-demo .drawing-svg{filter:none;opacity:1}
+.terminal-mode .bento-demo .drawing-readout{border-top-color:var(--edge)}
+.terminal-mode .drawing-readout b,.terminal-mode .cp-panel h2,.terminal-mode .ledger-heading h2{font-family:var(--mono);letter-spacing:-.055em}
+.terminal-mode .bento-specimen,.terminal-mode .bento-workspace .cp-source,.terminal-mode .bento-workspace .bento-progress,.terminal-mode .bento-landing .steps article{background:var(--panel)}
+.terminal-mode .bento-specimen::before{
+ background:repeating-linear-gradient(0deg,transparent 0 7px,var(--accent-edge) 7px 8px,transparent 8px 12px);
+ opacity:.14;mask-image:linear-gradient(to left,#000,transparent 84%)
+}
+.terminal-mode .specimen-body .label{color:var(--accent-fg)}
+.terminal-mode .specimen-body h2{font-family:var(--mono);letter-spacing:-.066em}
+.terminal-mode .specimen-stack i{border-radius:0;box-shadow:none;background:var(--panel);border-color:var(--accent-edge)}
+.terminal-mode .specimen-stack i:nth-child(3){background:repeating-linear-gradient(90deg,var(--panel) 0 6px,var(--accent-edge) 6px 7px)}
+.terminal-mode .preview-ledger>div,.terminal-mode .bento-workspace .fork-card,.terminal-mode .bento-workspace .component-grid>div,.terminal-mode .workflow-strip li{background:var(--well)}
+.terminal-mode .theme-panel{box-shadow:6px 6px 0 color-mix(in srgb,var(--text) 45%,transparent);border-color:var(--accent-edge)}
+.terminal-mode .theme-grid{gap:4px}
+.terminal-mode .theme-option{font-family:var(--mono)}
+.terminal-mode .theme-option[aria-pressed=true]{border-color:var(--accent-edge);box-shadow:inset 0 0 0 1px var(--accent-edge)}
+.terminal-mode .tag.info{background:var(--well);color:var(--accent-fg);border-color:var(--accent-edge)}
+.terminal-mode .bento-progress .workflow-strip li[data-state=verified],.terminal-mode .evidence-panel .tag.is-verified{background:var(--success-well);color:var(--success)}
+.terminal-mode .bento-progress .workflow-strip li[data-state=verified] b{color:inherit}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed]{color:var(--write)}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed] span{color:inherit}
+.terminal-mode .bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2) dt{color:var(--write)}
+.terminal-mode .theme-option:focus-visible,.terminal-mode .theme-trigger:focus-visible{outline-offset:1px}
+@media(max-width:750px){
+ .terminal-mode .landing-hero h1{font-size:clamp(2.9rem,11.3vw,5.25rem)}
+}
+@media(max-width:420px){
+ .terminal-mode .button.small{font-size:.73rem}
+ .terminal-mode .drawing-controls button{min-height:44px}
+}
+.terminal-mode .landing-hero h1{color:var(--accent-fg)}
+.terminal-mode .drawing-svg [fill="#142820"],
+.terminal-mode .drawing-svg [fill="#1b362b"]{fill:color-mix(in srgb,var(--panel) 90%,var(--accent))}
+.terminal-mode .theme-panel h2,.terminal-mode .theme-panel h3{font-family:var(--mono)}

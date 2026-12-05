@@ -2,36 +2,35 @@
 (() => {
   // id, label, page, panel, accent, write. Presets affect no workload state.
   const groups = [
-    ["Dark essentials", [
-      ["bento-mint","Bento Mint","#0B0D0C","#171A18","#82F7B8","#FFC39C"],
-      ["blueprint","Blueprint Blue","#0B1422","#142338","#7CC7FF","#FFC290"],
-      ["forest","Forest Moss","#11160F","#1C271B","#B9DE8D","#FFBD95"],
-      ["copper","Copper Ember","#1A1210","#291C18","#FFB689","#FFCE78"],
-      ["twilight","Twilight","#131327","#201E38","#BBAFFF","#F7AFD3"],
-      ["saffron","Ink & Saffron","#131613","#242820","#F8D56E","#F6AEA0"],
-      ["tidepool","Tidepool","#091719","#13262B","#79EDDB","#FFA98F"],
-      ["plum","Plum Smoke","#1A111D","#2B2031","#ECA4E5","#FFD0A1"],
+    ["Phosphor on black", [
+      ["crt-green","CRT Green","#000000","#050805","#56FF00","#FF7200"],
+      ["crt-amber","Amber CRT","#000000","#0B0700","#FFB000","#F0FF00"],
+      ["crt-ice","Ice Cyan","#000000","#001014","#00F6FF","#FF6300"],
+      ["crt-white","White Phosphor","#000000","#101010","#FFFFFF","#FF4E00"],
+      ["crt-magenta","Hot Magenta","#000000","#160013","#FF39EE","#E8FF00"],
+      ["crt-red","Red Screen","#000000","#170000","#FF5151","#FFBA00"],
+      ["crt-violet","UV Terminal","#000000","#100019","#D575FF","#00FFFF"],
     ]],
-    ["High impact", [
-      ["acid","Acid Lime","#111310","#21271D","#D5FF5D","#FFA285"],
-      ["coral","Solar Coral","#181112","#2A191A","#FFAC9B","#FFD27C"],
-      ["orchid","Neon Orchid","#140C22","#231736","#D19DFF","#FFAD9E"],
-      ["cyan","Electric Cyan","#08131A","#13242D","#65E6FF","#FACB86"],
-      ["sunburst","Sunburst","#191408","#2C2414","#FFCE57","#FF986F"],
-      ["pink","Hot Pink","#1C0A17","#30142A","#FF9CDB","#FFCD8C"],
+    ["Classic clashes", [
+      ["dos-blue","DOS Blue","#00008B","#00005D","#FFFF00","#00FFFF"],
+      ["c64","C64 Blue","#2013A0","#180D69","#9EBBFF","#FF83F3"],
+      ["arcade","Arcade Cyan","#00151D","#002332","#26EEFF","#FF2EF2"],
+      ["hazard","Hazard Yellow","#161100","#201800","#F2FF00","#FF4F00"],
+      ["matrix","Matrix Lime","#001400","#071B03","#B5FF00","#FF009C"],
+      ["teletext","Teletext","#160034","#230046","#FFE600","#00FFFF"],
+      ["fire-ice","Fire / Ice","#220600","#2D0C01","#FF7A25","#00F7FF"],
     ]],
-    ["Light editions", [
-      ["paper","Paper Mint","#EDF4EF","#FFFFFF","#2B956C","#BD663A"],
-      ["clay","Warm Clay","#F5EBE4","#FFF8F2","#B95E49","#A66C20"],
-      ["cloud","Cloud Blue","#EAF0F8","#F9FCFF","#416FBC","#AC5A2D"],
-      ["lilac","Lilac Mist","#F1ECF8","#FCF7FF","#8260BE","#B55A81"],
-      ["sand","Golden Sand","#F5F0E3","#FFFAEF","#92701D","#AE512F"],
-      ["mono","Monochrome","#EFEFEF","#FFFFFF","#525252","#955927"],
+    ["Reverse video", [
+      ["reverse-lime","Reverse Lime","#91FF00","#C2FF39","#141414","#9A2500"],
+      ["reverse-yellow","Reverse Yellow","#FFE600","#FFF44B","#000000","#9B2100"],
+      ["reverse-cyan","Reverse Cyan","#00F5FF","#74FFFF","#000B16","#92006E"],
+      ["reverse-pink","Reverse Pink","#FF60DD","#FF9EEB","#16001F","#3427B1"],
+      ["reverse-orange","Reverse Orange","#FF672A","#FFA765","#180700","#001B80"],
+      ["reverse-paper","Black on White","#FFFFFF","#F0F0F0","#000000","#B12300"],
     ]],
   ];
   const presets = groups.flatMap(([,items])=>items);
-  const fallback = presets[0][0];
-  const storageKey = "unboxed.checkpoint.theme.v1";
+  const storageKey = "unboxed.checkpoint.terminal.v1";
   const root = document.documentElement;
   const read = () => {try{return localStorage.getItem(storageKey);}catch{return null;}};
   const channels = c => c.slice(1).match(/../g).map(s=>parseInt(s,16));
@@ -48,31 +47,28 @@
   function apply(id,save=false){
     const p=presets.find(item=>item[0]===id)||presets[0];
     const [key,name,bg,panel,accent,write]=p;
-    const light=luminance(bg)>.48, ink=light?"#18231c":"#f2f7f3";
-    const well=mix(bg,panel,.45), raised=mix(panel,ink,light?.08:.07);
-    const accentWell=mix(panel,accent,light?.14:.18);
-    const writeWell=mix(panel,write,light?.15:.19);
-    const successWell=mix(panel,light?"#389867":"#78efad",.19);
+    const light=inkOn(bg)==="#000000", ink=inkOn(panel);
+    const well=bg, raised=mix(panel,ink,light?.1:.12);
+    const accentWell=accent;
+    const writeWell=write;
+    const successWell=accent;
     const values={
-      bg,panel,well,raised,text:ink,muted:readable(mix(ink,panel,.25),panel,ink),
-      subtle:readable(mix(ink,panel,.34),panel,ink),line:mix(panel,ink,.18),
+      bg,panel,well,raised,text:ink,muted:readable(mix(ink,panel,.17),panel,ink),
+      subtle:readable(mix(ink,panel,.28),panel,ink),line:readable(mix(panel,ink,.40),panel,ink,3.05),
       edge:readable(mix(panel,ink,.39),panel,ink,3.05),
       accent,focus:readable(accent,panel,ink,3.4),
       "accent-ink":inkOn(accent),"accent-fg":readable(accent,panel,ink),
-      "accent-well":accentWell,"accent-well-fg":readable(accent,accentWell,ink),
+      "accent-well":accentWell,"accent-well-fg":inkOn(accentWell),
       "accent-edge":readable(accent,panel,ink,3.1),
       "accent-hover":mix(accent,light?"#000000":"#ffffff",.08),
-      write:readable(write,writeWell,ink),"write-bg":writeWell,
-      "write-edge":readable(write,writeWell,ink,3.1),
-      success:readable(light?"#20663e":"#bbffcf",successWell,ink),
-      "success-well":successWell,"success-edge":readable(light?"#478564":"#79e5a5",successWell,ink,3.1),
+      write:inkOn(writeWell),"write-bg":writeWell,
+      "write-edge":readable(write,panel,ink,3.1),
+      success:inkOn(successWell),
+      "success-well":successWell,"success-edge":readable(accent,panel,ink,3.1),
     };
     root.dataset.checkpointTheme=key;
-    root.classList.toggle("theme-alternate",key!==fallback);
-    Object.entries(values).forEach(([name,value])=>{
-      if(key===fallback)root.style.removeProperty("--"+name);
-      else root.style.setProperty("--"+name,value);
-    });
+    root.classList.add("theme-alternate");
+    Object.entries(values).forEach(([name,value])=>root.style.setProperty("--"+name,value));
     root.style.colorScheme=light?"light":"dark";
     if(save){try{localStorage.setItem(storageKey,key);}catch{}}
     selected=p;
