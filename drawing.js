@@ -1,5 +1,5 @@
 "use strict";
-const drawing = document.querySelector(".live-drawing");
+const drawing = document.querySelector(".bento-demo");
 if (drawing) {
   const stages = {
     capture: {
@@ -26,6 +26,7 @@ if (drawing) {
     const view = stages[stage];
     if (!view) return;
     drawing.dataset.stage = stage;
+    drawing.querySelector(".live-drawing").dataset.stage = stage;
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage===stage)));
     drawing.querySelector("#drawing-outcome").textContent = view.headline;
     drawing.querySelector("#drawing-note").textContent = view.note;

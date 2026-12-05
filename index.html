@@ -2,31 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1311">
+<meta name="theme-color" content="#0b0d0c">
 <meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
 <title>Unboxed · Fork the whole app</title>
 <link rel="icon" href="./mark-field.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=liveframe">
-<script src="./drawing.js" defer></script>
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=bento">
+<script src="./drawing.js?v=bento" defer></script>
 </head>
-<body class="field-landing">
+<body class="field-landing bento-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
 <a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-field.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
-<span class="edition">FIELD GUIDE / 001</span>
+
 <nav aria-label="Product navigation"><a class="header-link" href="#workflow">The workflow</a><a class="button small outline" href="./dashboard.html">Open dashboard <span aria-hidden="true">→</span></a></nav>
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
-<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">TECHNICAL DRAWING / 01</span></div>
+<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span></div>
 <div class="field-lead">
 <div class="hero-copy"><h1>Fork the<br>whole app<span class="accent-text">.</span></h1></div>
 <div class="hero-aside"><p class="intro">Start from the same API, database, and config. Run your test on a private copy without resetting shared UAT.</p>
 <div class="actions"><a class="button primary" href="./dashboard.html">Try the dashboard <span aria-hidden="true">→</span></a></div>
 <p class="fine">Browser simulation · sample data only</p></div>
 </div>
+<div class="bento-demo" data-stage="capture">
 <figure class="drawing live-drawing" data-stage="capture">
-<div class="drawing-top"><b>FIG. 01</b><span>ORDERS API / CP-021</span><span class="drawing-mode">INTERACTIVE CUTAWAY</span></div>
+<div class="drawing-top"><b>Interactive cutaway</b><span class="drawing-mode">ORDERS API</span></div>
 <div class="drawing-controls" role="group" aria-label="Checkpoint walkthrough">
  <button type="button" data-stage="capture" aria-pressed="true"><span>01</span> Capture</button>
  <button type="button" data-stage="fork" aria-pressed="false"><span>02</span> Fork</button>
@@ -78,17 +79,29 @@
 </svg>
 <figcaption class="drawing-readout">
  <div role="status"><b id="drawing-outcome">One read-only checkpoint.</b><p id="drawing-note">Pin the API, database, and config together. The checkpoint holds 4 orders.</p></div>
- <dl class="preview-ledger">
-  <div><dt>BASELINE</dt><dd data-preview-total>4 orders</dd></div>
-  <div><dt>FORK A</dt><dd data-preview-total>Not created</dd></div>
-  <div><dt>FORK B</dt><dd data-preview-total>Not created</dd></div>
- </dl>
 </figcaption>
 </figure>
+<div class="bento-side">
+ <section class="bento-ledger" aria-labelledby="sample-orders">
+  <div class="ledger-heading"><h2 id="sample-orders">Order counts</h2><span class="tag">SAMPLE</span></div>
+  <dl class="preview-ledger">
+   <div><dt>Baseline</dt><dd data-preview-total>4 orders</dd></div>
+   <div><dt>Fork A</dt><dd data-preview-total>Not created</dd></div>
+   <div><dt>Fork B</dt><dd data-preview-total>Not created</dd></div>
+  </dl>
+ </section>
+ <section class="bento-specimen" aria-labelledby="sample-id">
+  <div class="specimen-top"><span class="specimen-mark" aria-hidden="true"><img src="./mark-field.svg" alt="" width="33" height="33"></span><span class="tag info">READ-ONLY</span></div>
+  <div class="specimen-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="specimen-body"><p class="label">APPLICATION CHECKPOINT</p><h2 id="sample-id">CP-021</h2><p>API v1.4.2 · PostgreSQL · Rules v3</p></div>
+ </section>
+
+</div>
+</div>
 </section>
-<section class="write-band" aria-label="One baseline, no shared writes"><div class="wrap"><b>One baseline.<br>No shared writes.</b><p>Change your fork.<br>Keep the original intact.</p></div></section>
+
 <section class="wrap landing-section" id="workflow">
-<div class="section-title"><p class="label">FIELD GUIDE / WORKFLOW</p><h2>From checkpoint<br>to proof.</h2></div>
+<div class="section-title"><p class="label">FIELD GUIDE / WORKFLOW</p><h2>From checkpoint to proof.</h2></div>
 <div class="steps">
 <article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Record the app version, database state, and runtime config as one read-only checkpoint. In a real deployment, only approved test data belongs here.</p></article>
 <article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Start from the same checkpoint, then change or reset your own copy without touching another developer’s work.</p></article>

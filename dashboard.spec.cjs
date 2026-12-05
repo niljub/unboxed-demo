@@ -210,15 +210,15 @@ test("publishing a refreshed checkpoint does not rebase existing forks",async({p
  await expect(page.locator("#proof-note")).toContainText("same checkpoint");
 });
 
-test("field guide uses mint actions and a distinct verified badge",async({page})=>{
+test("bento uses mint actions and a distinct verified badge",async({page})=>{
   const color=id=>page.locator(id).evaluate(node=>getComputedStyle(node).color);
   await page.goto("http://127.0.0.1:8080/index.html");
-  await expect(page.locator("body")).toHaveCSS("background-color","rgb(13, 19, 17)");
+  await expect(page.locator("body")).toHaveCSS("background-color","rgb(11, 13, 12)");
   await expect(page.getByRole("img",{name:/Exploded view of an API/})).toBeVisible();
   expect(await page.locator(".drawing-svg").evaluate(svg=>svg.getBoundingClientRect().width>0)).toBe(true);
   await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(130, 247, 184)");
   await page.getByRole("link",{name:/Try the dashboard/}).click();
-  await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(23, 33, 29)");
+  await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(23, 26, 24)");
   expect(await color(".cp-source .tag")).toBe("rgb(130, 247, 184)");
   expect(await color("#proof-label")).not.toBe("rgb(182, 255, 207)");
   const fork=page.getByRole("button",{name:/Create fork/});

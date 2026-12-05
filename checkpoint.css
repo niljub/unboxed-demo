@@ -217,3 +217,119 @@ details li{margin-block:4px}
   .field-workspace .cp-source{padding-block:15px}
   .field-workspace .cp-source .panel-top{margin-bottom:7px;padding-bottom:7px}
 }
+
+/* Bento: softly lit graphite surfaces, with a warm accent for a write. */
+:root{
+ --bg:#0B0D0C;--panel:#171A18;--raised:#202620;--well:#111512;
+ --line:#363D36;--edge:#56655B;--text:#F2F7F1;--muted:#BAC6BE;--subtle:#A3B4A9;
+ --accent:#82F7B8;--focus:var(--accent);--control-radius:999px;--radius:20px;
+ --success:#B6FFCF;--success-well:#233B2B;--success-edge:#6AC78E;
+ --write:#FFC39C;--write-bg:#352317;--write-edge:#B5754F;
+}
+.landing-hero{padding-block:26px 30px}
+.product-header{background:var(--bg);border-bottom-color:#242a25}
+.product-header .brand{gap:7px}
+.field-kicker{border-top:0;padding:0}
+.label{letter-spacing:.065em}
+.field-lead{padding-block:20px 29px;grid-template-columns:1.55fr .82fr;gap:clamp(22px,6vw,84px)}
+.landing-hero h1{font-size:clamp(3.2rem,7.15vw,6.85rem);line-height:.9;letter-spacing:-.08em}
+.hero-aside{border-left:0;padding-left:0}
+.hero-aside .intro{line-height:1.4;margin-bottom:13px}
+.button{padding-inline:16px}
+.button.small{padding-inline:13px}
+.button.outline{color:var(--text);border-color:#495449;background:#1a211b}
+.button.outline:hover:not(:disabled){background:#2b3a31}
+.button.primary{color:#0C1D14}
+.bento-demo{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:10px}
+.bento-demo>*,.bento-side>*{min-width:0}
+.bento-side{display:grid;grid-template-rows:minmax(200px,1.35fr) minmax(0,1fr);gap:10px}
+.bento-demo .drawing,.bento-specimen,.bento-ledger{
+ border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);
+}
+.bento-demo .drawing{display:flex;flex-direction:column;background:#141a16}
+.bento-demo .drawing-top{border:0;min-height:44px;background:transparent;padding:0 12px 0 15px}
+.bento-demo .drawing-top b{background:none;color:var(--text);padding:0;font:700 .94rem var(--sans);letter-spacing:0}
+.bento-demo .drawing-controls{margin:0 10px 0;padding:3px;gap:3px;border:1px solid #3c493f;border-radius:999px;background:#0d120f}
+.bento-demo .drawing-controls button{border:0;border-radius:999px;min-height:39px;text-align:center;padding:6px 5px}
+.bento-demo .drawing-controls button:focus-visible{outline-offset:-2px}
+.bento-demo .drawing-controls button[aria-pressed=true]{color:#102117;background:#b9f4cf}
+.bento-demo .drawing-svg{margin:auto;min-height:0;max-height:300px;padding:7px 8px;filter:saturate(.93)}
+.bento-demo .drawing-readout{grid-template-columns:1fr;padding:12px 15px;border-color:#343e35;background:#18231b;min-height:72px}
+.bento-demo .drawing-readout b{font-size:clamp(.97rem,1.85vw,1.29rem)}
+.bento-specimen{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:15px;min-height:204px;
+ background:
+ radial-gradient(ellipse at 116% 110%,#be6e454f,transparent 58%),
+ radial-gradient(ellipse at 76% 18%,#34735e84,transparent 62%),#161b17}
+.bento-specimen::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.38;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='25' viewBox='0 0 38 25'%3E%3Cpath d='M1 7 19 1l18 6-18 6zM1 17l18 6 18-6' fill='none' stroke='%2389baa2' stroke-opacity='.25'/%3E%3C/svg%3E");
+ mask-image:linear-gradient(120deg,#000 20%,transparent 84%)}
+.specimen-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.specimen-mark{display:grid;place-items:center}
+.specimen-mark img{border-radius:8px}
+.specimen-body{position:relative;z-index:1;margin-top:27px}
+.specimen-body .label{font-size:.64rem;color:#c6e8d4}
+.specimen-body h2{font-size:clamp(1.95rem,4vw,3.8rem);line-height:.98;font-weight:780;letter-spacing:-.07em;margin:4px 0 5px}
+.specimen-body>p:last-child{color:#e2eee6;font-size:.81rem}
+.specimen-stack{position:absolute;inset:42px 12px 0 auto;width:46%;pointer-events:none}
+.specimen-stack i{display:block;position:absolute;right:4%;top:12%;width:73%;height:43%;transform:rotateX(53deg) rotateZ(-43deg);border-radius:12px;
+ background:linear-gradient(135deg,#afffcb25,#62b79430 46%,#101a169d);border:1px solid #a6eecd6d;box-shadow:0 12px 23px #18201987}
+.specimen-stack i:nth-child(2){top:25%;right:9%}
+.specimen-stack i:nth-child(3){top:39%;right:14%}
+.bento-ledger{padding:12px 15px 13px}
+.ledger-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ledger-heading h2{font-size:.99rem;font-weight:750}
+.bento-ledger .preview-ledger{grid-template-columns:1fr;gap:3px}
+.bento-ledger .preview-ledger>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:#1c211d;border-color:#2e3930}
+.bento-ledger .preview-ledger dt{margin:0;color:var(--muted);font:650 .75rem var(--sans);letter-spacing:0}
+.bento-ledger .preview-ledger dd{font:650 .73rem var(--mono);text-align:right}
+.bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2){border-color:var(--write-edge);background:var(--write-bg)}
+.bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2) dd{color:var(--write)}
+.bento-demo[data-stage=replay] .wire-a{stroke:var(--write)}
+.bento-demo[data-stage=replay] .fork-ink-a{filter:drop-shadow(0 0 5px #ffc39c88)}
+.tag,.cp-panel .tag{border-radius:999px}
+.tag.info{color:#b9f4cf;background:#1e3426;border-color:#597c64}
+.bento-landing .landing-section{padding-block:24px 35px}
+.bento-landing .section-title{grid-template-columns:1fr;gap:5px}
+.bento-landing .section-title h2 br{display:none}
+.bento-landing .steps{border:0;gap:10px;margin-top:15px}
+.bento-landing .steps article{background:#161b17;border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px}
+.bento-landing .steps article:first-child{background:radial-gradient(ellipse at 0% 0%,#2d523e,#171d18 65%)}
+.bento-landing .steps article:last-child{background:radial-gradient(ellipse at 115% 0%,#55352299,#1a1e19 58%)}
+.bento-workspace .workspace-title{margin-bottom:20px}
+.bento-workspace .workspace-title h1{font-size:clamp(2rem,4.7vw,3.95rem)}
+.capture-bento{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.bento-workspace .cp-panel{border:1px solid var(--line);border-radius:var(--radius)}
+.bento-workspace .cp-source{background:radial-gradient(ellipse at 1% 0%,#345441,#171e18 72%)}
+.bento-workspace .bento-progress{background:radial-gradient(ellipse at 108% -12%,#35634a8c,transparent 61%),var(--panel)}
+.bento-progress .workflow-strip{grid-template-columns:1fr;margin:10px 0 0}
+.bento-progress .workflow-strip li{border-radius:9px;min-height:32px}
+.bento-progress .workflow-strip li[data-state=verified]{border-color:#77d99e;background:#273e2c}
+.bento-workspace .fork-card,.bento-workspace .component-grid>div{border-radius:9px;background:#101611}
+.bento-workspace #comparison>div[data-outcome=changed]{border-color:var(--write-edge);background:var(--write-bg)}
+.bento-workspace [data-outcome=changed] .delta-label{color:var(--write)}
+.bento-workspace #comparison>div[data-outcome=untouched]{border-top:1px solid var(--edge)}
+.bento-workspace select{border-radius:9px}
+.bento-workspace .work-grid{gap:10px}
+@media(max-width:750px){
+ .field-lead,.bento-demo,.capture-bento{grid-template-columns:1fr}
+ .landing-hero h1{font-size:clamp(3.2rem,12.5vw,5.75rem)}
+ .field-lead{gap:15px;padding-block:12px 19px}
+ .bento-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .bento-specimen{min-height:160px;padding:11px}
+ .bento-ledger{padding:10px}
+ .bento-workspace .workspace-title h1{max-width:none}
+ .bento-progress .workflow-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ .bento-demo .drawing-top{min-height:38px}
+ .bento-demo .drawing-readout{min-height:0}
+ .bento-side{grid-template-columns:1fr}
+ .bento-specimen{min-height:145px}
+ .specimen-stack{width:37%}
+ .specimen-body{margin-top:12px}
+ .bento-ledger .preview-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bento-ledger .preview-ledger>div{display:block;padding:5px}
+ .bento-ledger .preview-ledger dd{margin-top:4px;text-align:left;overflow-wrap:anywhere}
+}
+@media(min-width:751px){.bento-specimen{grid-row:1}.bento-ledger{grid-row:2}}
+@media(min-width:431px) and (max-width:750px){.bento-specimen{grid-column:1;grid-row:1}.bento-ledger{grid-column:2;grid-row:1}}

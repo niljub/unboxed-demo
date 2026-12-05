@@ -2,37 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1311">
+<meta name="theme-color" content="#0b0d0c">
 <meta name="description" content="Try Unboxed application checkpoints, isolated forks, and defined runs in a browser simulation.">
 <title>Unboxed · Checkpoint workspace</title>
 <link rel="icon" href="./mark-field.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css">
 <script src="./checkpoint.js" defer></script>
 </head>
-<body class="field-workspace">
+<body class="field-workspace bento-workspace">
 <a class="skip" href="#main">Skip to content</a>
 <header class="product-header"><div class="wrap header-inner">
 <a class="brand" href="./" aria-label="Unboxed home"><img src="./mark-field.svg" alt="" width="31" height="31">unboxed<span class="brand-dot">.</span></a>
-<span class="edition">EXPERIMENT / 001</span>
+
 <nav aria-label="Product navigation"><a class="header-link" href="./">Product home</a><button type="button" class="button small outline" id="reset-demo">Reset demo</button></nav>
 </div></header>
 <main class="wrap workspace" id="main">
-<div class="drawing-top worksheet-label"><b>SHEET 01</b><span>ORDERS API / ISOLATION</span><span class="drawing-mode">SANDBOX WORKSPACE</span></div>
+
 <div class="workspace-title"><div><p class="label"><span class="pulse"></span> INTERACTIVE SIMULATION</p><h1>Checkpoint workspace</h1><p class="intro">Two forks, one checkpoint. Write to one and verify that the other stays untouched.</p></div><a class="text-link" href="./run-lab.html">Earlier SQL demo →</a></div>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
 <noscript><p>This simulation needs JavaScript. No server is involved.</p></noscript>
+<div class="capture-bento">
 <section class="cp-panel cp-source" aria-labelledby="checkpoint-title">
 <div class="panel-top"><div><p class="label">01 / CAPTURE</p><h2 id="checkpoint-title">Choose a checkpoint</h2></div><span class="tag info">READ-ONLY</span></div>
 <div class="control-grid"><div><label for="checkpoint">Sample capture</label><select id="checkpoint"></select></div><button class="button primary" id="fork" type="button" disabled>Create fork <span aria-hidden="true">+</span></button></div>
 <div id="checkpoint-details" class="component-grid"></div>
 <div class="capture-tools"><button class="button small outline" type="button" id="capture">Capture sample state</button><span class="fine">Simulate publishing a refreshed baseline.</span></div>
 </section>
+<section class="cp-panel bento-progress" aria-labelledby="progress-title"><p class="label">THIS EXPERIMENT</p><h2 id="progress-title">Run progress</h2>
 <ol class="workflow-strip" aria-label="Experiment progress">
 <li id="route-capture" data-state="ready"><b>01</b> <span>Checkpoint ready</span></li>
 <li id="route-fork"><b>02</b> <span>Make two forks</span></li>
 <li id="route-run"><b>03</b> <span>Replay a job</span></li>
 <li id="route-verify"><b>04</b> <span>Check isolation</span></li>
-</ol>
+</ol></section>
+</div>
 <div class="work-grid">
 <section class="cp-panel" aria-labelledby="forks-title"><div class="panel-top"><div><p class="label">02 / FORK</p><h2 id="forks-title">Writable forks</h2></div><span class="tag" id="fork-count">0 / 2</span></div><p class="fine">Use two forks from the same checkpoint to compare results.</p><div id="forks"></div></section>
 <section class="cp-panel" aria-labelledby="jobs-title"><div class="panel-top"><div><p class="label">03 / RUN</p><h2 id="jobs-title">Run a job</h2></div><span class="tag">ORDERS API</span></div>
