@@ -1,17 +1,17 @@
 # Unboxed Pages
 
-The front page and dashboard lead with **Postgres branch**: a synthetic baseline fails at 65, the candidate passes at 40, and both simulate cleanup. `dashboard.html#postgres` opens the request dialog without submitting a job. No PostgreSQL server, repository checkout, or production data runs on this site. The local pilot is different: it uses a real disposable database with bundled synthetic data.
-Public-facing Unboxed landing page and browser-only demonstration. The demo
-uses fictional data. It requires no sign-in, secrets, network calls, Go server,
-or Podman. No real workloads run here. The private platform source is not
-included in this publication directory.
+The new landing page and `dashboard.html` demonstrate **whole-application
+checkpoints** for a fictional Orders API. Capture sample state, make two writable
+forks, run a predefined replay, and compare the baseline and both forks.
+A refreshed checkpoint does not change existing forks. Reset or reload to clear
+the state. This is a static browser simulation; there is no server, PostgreSQL,
+real data, or connection to the private backend.
 
 ## Preview
-Open `index.html` in a browser to view the landing page. Or run
-`python3 -m http.server 8080` from this directory and open
-`http://localhost:8080/`. To try the workflow, open the demo, select an
-approved template, launch a sample run, and then switch between Developer,
-Operator, and Viewer.
+
+Run `python3 -m http.server 8080` from this directory and open
+`http://localhost:8080/`. The demo also works from local files.
+CI covers the flow at 320, 393 and 1440 pixels.
 
 ## Publish on GitHub Pages
 1. Create a separate **public website-only** repository, e.g.
@@ -28,6 +28,8 @@ Operator, and Viewer.
 
 Official instructions: [Configure a GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
-## Operations console
+## Earlier demo
 
-Open `dashboard.html` for the full interactive demo. It includes eight navigation sections, fictional run history, filters, template YAML downloads, independent approval and role switching, simulated execution with logs, cancellation, and JSON evidence export. The dashboard keeps state in page memory; reset or reload restores the initial fixtures. Planned resources are marked and cannot be launched. No external service or real infrastructure is connected. The original demos remain available.
+`run-lab.html` keeps the previous SQL-focused operations console and its
+role, approvals, logs, configuration, and export flows. The original
+`dashboard.html#postgres` and `dashboard.html#rehearsal` links redirect there.

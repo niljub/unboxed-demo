@@ -1,7 +1,7 @@
 const {test,expect}=require("@playwright/test");
 test("dashboard replay, independent approval and role restrictions",async({page})=>{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.goto("http://127.0.0.1:8080/dashboard.html");
+  await page.goto("http://127.0.0.1:8080/run-lab.html");
   await expect(page.getByRole("heading",{name:"Overview",exact:true})).toBeVisible();
   await page.locator("[data-page=templates]").click();
   await expect(page.getByRole("heading",{name:"Run templates",exact:true})).toBeVisible();
@@ -41,7 +41,7 @@ test("dashboard replay, independent approval and role restrictions",async({page}
 });
 test("mobile navigation and download",async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto("http://127.0.0.1:8080/dashboard.html");
+  await page.goto("http://127.0.0.1:8080/run-lab.html");
   await page.getByRole("button",{name:"More",exact:true}).click();
   await page.getByRole("button",{name:"Run templates",exact:true}).click();
   await page.getByRole("button",{name:"View YAML"}).first().click();
@@ -55,10 +55,10 @@ test("mobile navigation and download",async({page})=>{
 for (const width of [320, 393, 1440]) {
   test(`shared product navigation and theme at ${width}px`, async ({page}) => {
     await page.setViewportSize({width,height:900});
-    for (const route of ["index","dashboard","incident","manifests","demo"]) {
+    for (const route of ["run-lab","incident","manifests","demo"]) {
       await page.goto(`http://127.0.0.1:8080/${route}.html`);
       const nav = page.getByRole("navigation",{name:"Product navigation",exact:true});
-      if (route==="dashboard" && width<=680) {
+      if (route==="run-lab" && width<=680) {
         await expect(page.getByRole("navigation",{name:"Workspace",exact:true})).toBeVisible();
         await expect(nav).toBeHidden();
       } else {
@@ -68,8 +68,7 @@ for (const width of [320, 393, 1440]) {
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mint").trim())).toBe("#6af2b8");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
-    await page.goto("http://127.0.0.1:8080/index.html");
-    await page.getByRole("link",{name:"Try a Postgres run",exact:true}).first().click();
+    await page.goto("http://127.0.0.1:8080/run-lab.html#postgres");
     await expect(page.getByRole("heading",{name:"Request a run",exact:true})).toBeVisible();
     await page.getByRole("button",{name:"Close dialog"}).click();
     if(width<=680) {
@@ -87,7 +86,7 @@ for (const width of [320, 393, 1440]) {
 
 test("phone approval flow keeps the bottom navigation and logs usable",async({page})=>{
   await page.setViewportSize({width:360,height:720});
-  await page.goto("http://127.0.0.1:8080/dashboard.html");
+  await page.goto("http://127.0.0.1:8080/run-lab.html");
   const nav=page.getByRole("navigation",{name:"Workspace",exact:true});
   await nav.getByRole("button",{name:"More",exact:true}).click();
   await expect(page.locator("#more-nav")).toBeVisible();
@@ -111,8 +110,7 @@ test("phone approval flow keeps the bottom navigation and logs usable",async({pa
 
 test("Postgres baseline, next revision and fresh rerun need no ticket",async({page})=>{
   await page.setViewportSize({width:393,height:852});
-  await page.goto("http://127.0.0.1:8080/index.html");
-  await page.getByRole("link",{name:"Try a Postgres run",exact:true}).first().click();
+  await page.goto("http://127.0.0.1:8080/run-lab.html#postgres");
   await expect(page.locator("#new-template")).toHaveValue("postgres-branch");
   await expect(page.locator("#new-ticket")).toBeHidden();
   await page.getByRole("button",{name:"Submit request",exact:true}).click();
@@ -132,8 +130,7 @@ test("Postgres baseline, next revision and fresh rerun need no ticket",async({pa
 
 test("mobile release rehearsal compares both revisions and records cleanup", async ({page}) => {
   await page.setViewportSize({width:320,height:760});
-  await page.goto("http://127.0.0.1:8080/index.html");
-  await page.getByRole("link",{name:"Try a release rehearsal",exact:true}).first().click();
+  await page.goto("http://127.0.0.1:8080/run-lab.html#rehearsal");
   await expect(page.locator("#new-template")).toHaveValue("release-rehearsal");
   await expect(page.locator("#new-mode")).toBeHidden();
   await expect(page.locator("#new-ticket")).toBeHidden();
@@ -146,4 +143,66 @@ test("mobile release rehearsal compares both revisions and records cleanup", asy
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole("button",{name:"Run again",exact:true}).click();
   await expect(page.locator("#new-template")).toHaveValue("release-rehearsal");
+});
+
+for(const width of [320,393,1440]){
+ test(`checkpoint isolation, reset and read-only state at ${width}px`,async({page})=>{
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.setViewportSize({width,height:900});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  await expect(page.getByRole("heading",{name:"Fork the whole app."})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  await page.getByRole("link",{name:/Try the dashboard/}).click();
+  await expect(page.getByRole("heading",{name:"Checkpoint workspace"})).toBeVisible();
+  await expect(page.getByRole("button",{name:/Run on fork/})).toBeDisabled();
+  await expect(page.locator("#checkpoint-details")).toContainText("rules v3");
+  const create=page.getByRole("button",{name:/Create fork/});
+  await create.click();await create.click();
+  await expect(create).toBeDisabled();
+  await page.getByLabel("Target fork").selectOption("Fork A");
+  const run=page.getByRole("button",{name:/Run on fork/});
+  await run.click();
+  await expect(page.locator("#proof-label")).toHaveText("VERIFIED IN DEMO");
+  const comparison=page.locator("#comparison");
+  await expect(comparison.locator("div").nth(0)).toContainText("4 orders · 120 credits");
+  await expect(comparison.locator("div").nth(1)).toContainText("5 orders · 150 credits");
+  await expect(comparison.locator("div").nth(2)).toContainText("4 orders · 120 credits");
+  await run.click();
+  await expect(page.getByRole("heading",{name:"Batch already applied"})).toBeVisible();
+  await page.getByRole("button",{name:"Reset fork a"}).click();
+  await expect(comparison.locator("div").nth(1)).toContainText("4 orders · 120 credits");
+  await page.getByLabel("Job",{exact:true}).selectOption("inspect");
+  await run.click();
+  await expect(page.getByRole("heading",{name:"Environment check completed"})).toBeVisible();
+  await page.getByRole("button",{name:"Delete fork b"}).click();
+  await expect(create).toBeEnabled();
+  await page.getByLabel("Sample capture").selectOption("CP-020");
+  await create.click();
+  await expect(comparison.locator("div").nth(2)).toContainText("3 orders · 95 credits");
+  await page.getByRole("button",{name:"Reset demo"}).click();
+  await expect(page.locator("#fork-count")).toHaveText("0 / 2");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  expect(errors).toEqual([]);
+ });
+}
+test("existing deep link still opens the earlier rehearsal demo",async({page})=>{
+ await page.goto("http://127.0.0.1:8080/dashboard.html#rehearsal");
+ await expect(page).toHaveURL(/run-lab\.html#rehearsal$/);
+ await expect(page.locator("#new-template")).toHaveValue("release-rehearsal");
+});
+
+test("publishing a refreshed checkpoint does not rebase existing forks",async({page})=>{
+ await page.goto("http://127.0.0.1:8080/dashboard.html");
+ const create=page.getByRole("button",{name:/Create fork/});
+ await create.click();
+ await page.getByRole("button",{name:"Capture sample state"}).click();
+ await expect(page.getByLabel("Sample capture")).toHaveValue("CP-022");
+ await expect(page.locator("#checkpoint-details")).toContainText("rules v4");
+ await create.click();
+ await expect(page.locator("#forks article").nth(0)).toContainText("CP-021");
+ await expect(page.locator("#forks article").nth(1)).toContainText("CP-022");
+ await page.getByLabel("Target fork").selectOption("Fork A");
+ await page.getByRole("button",{name:/Run on fork/}).click();
+ await expect(page.locator("#proof-label")).toHaveText("WAITING");
+ await expect(page.locator("#proof-note")).toContainText("same checkpoint");
 });
