@@ -1,0 +1,74 @@
+/* CRT console: solid surfaces, ruled edges, and reverse-video state labels. */
+@font-face{
+ font-family:"IBM Plex Mono";src:url("./fonts/ibm-plex-mono-400.woff2") format("woff2");
+ font-weight:400;font-display:swap
+}
+@font-face{
+ font-family:"IBM Plex Mono";src:url("./fonts/ibm-plex-mono-600.woff2") format("woff2");
+ font-weight:600 900;font-display:swap
+}
+:root.terminal-mode{
+ --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+ --mint:var(--accent-fg);--shadow:none;
+ --console-fill:color-mix(in srgb,var(--panel) 95%,var(--accent));
+ --alert-ink:color-mix(in srgb,var(--text) 45%,var(--write-edge));
+}
+:root[data-checkpoint-theme=crt-green]{--console-fill:#0d1809}
+.terminal-mode :is(h1,h2,h3,.brand,.top nav,.button,button,select,input,pre,code,.kicker,.footer){font-family:var(--mono)}
+.terminal-mode :is(h1,h2,h3,.brand){font-weight:600}
+.terminal-mode .brand,.terminal-mode .header-inner .brand{letter-spacing:-.06em}
+.terminal-mode .workspace-title h1,.terminal-mode .doc h1{letter-spacing:-.06em;color:var(--accent-fg)}
+.terminal-mode .landing-hero h1{letter-spacing:-.075em}
+.terminal-mode .landing-section h2{letter-spacing:-.05em}
+.terminal-mode .pulse,.terminal-mode .pass i,.terminal-mode .event i,.terminal-mode .dot{border-radius:0;box-shadow:none}
+.terminal-mode .hero-aside{border-left-width:3px}
+.terminal-mode .bento-demo .drawing-top{background:var(--console-fill);padding-left:0;gap:12px}
+.terminal-mode .bento-demo .drawing-top b{padding-inline:10px;background:var(--accent);color:var(--accent-ink);letter-spacing:-.035em}
+.terminal-mode .bento-demo .drawing-mode{margin-left:auto}
+.terminal-mode .drawing-svg text{font-family:var(--mono)}
+.terminal-mode .bento-specimen{background:var(--console-fill);border-left-width:5px}
+.terminal-mode .bento-specimen::before{content:none}
+.terminal-mode .specimen-stack{width:37%;opacity:.55}
+.terminal-mode .specimen-stack i,.terminal-mode .specimen-stack i:nth-child(3){background:var(--console-fill);border-color:var(--accent-edge)}
+.terminal-mode .specimen-stack i:nth-child(2){border-style:dashed}
+.terminal-mode .specimen-stack i:nth-child(3){background:var(--panel)}
+.terminal-mode .bento-ledger,.terminal-mode .bento-workspace .bento-progress{background:var(--panel);border-top:3px double var(--edge)}
+.terminal-mode .bento-ledger .preview-ledger>div:nth-child(odd),.terminal-mode .bento-workspace .component-grid>div:nth-child(even){background:var(--console-fill)}
+.terminal-mode .bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2){background:var(--write-bg)}
+.terminal-mode .bento-demo[data-stage=replay] .fork-ink-a{filter:none}
+.terminal-mode .bento-landing .steps article{background:var(--panel);border-top:3px solid var(--edge)}
+.terminal-mode .bento-landing .steps article:first-child,.terminal-mode .bento-workspace .cp-source{background:var(--console-fill);border-top:3px solid var(--accent-edge)}
+.terminal-mode .bento-landing .steps article:last-child{border-top-color:var(--write-edge)}
+.terminal-mode .bento-workspace .evidence-panel{border-top:3px double var(--edge)}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed]{background:var(--write-bg)}
+.terminal-mode .bento-workspace #comparison>div[data-outcome=changed] :is(b,span,small){color:var(--write)}
+.terminal-mode .bento-workspace :is(.job-result,.control-grid select,.fork-card .button){border-radius:0}
+
+/* Reference pages and the older demos share tokens, typography, and status colors. */
+.terminal-mode :is(.top,.console-top){border-bottom-color:var(--accent-edge)}
+.terminal-mode :is(.nav-demo,.notice,.sim pre,.workspace,.rehearsal-results article,.badge,.demo-label,.avatar,.stat,.run,.tag,dialog,select,input,button,#toast){border-radius:0}
+.terminal-mode .nav-demo{border-color:var(--accent-edge)}
+.terminal-mode .nav-demo:hover{background:var(--console-fill)}
+.terminal-mode .doc pre,.terminal-mode .playground pre,.terminal-mode .console-page pre,.terminal-mode .sim pre{color:var(--text);background:var(--well);border:1px solid var(--line)}
+.terminal-mode :is(.doc,.console-page,.playground) :is(.card,.panel,.stat){background:var(--panel)}
+.terminal-mode :is(.doc,.console-page,.playground) :is(.primary,#submit){background:var(--accent);color:var(--accent-ink);border-color:var(--accent-edge)}
+.terminal-mode :is(.doc,.console-page,.playground) :is(.primary,#submit):hover:not(:disabled){background:var(--accent-hover);color:var(--accent-ink)}
+.terminal-mode :is(.console-page,.playground) :is(select,input,.run){background:var(--well);color:var(--text);border-color:var(--line)}
+.terminal-mode :is(.console-page,.playground) :is(.notice,.demo-label,.danger){background:var(--panel);color:var(--alert-ink);border-color:var(--write-edge)}
+.terminal-mode .pg-intro{background:var(--console-fill);border-color:var(--accent-edge)}
+.terminal-mode .console-page :is(.avatar,#toast),.terminal-mode .sidebar nav button:is(.active,:hover){background:var(--console-fill);color:var(--text)}
+.terminal-mode .console-page :is(.avatar,#toast){border:1px solid var(--accent-edge);box-shadow:none}
+.terminal-mode .sidebar :is(.navlabel,.sidefoot,nav button){color:var(--muted)}
+.terminal-mode .chart i{background:var(--accent-edge);border-radius:0}
+.terminal-mode .console-page dialog::backdrop{background:#000b}
+.terminal-mode .playground button:focus-visible,.terminal-mode .playground select:focus-visible,.terminal-mode .playground pre:focus-visible{outline-color:var(--focus)}
+@media(max-width:750px){
+ .terminal-mode .landing-hero h1{font-size:clamp(2.6rem,11.3vw,5.25rem)}
+}
+.terminal-mode .bento-landing .steps article{border-inline:1px solid var(--line);padding-inline:15px}
+.terminal-mode .console-page .badge:before{border-radius:0}
+.terminal-mode .console-page .badge:is(.succeeded,.online,.allowed,.cleaned),.terminal-mode .playground .badge[data-status=succeeded]{background:var(--accent);color:var(--accent-ink)}
+.terminal-mode .console-page .badge:is(.failed,.denied,.cleanup-failed),.terminal-mode .playground .badge[data-status=cancelled]{background:var(--write-bg);color:var(--write)}
+.terminal-mode :is(.console-page,.playground) .badge:is(.running,.approved,.queued,.pending-approval,.require-approval,[data-status=running]){background:var(--console-fill);color:var(--text);border:1px solid var(--edge)}
+.terminal-mode .header-inner nav{align-items:center}
+.terminal-mode .header-inner nav :is(.theme-trigger,.button.small){min-height:44px}

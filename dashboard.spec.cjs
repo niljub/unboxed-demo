@@ -65,7 +65,7 @@ for (const width of [320, 393, 1440]) {
         await expect(nav.getByRole("link")).toHaveCount(4);
         await expect(nav.getByRole("link",{name:/Open dashboard/})).toBeVisible();
       }
-      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mint").trim())).toBe("#6af2b8");
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--mint").trim().toLowerCase())).toBe("#56ff00");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     await page.goto("http://127.0.0.1:8080/run-lab.html#postgres");
@@ -285,4 +285,41 @@ test("the preset picker fits a narrow mobile header",async({page})=>{
   await page.getByRole("button",{name:"Done",exact:true}).click();
   await page.getByRole("group",{name:"Checkpoint walkthrough"}).getByRole("button",{name:/Replay/}).click();
   await expect(page.locator("#drawing-outcome")).toContainText("Fork A changed");
+});
+
+test("flat CRT panels and self-hosted typography on every route", async ({page})=>{
+  const base="http://127.0.0.1:8080";
+  const routes={
+    "index":".bento-specimen,.bento-ledger,.steps article",
+    "dashboard":".cp-panel",
+    "run-lab":".panel,.stat",
+    "incident":".sim .panel",
+    "manifests":".doc pre",
+    "demo":".playground .panel",
+  };
+  for (const width of [320,393,1440]) {
+    await page.setViewportSize({width,height:900});
+    for (const [route,selector] of Object.entries(routes)) {
+      await page.goto(`${base}/${route}.html`);
+      const design=await page.evaluate(async selector=>{
+        const faces=await document.fonts.load('600 18px "IBM Plex Mono"');
+        const panel=document.querySelector(selector);
+        return {
+          font: getComputedStyle(document.querySelector("h1")).fontFamily,
+          loaded: faces.length===1 && faces[0].status==="loaded",
+          flat: !!panel && [...document.querySelectorAll(selector)].every(el=>getComputedStyle(el).backgroundImage==="none"),
+          scrollWidth: document.documentElement.scrollWidth,
+          theme: document.documentElement.dataset.checkpointTheme,
+        };
+      },selector);
+      expect(design).toMatchObject({loaded:true,flat:true,theme:"crt-green"});
+      expect(design.font).toContain("IBM Plex Mono");
+      expect(design.scrollWidth).toBeLessThanOrEqual(width);
+    }
+  }
+  await page.goto(base+"/index.html");
+  await page.getByLabel("Theme picker").click();
+  await page.getByRole("button",{name:"Amber CRT",exact:true}).click();
+  await page.goto(base+"/manifests.html");
+  await expect(page.locator("html")).toHaveAttribute("data-checkpoint-theme","crt-amber");
 });

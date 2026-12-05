@@ -36,8 +36,7 @@
  .header-inner nav .button.small{padding-inline:8px;font-size:.73rem}
 }
 
-/* Presets recolor the actual surfaces, not just the picker swatches.
-   Bento Mint keeps the original declaration values and gradients. */
+/* Presets recolor the actual surfaces, not just the picker swatches. */
 .theme-alternate .brand-dot,.theme-alternate .accent-text,.theme-alternate .text-link,.theme-alternate .label{color:var(--accent-fg)}
 .theme-alternate .text-link:hover,.theme-alternate .top nav a:hover,.theme-alternate .footer a:hover{color:var(--accent-fg)}
 .theme-alternate .pulse{background:var(--accent-fg)}
@@ -51,17 +50,11 @@
 .theme-alternate .bento-demo .drawing-controls button[aria-pressed=true]{background:var(--accent-well);color:var(--accent-well-fg)}
 .theme-alternate .drawing-controls button:hover:not([aria-pressed=true]){background:var(--raised)}
 .theme-alternate .bento-demo .drawing-readout{border-color:var(--line);background:var(--panel)}
-.theme-alternate .bento-specimen{background:radial-gradient(ellipse at 115% 110%,color-mix(in srgb,var(--write) 19%,transparent),transparent 58%),radial-gradient(ellipse at 84% 7%,var(--accent-well),transparent 74%),var(--panel)}
-.theme-alternate .bento-specimen::before{background-image:repeating-linear-gradient(24deg,transparent 0 14px,var(--accent-edge) 14px 15px,transparent 15px 28px);opacity:.2}
 .theme-alternate .specimen-body .label,.theme-alternate .specimen-body>p:last-child{color:var(--text)}
-.theme-alternate .specimen-stack i{background:linear-gradient(135deg,var(--accent-well),transparent);border-color:var(--accent-edge);box-shadow:0 12px 23px color-mix(in srgb,var(--text) 15%,transparent)}
 .theme-alternate .bento-ledger .preview-ledger>div{background:var(--well);border-color:var(--line)}
 .theme-alternate .bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2){border-color:var(--write-edge);background:var(--write-bg)}
 .theme-alternate .bento-demo[data-stage=replay] .preview-ledger>div:nth-child(2) dd{color:var(--write)}
 .theme-alternate .bento-landing .steps article{background:var(--panel);border-color:var(--line)}
-.theme-alternate .bento-landing .steps article:first-child,.theme-alternate .bento-workspace .cp-source{background:radial-gradient(ellipse at 0% 0%,var(--accent-well),var(--panel) 76%)}
-.theme-alternate .bento-landing .steps article:last-child{background:radial-gradient(ellipse at 110% 0%,var(--write-bg),var(--panel) 76%)}
-.theme-alternate .bento-workspace .bento-progress{background:radial-gradient(ellipse at 108% -12%,var(--accent-well),var(--panel) 69%)}
 .theme-alternate .bento-workspace .fork-card,.theme-alternate .bento-workspace .component-grid>div{background:var(--well)}
 .theme-alternate .bento-workspace #comparison>div[data-outcome=changed]{background:var(--write-bg);border-color:var(--write-edge)}
 .theme-alternate .bento-workspace [data-outcome=changed] .delta-label{color:var(--write)}
@@ -135,14 +128,9 @@
 .terminal-mode .bento-demo .drawing-readout{border-top-color:var(--edge)}
 .terminal-mode .drawing-readout b,.terminal-mode .cp-panel h2,.terminal-mode .ledger-heading h2{font-family:var(--mono);letter-spacing:-.055em}
 .terminal-mode .bento-specimen,.terminal-mode .bento-workspace .cp-source,.terminal-mode .bento-workspace .bento-progress,.terminal-mode .bento-landing .steps article{background:var(--panel)}
-.terminal-mode .bento-specimen::before{
- background:repeating-linear-gradient(0deg,transparent 0 7px,var(--accent-edge) 7px 8px,transparent 8px 12px);
- opacity:.14;mask-image:linear-gradient(to left,#000,transparent 84%)
-}
 .terminal-mode .specimen-body .label{color:var(--accent-fg)}
 .terminal-mode .specimen-body h2{font-family:var(--mono);letter-spacing:-.066em}
 .terminal-mode .specimen-stack i{border-radius:0;box-shadow:none;background:var(--panel);border-color:var(--accent-edge)}
-.terminal-mode .specimen-stack i:nth-child(3){background:repeating-linear-gradient(90deg,var(--panel) 0 6px,var(--accent-edge) 6px 7px)}
 .terminal-mode .preview-ledger>div,.terminal-mode .bento-workspace .fork-card,.terminal-mode .bento-workspace .component-grid>div,.terminal-mode .workflow-strip li{background:var(--well)}
 .terminal-mode .theme-panel{box-shadow:6px 6px 0 color-mix(in srgb,var(--text) 45%,transparent);border-color:var(--accent-edge)}
 .terminal-mode .theme-grid{gap:4px}
