@@ -27,14 +27,19 @@
 <div id="checkpoint-details" class="component-grid"></div>
 <div class="capture-tools"><button class="button small outline" type="button" id="capture">Capture sample state</button><span class="fine">Simulate publishing a refreshed baseline.</span></div>
 </section>
-<div class="sheet-connector" aria-hidden="true"><span>CHECKPOINT → WRITABLE COPIES → TEST OUTPUT</span></div>
+<ol class="workflow-strip" aria-label="Experiment progress">
+<li id="route-capture" data-state="ready"><b>01</b> <span>Checkpoint ready</span></li>
+<li id="route-fork"><b>02</b> <span>Make two forks</span></li>
+<li id="route-run"><b>03</b> <span>Replay a job</span></li>
+<li id="route-verify"><b>04</b> <span>Check isolation</span></li>
+</ol>
 <div class="work-grid">
 <section class="cp-panel" aria-labelledby="forks-title"><div class="panel-top"><div><p class="label">02 / FORK</p><h2 id="forks-title">Writable forks</h2></div><span class="tag" id="fork-count">0 / 2</span></div><p class="fine">Use two forks from the same checkpoint to compare results.</p><div id="forks"></div></section>
 <section class="cp-panel" aria-labelledby="jobs-title"><div class="panel-top"><div><p class="label">03 / RUN</p><h2 id="jobs-title">Run a job</h2></div><span class="tag">ORDERS API</span></div>
 <form id="run-form"><label for="target">Target fork</label><select id="target" disabled></select><label for="job">Job</label><select id="job"><option value="batch">Replay sample batch</option><option value="inspect">Check environment state</option></select><p class="fine" id="job-note"></p><button class="button primary" id="run" disabled>Run on fork <span aria-hidden="true">→</span></button></form>
 <div id="job-result" class="job-result" hidden></div></section>
+<section class="cp-panel evidence-panel" aria-labelledby="evidence-title"><div class="panel-top"><div><p class="label">04 / VERIFY</p><h2 id="evidence-title">Verify isolation</h2></div><span class="tag" id="proof-label">WAITING</span></div><p class="fine" id="proof-note"></p><div id="comparison" class="component-grid"></div><details><summary>Activity log</summary><ol id="events"></ol></details></section>
 </div>
-<section class="cp-panel" aria-labelledby="evidence-title"><div class="panel-top"><div><p class="label">04 / VERIFY</p><h2 id="evidence-title">Verify isolation</h2></div><span class="tag" id="proof-label">WAITING</span></div><p class="fine" id="proof-note"></p><div id="comparison" class="component-grid"></div><details><summary>Activity log</summary><ol id="events"></ol></details></section>
 </main>
 <footer class="wrap footer"><a class="brand" href="./"><img src="./mark-field.svg" width="24" height="24" alt="">unboxed<span class="brand-dot">.</span></a><span>Browser-only simulation · no API, database, or infrastructure is provisioned.</span></footer>
 </body></html>

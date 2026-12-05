@@ -42,7 +42,7 @@ if (["#postgres","#rehearsal"].includes(location.hash)) {
     report(id+" created from "+c.id+".");
     evidence=null;
     render(id);
-    $("target").focus();
+    if(forks.length===2)$("target").focus();
   }
   function resetFork(fork) {
     const source=parentOf(fork);
@@ -72,8 +72,24 @@ if (["#postgres","#rehearsal"].includes(location.hash)) {
       tools.append(action("Reset "+f.id.toLowerCase(),()=>resetFork(f)),action("Delete "+f.id.toLowerCase(),()=>remove(f)));
       card.append(top,element("p",summary(f),"fine"),element("p",parentOf(f).api+" · "+f.config,"fine"),tools);return card;
     }));
+    renderProgress();
     renderEvidence();
     $("events").replaceChildren(...(events.length?events:["No activity yet."]).map(x=>element("li",x)));
+  }
+  function renderProgress() {
+    const pair = forks.length===2 && forks[0].checkpoint===forks[1].checkpoint;
+    $("route-fork").dataset.state=pair?"ready":"";
+    $("route-fork").querySelector("span").textContent=pair?"Both forks ready":forks.length===2?"Match checkpoints":"Make two forks";
+    $("route-run").dataset.state=evidence?"ready":"";
+    $("route-run").querySelector("span").textContent=evidence?"Replay completed":"Replay a job";
+    $("route-verify").dataset.state=evidence?.verified?"verified":"";
+    $("route-verify").querySelector("span").textContent=evidence?.verified?"Isolation verified":"Check isolation";
+  }
+  function evidenceCell(title,state,change,kind="") {
+    const cell=entry(title,summary(state));
+    if(kind)cell.dataset.outcome=kind;
+    if(change)cell.append(element("small",change,"delta-label"));
+    return cell;
   }
   function renderEvidence() {
     const cp=evidence?catalog.find(c=>c.id===evidence.checkpoint):baseline();
@@ -85,7 +101,17 @@ if (["#postgres","#rehearsal"].includes(location.hash)) {
         ? "The write changed "+evidence.target+" only. "+evidence.peer+" and "+cp.id+" stayed unchanged."
         : "One fork changed. Create two forks from the same checkpoint and replay on one to verify isolation."
       : "Create two forks from one checkpoint, then replay the batch on just one.";
-    $("comparison").replaceChildren(entry(cp.id+" · baseline",summary(cp)),...forks.map(f=>entry(f.id+" · "+f.checkpoint,summary(f))));
+    const rows = forks.map(f=>{
+      if(f.id===evidence?.target) {
+        const {orders,credits}=evidence.delta;
+        return evidenceCell(f.id+" · "+f.checkpoint,f,"+"+orders+" order · +"+credits+" credits","changed");
+      }
+      if(evidence?.verified && f.id===evidence.peer) {
+        return evidenceCell(f.id+" · "+f.checkpoint,f,"No change in this run","untouched");
+      }
+      return evidenceCell(f.id+" · "+f.checkpoint,f,"");
+    });
+    $("comparison").replaceChildren(evidenceCell(cp.id+" · baseline",cp,"Read-only","untouched"),...rows);
     $("job-result").hidden=!jobsResult;
     if(jobsResult)$("job-result").replaceChildren(element("h3",jobsResult.title),element("p",jobsResult.note,"fine"));
   }
@@ -117,7 +143,7 @@ if (["#postgres","#rehearsal"].includes(location.hash)) {
       const start=view(target), saved=view(cp), other=peer&&view(peer);
       target.orders++;target.total+=cp.batch;target.applied=true;
       const verified=Boolean(peer&&equal(other,peer)&&equal(saved,cp)&&!equal(start,target));
-      evidence={checkpoint:cp.id,target:target.id,peer:peer?.id,verified};
+      evidence={checkpoint:cp.id,target:target.id,peer:peer?.id,verified,delta:{orders:target.orders-start.orders,credits:target.total-start.total}};
       jobsResult={title:"Batch replay completed",note:target.id+": "+summary(start)+" → "+summary(target)+"."};
     }
     report(jobsResult.title+" on "+target.id+".");render(target.id);

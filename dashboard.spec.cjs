@@ -163,10 +163,13 @@ for(const width of [320,393,1440]){
   const run=page.getByRole("button",{name:/Run on fork/});
   await run.click();
   await expect(page.locator("#proof-label")).toHaveText("VERIFIED IN DEMO");
+  await expect(page.locator("#route-verify")).toContainText("Isolation verified");
   const comparison=page.locator("#comparison");
   await expect(comparison.locator("div").nth(0)).toContainText("4 orders · 120 credits");
   await expect(comparison.locator("div").nth(1)).toContainText("5 orders · 150 credits");
   await expect(comparison.locator("div").nth(2)).toContainText("4 orders · 120 credits");
+  await expect(comparison.locator("div").nth(1)).toContainText("+1 order · +30 credits");
+  await expect(comparison.locator("div").nth(2)).toContainText("No change in this run");
   await run.click();
   await expect(page.getByRole("heading",{name:"Batch already applied"})).toBeVisible();
   await page.getByRole("button",{name:"Reset fork a"}).click();
@@ -211,8 +214,8 @@ test("field guide uses mint actions and a distinct verified badge",async({page})
   const color=id=>page.locator(id).evaluate(node=>getComputedStyle(node).color);
   await page.goto("http://127.0.0.1:8080/index.html");
   await expect(page.locator("body")).toHaveCSS("background-color","rgb(13, 19, 17)");
-  await expect(page.getByRole("img",{name:/sample checkpoint holds three layers/})).toBeVisible();
-  expect(await page.locator(".drawing img").evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+  await expect(page.getByRole("img",{name:/Exploded view of an API/})).toBeVisible();
+  expect(await page.locator(".drawing-svg").evaluate(svg=>svg.getBoundingClientRect().width>0)).toBe(true);
   await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(130, 247, 184)");
   await page.getByRole("link",{name:/Try the dashboard/}).click();
   await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(23, 33, 29)");
@@ -224,3 +227,21 @@ test("field guide uses mint actions and a distinct verified badge",async({page})
   await page.getByRole("button",{name:/Run on fork/}).click();
   await expect(page.locator("#proof-label")).toHaveCSS("color","rgb(182, 255, 207)");
 });
+
+for(const width of [320,1440]){
+ test(`the landing cutaway tells the fork and replay story at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:900});
+  await page.goto("http://127.0.0.1:8080/index.html");
+  const controls=page.getByRole("group",{name:"Checkpoint walkthrough"});
+  await expect(controls.getByRole("button",{name:/Capture/})).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("[data-preview-total]").nth(1)).toHaveText("Not created");
+  await controls.getByRole("button",{name:/Fork/}).click();
+  await expect(page.locator("#drawing-outcome")).toHaveText("Two independent writable copies.");
+  await expect(page.locator("[data-preview-total]").nth(1)).toHaveText("4 orders");
+  await controls.getByRole("button",{name:/Replay/}).press("Space");
+  await expect(page.locator("#drawing-outcome")).toHaveText("Fork A changed. Fork B didn’t.");
+  await expect(page.locator("[data-preview-total]").nth(1)).toHaveText("5 orders · +1");
+  await expect(page.locator("[data-preview-total]").nth(2)).toHaveText("4 orders");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+ });
+}
