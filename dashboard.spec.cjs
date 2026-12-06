@@ -374,4 +374,4 @@ test("the cube and checkpoint schematic track the active palette",async({page})=
 });
 
 // CI invokes this entry point; include real browser runtime regression tests.
-require("./wasm-lab.spec.cjs");
+require("./wasm-lab.checks.cjs");
