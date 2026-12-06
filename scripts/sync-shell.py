@@ -5,9 +5,9 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"index": "01 / PRODUCT", "wasm-lab": "02 / LIVE DEMO", "manifests": "03 / GUIDES",
+ROUTES = {"index": "01 / PRODUCT", "jira-lab": "02 / LIVE DEMO", "wasm-lab": "SQLITE LAB", "manifests": "03 / GUIDES",
           "checkpoint-preview": "ARCHIVE", "run-lab": "ARCHIVE", "incident": "ARCHIVE", "run-control": "ARCHIVE"}
-LINKS = [("index", "Workflow", "./index.html#workflow"), ("wasm-lab", "Live demo", "./wasm-lab.html"),
+LINKS = [("index", "Workflow", "./index.html#workflow"), ("jira-lab", "Live demo", "./jira-lab.html"),
          ("manifests", "Guides", "./manifests.html")]
 ARCHIVE = {"checkpoint-preview", "run-lab", "incident", "run-control"}
 CUBE = (ROOT / "cube-glyph.svg").read_text().strip()
@@ -15,8 +15,8 @@ MARK = f'<a class="brand" href="./" aria-label="Unboxed home"><span class="cube-
 def footer(route):
     return f'''<footer class="product-footer"><div class="wrap console-footer">
   {MARK}
-  <span>{'SQLite WebAssembly · sample data only' if route in {'index', 'wasm-lab'} else 'Browser simulation · sample data only'}</span>
-  <a class="footer-end" href="{'./index.html#explainer' if route == 'wasm-lab' else './wasm-lab.html'}">{'Watch the explainer' if route == 'wasm-lab' else 'Open live demo'} <span aria-hidden="true">→</span></a>
+  <span>{'SQLite WebAssembly · sample data only' if route in {'index', 'wasm-lab', 'jira-lab'} else 'Browser simulation · sample data only'}</span>
+  <a class="footer-end" href="{'./index.html#explainer' if route in {'wasm-lab','jira-lab'} else './jira-lab.html'}">{'Watch the explainer' if route in {'wasm-lab','jira-lab'} else 'Open live demo'} <span aria-hidden="true">→</span></a>
 </div></footer>'''
 
 

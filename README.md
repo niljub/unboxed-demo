@@ -74,3 +74,27 @@ The animated landing walkthrough is optional. Its step buttons still work
 with reduced motion. The short silent MP4 uses on-screen text and has a written
 transcript on the landing page. Rebuild the MP4 and poster with
 `python3 scripts/render-explainer.py` (Pillow, DejaVu Sans Mono, FFmpeg).
+
+## Jira-style private and release UAT demo
+
+Open `jira-lab.html` over localhost or HTTPS. A synthetic scanner batch contains
+two findings routed to one team using a tiny synthetic asset lookup. The baseline
+creates two Jira-style tickets on retry. Private UAT runs the fixed preprocessor
+against the same checkpoint and creates one. Release UAT starts from a separate
+copy of that checkpoint, reuses the exact fixed preprocessor variant and adds a
+new detail-view variant. Inspect the tickets, findings, and pinned fingerprints.
+Reset discards only the selected environment's writes.
+
+The worker uses two real SQLite databases per fork, but it does not boot Jira,
+production services, or a separately deployed frontend. Fingerprints refer to
+bundled demo variants, not OCI images or Git revisions. The whole demo is
+synthetic, in memory, and needs no credentials.
+
+For a real integration pilot, Atlassian publishes the
+[Jira Software Data Center container](https://hub.docker.com/r/atlassian/jira-software/)
+and [guidance for non-production test environments](https://confluence.atlassian.com/adminjiraserver/creating-a-test-environment-for-jira-966063324.html).
+Use a separately licensed, private non-production instance and synthetic payloads
+first. Keep production credentials and integrations out of the fork. The first
+adapter acceptance test is to create a ticket using the
+[Jira REST API](https://developer.atlassian.com/server/jira/platform/jira-rest-api-example-create-issue-7897248/),
+retry the batch without a duplicate, and map that ticket back to both findings.

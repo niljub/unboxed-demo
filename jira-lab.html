@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="terminal-mode">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try private UAT and release UAT on a synthetic vulnerability-to-ticket pipeline.">
+<title>Unboxed · Jira workflow demo</title><link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css"><link rel="stylesheet" href="./crt.css"><link rel="stylesheet" href="./terminal.css?v=streamlined"><link rel="stylesheet" href="./jira-lab.css">
+<script src="./jira-lab.js" defer></script>
+</head>
+<body class="field-workspace bento-workspace jira-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="console-mast"><div class="wrap console-mast-inner">
+  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">02 / LIVE DEMO</span></div>
+  <nav class="console-links" aria-label="Product navigation">
+    <a href="./index.html#workflow">Workflow</a> <a href="./jira-lab.html" aria-current="page">Live demo</a> <a href="./manifests.html">Guides</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap workspace">
+<p class="label"><span class="pulse" aria-hidden="true"></span> LIVE DEMO / SYNTHETIC VULNERABILITY PIPELINE</p>
+<h1>Private UAT for every change.<br>Release UAT for the whole package.</h1>
+<p class="intro">Reproduce a duplicate-ticket bug, test the fix in a private copy, then replay the same check against the assembled release.</p>
+<div class="jira-flow" aria-label="Pipeline"><span>Scanner batch</span><b aria-hidden="true">→</b><span>Normalize + enrich</span><b aria-hidden="true">→</b><span>Jira-style tickets</span><b aria-hidden="true">→</b><span>Detail view</span></div>
+<p class="fine" id="engine" role="status">Preparing the browser checkpoint…</p>
+<noscript><p>Enable JavaScript to run this demo.</p></noscript>
+<section class="cp-panel" aria-labelledby="run-title">
+<h2 id="run-title">Run the workflow</h2>
+<div class="jira-actions">
+<div><p class="label">01 / REPRODUCE</p><button class="button outline" id="baseline" disabled>Run baseline</button><p class="fine">A retry creates duplicate tickets.</p></div>
+<div><p class="label">02 / PRIVATE UAT</p><button class="button primary" id="fix" disabled>Test the fix</button><p class="fine">A fresh fork uses a stable ticket key.</p></div>
+<div><p class="label">03 / RELEASE UAT</p><button class="button outline" id="release" disabled>Launch release UAT</button><p class="fine">Same fix, new detail view, clean state.</p></div>
+</div>
+<p id="outcome" class="jira-result" role="status">Run the baseline to see the fault.</p>
+<div class="jira-cards" id="checks" aria-label="Ticket counts by environment"></div>
+</section>
+<section class="cp-panel jira-evidence" aria-labelledby="evidence-title">
+<div class="panel-top"><h2 id="evidence-title">Inspect the selected run</h2><button class="button small outline" id="reset" disabled>Reset selected environment</button></div>
+<p id="evidence-context" class="fine">Run any step to see its tickets, findings and pinned inputs.</p>
+<div class="jira-actions" id="results"></div>
+<details id="fingerprints"><summary>Checkpoint and component fingerprints</summary><pre id="pins"></pre></details>
+</section>
+<p class="fine jira-scope">This demo runs the sample preprocessing logic and two SQLite databases in your browser. The ticket store is a Jira stand-in, not Atlassian Jira. No credentials, real findings, external connections or production data.</p>
+<p class="fine"><a href="./wasm-lab.html">Open the original SQLite checkpoint lab</a></p>
+</main>
+<footer class="product-footer"><div class="wrap console-footer">
+  <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a>
+  <span>SQLite WebAssembly · sample data only</span>
+  <a class="footer-end" href="./index.html#explainer">Watch the explainer <span aria-hidden="true">→</span></a>
+</div></footer>
+</body></html>

@@ -248,8 +248,8 @@ for(const width of [320,1440]){
 test("the legacy demo and dashboard URLs both open the live workspace", async ({page}) => {
   for (const route of ["dashboard","demo"]) {
     await page.goto(`http://127.0.0.1:8080/${route}.html`);
-    await expect(page).toHaveURL(/wasm-lab\.html$/);
-    await expect(page.getByRole("heading",{name:"Checkpoint workspace"})).toBeVisible();
+    await expect(page).toHaveURL(/jira-lab\.html$/);
+    await expect(page.getByRole("heading",{name:"Private UAT for every change. Release UAT for the whole package."})).toBeVisible();
   }
 });
 
@@ -304,7 +304,7 @@ test("the shared shell keeps one live demo and older prototypes are in Guides", 
   await expect(nav.getByRole("link")).toHaveText(["Workflow","Live demo","Guides"]);
   const live=nav.getByRole("link",{name:"Live demo",exact:true});
   await live.click();
-  await expect(page).toHaveURL(/wasm-lab\.html$/);
+  await expect(page).toHaveURL(/jira-lab\.html$/);
   await expect(live).toHaveAttribute("aria-current","page");
   await nav.getByRole("link",{name:"Guides",exact:true}).click();
   await expect(page.getByRole("heading",{name:"Earlier prototypes"})).toBeVisible();
@@ -364,3 +364,34 @@ test("the motion walkthrough is opt-in and manual steps still work with reduced 
   await expect(page.locator(".checkpoint-preview")).toHaveAttribute("data-stage","fork");
   expect(await page.locator(".checkpoint-preview").getAttribute("data-motion")).toBeNull();
 });
+
+for(const width of [320,1440]) {
+  test(`Jira workflow runs real baseline, private UAT and release UAT at ${width}px`,async({page})=>{
+    const errors=[], external=[];
+    page.on("pageerror",error=>errors.push(error.message));
+    page.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8080/")) external.push(r.url())});
+    await page.setViewportSize({width,height:900});
+    await page.goto("http://127.0.0.1:8080/");
+    await page.getByRole("link",{name:"Launch live demo"}).click();
+    await expect(page.getByRole("button",{name:"Launch release UAT"})).toBeDisabled();
+    await page.getByRole("button",{name:"Run baseline"}).click();
+    await expect(page.locator("#outcome")).toContainText("2 tickets instead of 1");
+    await page.getByRole("button",{name:"Test the fix"}).click();
+    await expect(page.locator("#outcome")).toContainText("1 ticket and 2 findings");
+    const privatePins=(await page.locator("#pins").textContent()).split("\n");
+    await page.getByRole("button",{name:"Launch release UAT"}).click();
+    await expect(page.locator("#outcome")).toContainText("exact private-UAT fix");
+    await expect(page.locator("#results")).toContainText("Owner: Payments");
+    await expect(page.locator("#results")).toContainText("Baseline unchanged: 2");
+    const releasePins=(await page.locator("#pins").textContent()).split("\n");
+    expect(releasePins.slice(0,2)).toEqual(privatePins.slice(0,2));
+    expect(releasePins[2]).not.toBe(privatePins[2]);
+    await page.getByRole("button",{name:"Reset selected environment"}).click();
+    await expect(page.locator('[data-mode="release"]')).toContainText("0 ticket(s)");
+    await expect(page.locator('[data-mode="fix"]')).toContainText("1 ticket(s)");
+    await expect(page.locator('[data-mode="baseline"]')).toContainText("2 ticket(s)");
+    expect(await page.locator("#pins").textContent()).toBe(releasePins.join("\n"));
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    expect(errors).toEqual([]);expect(external).toEqual([]);
+  });
+}
