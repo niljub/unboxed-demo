@@ -1,0 +1,33 @@
+.live-lab .workspace { padding-block: 36px 64px; }
+.lab-intro { margin-bottom: 32px; }
+.lab-intro h1 { margin: 8px 0; font-size: clamp(2.15rem, 6vw, 4.1rem); line-height: 1.08; letter-spacing: -.055em; }
+.lab-intro .intro { max-width: 62ch; }
+.lab-engine { color: var(--accent); margin: 16px 0 0; font: 600 .83rem/1.5 var(--mono, monospace); }
+.lab-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.lab-card { min-width: 0; padding: 14px; border: 1px solid var(--line); background: var(--panel); }
+.lab-card h3 { margin: 0 0 10px; }
+.lab-card .tag { display: inline-block; white-space: normal; }
+.lab-total { margin: 12px 0 4px; font-weight: 700; }
+.lab-hash { display: inline-block; margin-top: 8px; overflow-wrap: anywhere; font-size: .79rem; }
+.live-lab .lab-changed { color: var(--write); background: var(--write-bg); border-color: var(--write-edge); }
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.lab-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.live-lab form input:not([type=checkbox]) { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid var(--line); color: var(--text); background: var(--bg); font: inherit; }
+.live-lab form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.live-lab form label:not(.lab-check) { display: block; margin: 10px 0 5px; }
+.live-lab .lab-check { display: flex; align-items: center; gap: 8px; margin-top: 15px; }
+.lab-check input { accent-color: var(--accent); }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.lab-events { padding-left: 20px; font: .85rem/1.55 var(--mono, monospace); }
+.lab-events li { margin: 8px 0; }
+.lab-rejected { border-left: 3px solid var(--write-edge); padding-left: 8px; }
+.live-lab #attachment { overflow: auto; font-size: .82rem; padding: 12px; border: 1px solid var(--line); }
+.lab-scope { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-top: 16px; }
+.lab-scope p:last-child { margin: 0; }
+@media(max-width: 760px) {
+  .lab-grid, .lab-scope { grid-template-columns: 1fr; }
+}
+@media(max-width: 560px) {
+  .lab-cards { grid-template-columns: 1fr; }
+  .live-lab .lab-states .panel-top { display: grid; justify-items: start; gap: 12px; }
+}

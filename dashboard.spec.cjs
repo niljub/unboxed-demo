@@ -214,7 +214,7 @@ test("CRT Green uses pure black and full-bright terminal actions",async({page})=
   await page.goto("http://127.0.0.1:8080/index.html");
   await expect(page.locator("body")).toHaveCSS("background-color","rgb(0, 0, 0)");
   await expect(page.getByRole("figure",{name:"Checkpoint preview"})).toBeVisible();
-  await expect(page.locator(".map-source")).toContainText("PostgreSQL");
+  await expect(page.locator(".map-source")).toContainText("SQLite");
   await expect(page.locator(".hero-aside .primary")).toHaveCSS("background-color","rgb(86, 255, 0)");
   await page.getByRole("link",{name:"Open checkpoint workspace"}).click();
   await expect(page.locator(".work-grid .cp-panel").first()).toHaveCSS("background-color","rgb(5, 8, 5)");
@@ -372,3 +372,6 @@ test("the cube and checkpoint schematic track the active palette",async({page})=
   const favicon=await page.locator('link[rel=icon]').getAttribute("href");
   expect(await (await page.request.get(new URL(favicon,page.url()).href)).text()).toContain("#56ff00");
 });
+
+// CI invokes this entry point; include real browser runtime regression tests.
+require("./wasm-lab.spec.cjs");

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="terminal-mode theme-alternate">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Run a real SQLite WebAssembly checkpoint and test isolated copies of a sample Orders app in your browser.">
+<title>Unboxed · Live checkpoint lab</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css"><link rel="stylesheet" href="./palette.css?v=system">
+<script src="./palette.js?v=system"></script><link rel="stylesheet" href="./terminal.css?v=crt-art">
+<link rel="stylesheet" href="./wasm-lab.css">
+<script src="./wasm-lab.js" defer></script>
+</head>
+<body class="field-workspace bento-workspace live-lab">
+<a class="skip" href="#main">Skip to content</a>
+<header class="console-mast"><div class="wrap console-mast-inner">
+  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">LIVE / WASM</span></div>
+  <details class="theme-menu" hidden>
+      <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
+      <div class="theme-panel" aria-label="Choose a color preset">
+        <div class="theme-heading"><div><h2>Terminal presets</h2><p>Current: <strong class="theme-now">CRT Green</strong></p></div><button type="button" class="theme-done">Done</button></div>
+        <div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
+      </div>
+    </details>
+  <nav class="console-links" aria-label="Product navigation">
+    <a href="./index.html#workflow">Workflow</a> <a href="./dashboard.html">Workspace</a> <a href="./run-lab.html">Run lab</a> <a href="./manifests.html">Guides</a>
+  </nav>
+</div></header>
+<main class="wrap workspace" id="main">
+<div class="lab-intro">
+  <p class="label"><span class="pulse"></span> LIVE BROWSER LAB / SYNTHETIC ORDERS</p>
+  <h1>One checkpoint.<br>Two real forks.</h1>
+  <p class="intro">Restore the same database and attachments into two copies. Replay an order in one and compare what actually changed.</p>
+  <p class="lab-engine" id="engine" role="status">Starting SQLite WebAssembly…</p>
+  <noscript><p>Enable JavaScript to run this lab.</p></noscript>
+</div>
+<section class="cp-panel lab-states" aria-labelledby="states-title">
+  <div class="panel-top"><div><p class="label">01 / RESTORE</p><h2 id="states-title">Compare app state</h2></div><button class="button primary" type="button" id="create" disabled>Create both forks</button></div>
+  <p class="fine">The fingerprint covers the app recipe, raw SQLite database bytes and a SHA-256 hash for each attachment.</p>
+  <div id="lab-cards" class="lab-cards"><p>Preparing synthetic state…</p></div>
+</section>
+<div class="lab-grid">
+<section class="cp-panel" aria-labelledby="replay-title">
+  <p class="label">02 / REPLAY</p><h2 id="replay-title">Run a defined job</h2>
+  <form id="replay">
+    <div class="lab-inputs"><div><label for="target">Target fork</label><select id="target" disabled><option>A</option><option>B</option></select></div>
+    <div><label for="amount">Order amount ($)</label><input id="amount" type="number" inputmode="decimal" value="30.00" min="0.01" max="9999.99" step="0.01" required disabled></div></div>
+    <label for="note">Note (optional)</label><input id="note" type="text" value="Replay test order" maxlength="100" disabled>
+    <label class="lab-check" for="mismatch"><input id="mismatch" type="checkbox" disabled> Test a mismatched attachment</label>
+    <p class="fine">The job writes both the row and its attachment, or rolls back. Turn on the mismatch test to see it reject a bad pair.</p>
+    <div class="lab-actions"><button class="button primary" type="submit" id="run" disabled>Replay order</button>
+    <button class="button small outline" type="button" id="inspect" disabled>Read latest order</button>
+    <button class="button small outline" type="button" id="reset" disabled>Reset selected fork</button></div>
+  </form>
+</section>
+<section class="cp-panel" aria-labelledby="evidence-title">
+  <p class="label">03 / VERIFY</p><h2 id="evidence-title">Execution evidence</h2>
+  <p id="verification" role="status" aria-live="polite">Waiting for the database.</p>
+  <ol id="evidence" class="lab-events" aria-label="Recent operations"></ol>
+  <pre id="attachment" hidden aria-label="Latest order attachment"></pre>
+</section>
+</div>
+<section class="cp-panel lab-scope" aria-labelledby="scope-title"><div><p class="label">SCOPE / BROWSER ONLY</p><h2 id="scope-title">What actually runs?</h2></div>
+<p>Synthetic data, real SQLite compiled to WebAssembly, and a small Orders service in a browser worker. Each fork opens its own database copy and gets separate attachment bytes. Reloading clears all changes. The lab does not provision infrastructure, handle production data or demonstrate a security boundary between users.</p>
+</section>
+</main>
+<footer class="product-footer"><div class="wrap console-footer">
+  <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a>
+  <span>SQLite WebAssembly · sample data only</span>
+  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
+</div></footer>
+</body></html>

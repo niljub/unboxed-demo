@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"index": "01 / PRODUCT", "dashboard": "02 / WORKSPACE", "run-lab": "03 / RUN LAB",
+ROUTES = {"index": "01 / PRODUCT", "wasm-lab": "LIVE / WASM", "dashboard": "02 / WORKSPACE", "run-lab": "03 / RUN LAB",
           "manifests": "04 / GUIDES", "incident": "04 / GUIDES", "demo": "04 / GUIDES"}
 LINKS = [("index", "Workflow", "./index.html#workflow"), ("dashboard", "Workspace", "./dashboard.html"),
          ("run-lab", "Run lab", "./run-lab.html"), ("manifests", "Guides", "./manifests.html")]
@@ -19,10 +19,11 @@ PICKER = '''<details class="theme-menu" hidden>
         <div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
       </div>
     </details>'''
-FOOTER = f'''<footer class="product-footer"><div class="wrap console-footer">
+def footer(route):
+    return f'''<footer class="product-footer"><div class="wrap console-footer">
   {MARK}
-  <span>Browser simulation · sample data only</span>
-  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
+  <span>{'SQLite WebAssembly · sample data only' if route in {'index', 'wasm-lab'} else 'Browser simulation · sample data only'}</span>
+  <a class="footer-end" href="{'./wasm-lab.html' if route == 'index' else './dashboard.html'}">{'Open live lab' if route == 'index' else 'Open workspace'} <span aria-hidden="true">→</span></a>
 </div></footer>'''
 
 
@@ -56,10 +57,10 @@ def guides(route):
 def render(raw, route):
     out, count = re.subn(r"<header\b[^>]*>.*?</header>(?:\s*<nav class=\"guide-links\"[^>]*>.*?</nav>\s*)?", lambda _: header(route) + guides(route), raw, count=1, flags=re.S)
     assert count == 1, route
-    out, count = re.subn(r"<footer\b[^>]*>.*?</footer>", lambda _: FOOTER, out, count=1, flags=re.S)
+    out, count = re.subn(r"<footer\b[^>]*>.*?</footer>", lambda _: footer(route), out, count=1, flags=re.S)
     if not count:
         assert route == "run-lab"
-        out = out.replace('<dialog id="modal">', FOOTER + '\n<dialog id="modal">', 1)
+        out = out.replace('<dialog id="modal">', footer(route) + '\n<dialog id="modal">', 1)
     return out
 
 

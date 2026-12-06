@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Fork a complete application checkpoint and run your tests on a private copy. Explore the Unboxed prototype.">
+<meta name="description" content="Fork a verified application checkpoint and run your tests on an isolated copy. Try the live Orders API and SQLite WebAssembly lab in your browser.">
 <title>Unboxed · Fork the whole app</title>
 <link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml">
 <link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css?v=console">
 <script src="./drawing.js?v=crt-art" defer></script>
 <link rel="stylesheet" href="./palette.css?v=system">
 <script src="./palette.js?v=system"></script>
-<link rel="stylesheet" href="./terminal.css?v=crt-art"></head>
-<body class="field-landing bento-landing">
+<link rel="stylesheet" href="./terminal.css?v=crt-art">
+<link rel="stylesheet" href="./landing-wasm.css"></head>
+<body class="field-landing bento-landing wasm-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="console-mast"><div class="wrap console-mast-inner">
   <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
@@ -30,16 +31,16 @@
 </div></header>
 <main id="main">
 <section class="wrap landing-hero">
-<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">01 / CONCEPT</span></div>
+<div class="field-kicker"><span class="label"><span class="pulse" aria-hidden="true"></span> APPLICATION CHECKPOINTS</span><span class="edition">01 / APPLICATION STATE</span></div>
 <div class="field-lead">
 <div class="hero-copy"><h1>Fork the<br>whole app<span class="accent-text">.</span></h1></div>
-<div class="hero-aside"><p class="intro">Start from the same API, database, and config. Run your test on a private copy without resetting shared UAT.</p>
-<div class="actions"><a class="button primary" href="./dashboard.html">Open checkpoint workspace <span aria-hidden="true">→</span></a></div>
-<p class="fine">Browser simulation · sample data only</p></div>
+<div class="hero-aside"><p class="intro">Give each developer an isolated copy of the same application state. Run the test, see what changed, and leave shared UAT untouched.</p>
+<div class="actions"><a class="button primary" href="./wasm-lab.html">Launch live demo <span aria-hidden="true">→</span></a></div>
+<p class="fine">Runs on your device · No login · Synthetic data</p></div>
 </div>
 <div class="bento-demo checkpoint-preview" data-stage="capture">
   <figure class="drawing live-drawing" data-stage="capture" aria-labelledby="visual-title">
-    <div class="drawing-top"><b id="visual-title">Checkpoint preview</b><span class="drawing-mode">FIXTURE / ORDERS API</span></div>
+    <div class="drawing-top"><b id="visual-title">Checkpoint preview</b><span class="drawing-mode">INTERACTIVE DIAGRAM</span></div>
     <div class="drawing-controls" role="group" aria-label="Checkpoint walkthrough">
       <button type="button" data-stage="capture" aria-pressed="true"><span>01</span> Capture</button>
       <button type="button" data-stage="fork" aria-pressed="false"><span>02</span> Fork</button>
@@ -51,7 +52,7 @@
         <p class="map-title">CP-021</p>
         <dl class="map-components">
           <div><dt>API</dt><dd>v1.4.2</dd></div>
-          <div><dt>Database</dt><dd>PostgreSQL</dd></div>
+          <div><dt>Database</dt><dd>SQLite</dd></div>
           <div><dt>Config</dt><dd>Rules v3</dd></div>
         </dl>
         <p class="map-total" data-preview-total>4 orders</p>
@@ -78,18 +79,52 @@
 <section class="wrap landing-section" id="workflow">
 <div class="section-title"><p class="label">02 / WORKFLOW</p><h2>From checkpoint to proof.</h2></div>
 <div class="steps">
-<article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Record the app version, database state, and runtime config as one read-only checkpoint. In a real deployment, only approved test data belongs here.</p></article>
-<article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Start from the same checkpoint, then change or reset your own copy without touching another developer’s work.</p></article>
-<article><p class="label">03 / RUN</p><h3>Check what changed.</h3><p>Run a defined test or replay, then compare the result against the baseline. You can trace the run back to its original checkpoint.</p></article>
+<article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Pin the app version, data, config, and files together. Validate that the pieces agree before making a read-only checkpoint available.</p></article>
+<article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Give each developer a writable copy of the exact checkpoint. Change or reset that copy without touching someone else’s work.</p></article>
+<article><p class="label">03 / RUN</p><h3>Check what changed.</h3><p>Replay a known request, compare your fork with the baseline, and trace the result back to its original checkpoint.</p></article>
 </div>
 </section>
-<section class="wrap landing-section example"><div><p class="label">03 / TRY IT</p><h2>Write to A. Check B.</h2><p>Replay an order batch in one fork and verify that the other fork and the checkpoint still have their original totals. The public workspace runs this experiment with sample data in your browser.</p></div><a class="button primary" href="./dashboard.html">Run the experiment <span aria-hidden="true">→</span></a></section>
+<section class="wrap landing-section proof-section" aria-labelledby="proof-title">
+  <div class="proof-layout">
+    <div class="proof-copy">
+      <p class="label">03 / LIVE BROWSER LAB</p>
+      <h2 id="proof-title">Write to A.<br>Check B.</h2>
+      <p>Fork the same Orders checkpoint twice. Run a defined replay in A, then query both copies. Check that the new order and its attachment are visible in A only.</p>
+      <a class="button primary" href="./wasm-lab.html">Run the experiment <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="verify-panel">
+      <div class="verify-head"><b>Expected after the first replay</b><span>LAB / 01</span></div>
+      <dl>
+        <div><dt><span>01</span> Source checkpoint</dt><dd>4 orders</dd></div>
+        <div class="verify-changed"><dt><span>02</span> Fork A</dt><dd>5 orders</dd></div>
+        <div><dt><span>03</span> Fork B</dt><dd>4 orders</dd></div>
+      </dl>
+      <p>These are the expected counts. The lab reads the actual counts from SQLite.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap landing-section scope-section" aria-labelledby="scope-title">
+  <div class="section-title"><p class="label">04 / WHAT RUNS WHERE</p><h2 id="scope-title">Real operations. Small example.</h2></div>
+  <div class="scope-grid">
+    <article>
+      <p class="label">IN THE BROWSER</p>
+      <h3>A working fixture</h3>
+      <p>SQLite runs as WebAssembly. Forking creates separate, writable database copies, and the fixture tracks application version, config, and attachment state alongside them. The queries and writes happen on your device.</p>
+    </article>
+    <article>
+      <p class="label">BEYOND THE DEMO</p>
+      <h3>Your real environment</h3>
+      <p>A real deployment would capture approved data and coordinate state across services, storage, and config. This lab doesn’t boot a VM, run your backend, or connect to production.</p>
+    </article>
+  </div>
+  <p class="walkthrough-note">See the broader workflow in the separate simulation. <a class="walkthrough-link" href="./dashboard.html">Open checkpoint workspace <span aria-hidden="true">→</span></a></p>
+</section>
 </main>
 <footer class="product-footer"><div class="wrap console-footer">
   <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
 </svg></span>unboxed<span class="brand-dot">.</span></a>
-  <span>Browser simulation · sample data only</span>
-  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
+  <span>SQLite WebAssembly · sample data only</span>
+  <a class="footer-end" href="./wasm-lab.html">Open live lab <span aria-hidden="true">→</span></a>
 </div></footer>
 </body></html>
