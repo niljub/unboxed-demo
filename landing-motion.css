@@ -1,0 +1,102 @@
+/* The readout is live HTML. These layers illustrate the state change, never hide it. */
+.terminal-mode .checkpoint-preview .drawing-readout{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.checkpoint-preview .drawing-readout>div{flex:1 1 270px;min-width:0}
+.checkpoint-preview .diagram-play{margin:0;min-height:44px;background:var(--well);color:var(--accent-fg);font-size:.77rem;white-space:nowrap;box-shadow:none}
+.checkpoint-preview .diagram-play:hover{background:var(--ui-surface)}
+.checkpoint-preview .diagram-play[hidden]{display:none}
+.checkpoint-preview .map-source{position:relative;overflow:hidden}
+.checkpoint-preview .map-source::after{
+  position:absolute;content:"";inset-inline:0;top:0;height:2px;background:var(--accent-fg);pointer-events:none;opacity:0
+}
+.checkpoint-preview .map-bus i:nth-of-type(2){top:auto;bottom:calc(25% - 3px)}
+.checkpoint-preview .packet{
+  display:block;position:absolute;z-index:1;inline-size:7px;block-size:7px;
+  opacity:0;transform:translate(-50%,-50%);background:var(--accent-fg);pointer-events:none
+}
+.checkpoint-preview .packet-a{--target-top:calc(25% - 3px)}
+.checkpoint-preview .packet-b{--target-top:calc(75% + 3px)}
+@media(max-width:600px){
+  .checkpoint-preview .map-components{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+  .checkpoint-preview .packet-a{--target-left:25%}
+  .checkpoint-preview .packet-b{--target-left:75%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wasm-landing .field-kicker{animation:land-in .42s ease-out both}
+ .wasm-landing .hero-copy{animation:land-in .62s cubic-bezier(.15,.7,.25,1) .06s both}
+ .wasm-landing .hero-aside{animation:land-in .62s cubic-bezier(.15,.7,.25,1) .13s both}
+ .wasm-landing [data-entered]{animation:land-in .65s cubic-bezier(.16,.76,.26,1) both}
+ .wasm-landing .steps[data-entered] article:nth-child(2){animation:land-child .55s ease-out .07s both}
+ .wasm-landing .steps[data-entered] article:nth-child(3){animation:land-child .55s ease-out .14s both}
+ .wasm-landing .proof-layout[data-entered] .verify-changed{animation:proof-entry .9s ease-out .15s both}
+ .checkpoint-preview[data-motion=capture] .map-source::after{animation:state-scan .8s cubic-bezier(.3,.48,.42,.9)}
+ .checkpoint-preview[data-motion=capture] .map-source .map-components>div{animation:state-capture .6s ease-out both}
+ .checkpoint-preview[data-motion=capture] .map-source .map-components>div:nth-child(2){animation-delay:.11s}
+ .checkpoint-preview[data-motion=capture] .map-source .map-components>div:nth-child(3){animation-delay:.22s}
+ .checkpoint-preview[data-motion=capture] .map-source .map-components>div:nth-child(4){animation-delay:.33s}
+ .checkpoint-preview[data-motion=capture] .map-source .map-status{animation:state-lock .55s ease-out .47s both}
+ .checkpoint-preview[data-motion=fork] .packet{animation:state-fork-bus .82s cubic-bezier(.42,0,.38,1) both}
+ .checkpoint-preview[data-motion=fork] .packet-b{animation-delay:.12s}
+ .checkpoint-preview[data-motion=fork] .map-fork{animation:state-fork-card .58s cubic-bezier(.22,.62,.22,1) .49s both}
+ .checkpoint-preview[data-motion=fork] .map-fork[data-fork=b]{animation-delay:.62s}
+ .checkpoint-preview[data-motion=replay] .packet-a{background:var(--write-edge);animation:state-replay-bus .62s ease-out both}
+ .checkpoint-preview[data-motion=replay] .map-fork[data-fork=a]{animation:state-write .68s ease-out .35s both}
+ .checkpoint-preview[data-motion=replay] .map-fork[data-fork=a] .map-total{animation:state-delta .55s cubic-bezier(.22,.65,.24,1) .43s both;transform-origin:left center}
+ .checkpoint-preview[data-motion]:not([data-motion=capture]) .drawing-readout>div{animation:state-readout .48s ease-out .4s both}
+ .checkpoint-preview .map-fork{--fork-shift-x:-7px;--fork-shift-y:0px}
+ @media(max-width:600px){
+  .checkpoint-preview .map-fork{--fork-shift-x:0px;--fork-shift-y:-6px}
+  .checkpoint-preview[data-motion=fork] .packet{animation-name:state-fork-bus-mobile}
+  .checkpoint-preview[data-motion=replay] .packet-a{animation-name:state-replay-bus-mobile}
+ }
+}
+@keyframes land-in{
+ from{opacity:.68;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes land-child{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@keyframes proof-entry{from{box-shadow:inset 0 0 var(--write-edge)}to{box-shadow:inset 3px 0 var(--write-edge)}}
+@keyframes state-scan{
+ 0%{top:0%;opacity:0}
+ 12%{opacity:.8}
+ 77%{opacity:.8}
+ 100%{top:100%;opacity:0}
+}
+@keyframes state-capture{0%{background:transparent}44%{background:color-mix(in srgb,var(--accent) 22%,var(--ui-surface))}100%{background:transparent}}
+@keyframes state-lock{0%{transform:translateX(5px);opacity:.64}60%{transform:translateX(-1px);opacity:1}100%{transform:translateX(0)}}
+@keyframes state-fork-bus{
+ 0%{left:0;top:50%;opacity:0}
+ 8%{opacity:1}
+ 39%{left:50%;top:50%}
+ 63%{left:50%;top:var(--target-top)}
+ 94%{left:99%;top:var(--target-top);opacity:1}
+ 100%{left:99%;top:var(--target-top);opacity:0}
+}
+@keyframes state-replay-bus{
+ 0%{left:50%;top:50%;opacity:0}
+ 14%{opacity:1}
+ 46%{left:50%;top:var(--target-top)}
+ 90%{left:99%;top:var(--target-top);opacity:1}
+ 100%{left:99%;top:var(--target-top);opacity:0}
+}
+@keyframes state-fork-bus-mobile{
+ 0%{left:50%;top:0%;opacity:0}
+ 8%{opacity:1}
+ 39%{left:50%;top:50%}
+ 72%{left:var(--target-left);top:50%}
+ 94%{left:var(--target-left);top:100%;opacity:1}
+ 100%{left:var(--target-left);top:100%;opacity:0}
+}
+@keyframes state-replay-bus-mobile{
+ 0%{left:50%;top:50%;opacity:0}
+ 14%{opacity:1}
+ 60%{left:var(--target-left);top:50%}
+ 90%{left:var(--target-left);top:100%;opacity:1}
+ 100%{left:var(--target-left);top:100%;opacity:0}
+}
+@keyframes state-fork-card{
+ 0%{transform:translate(var(--fork-shift-x),var(--fork-shift-y));background:var(--ui-surface)}
+ 100%{transform:translate(0);background:var(--panel)}
+}
+@keyframes state-write{0%{background:var(--panel)}33%{background:color-mix(in srgb,var(--write-edge) 24%,var(--panel))}100%{background:var(--panel)}}
+@keyframes state-delta{0%{transform:translateY(4px) scale(.98)}52%{transform:translateY(-2px) scale(1.05);color:var(--write-edge)}100%{transform:none}}
+@keyframes state-readout{from{transform:translateX(-5px);opacity:.8}to{transform:none;opacity:1}}

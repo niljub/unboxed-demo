@@ -375,3 +375,29 @@ test("the cube and checkpoint schematic track the active palette",async({page})=
 
 // CI invokes this entry point; include real browser runtime regression tests.
 require("./wasm-lab.checks.cjs");
+
+test("the explainer plays on demand and has a readable transcript", async ({page}) => {
+  await page.setViewportSize({width:393, height:844});
+  await page.goto("http://127.0.0.1:8080/#explainer");
+  const player = page.locator("#explainer video");
+  await expect(player).toBeVisible();
+  expect(await player.evaluate(v => v.controls && v.paused && !v.autoplay)).toBe(true);
+  await player.evaluate(v => { v.muted = true; return v.play(); });
+  await expect.poll(() => player.evaluate(v => v.currentTime)).toBeGreaterThan(.1);
+  expect(await player.evaluate(v => v.duration)).toBeCloseTo(27,0);
+  await page.locator(".explainer-transcript summary").click();
+  await expect(page.locator(".explainer-transcript ol")).toContainText("synthetic data");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(393);
+});
+
+test("the motion walkthrough is opt-in and manual steps still work with reduced motion", async ({page}) => {
+  await page.goto("http://127.0.0.1:8080/");
+  await expect(page.locator(".checkpoint-preview")).toHaveAttribute("data-stage","capture");
+  await page.getByRole("button",{name:"Play walkthrough"}).click();
+  await expect(page.locator(".checkpoint-preview")).toHaveAttribute("data-stage","replay",{timeout:7500});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.getByRole("button",{name:"Play walkthrough"})).toBeHidden();
+  await page.getByRole("button",{name:"02 Fork"}).click();
+  await expect(page.locator(".checkpoint-preview")).toHaveAttribute("data-stage","fork");
+  expect(await page.locator(".checkpoint-preview").getAttribute("data-motion")).toBeNull();
+});

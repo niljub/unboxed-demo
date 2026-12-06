@@ -1,6 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const controls = ["target", "amount", "note", "mismatch", "run", "inspect", "reset"];
+let lastState;
 let worker, busy = false, started = false, paired = false, failed = false, nextId = 0;
 const pending = new Map();
 const currency = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
@@ -50,7 +51,20 @@ function evidence(text, warning = false) {
 function render(result) {
   const {source, forks} = result.state;
   const cards = [["Checkpoint",source],["Fork A",forks.A],["Fork B",forks.B]];
-  $("lab-cards").replaceChildren(...cards.map(([name, data]) => card(name, data, source)));
+  const previous = lastState;
+  $("lab-cards").replaceChildren(...cards.map(([name, data], index) => {
+    const view = card(name, data, source);
+    if (!data || !previous || index === 0) return view;
+    const before = previous.forks[index === 1 ? "A" : "B"];
+    const thisFork = name.replace("Fork ", "");
+    if (result.rejected && result.event.startsWith(`Fork ${thisFork}:`))
+      view.dataset.motion = "rollback";
+    else if (!before) view.dataset.motion = "restore";
+    else if (before.fingerprint !== data.fingerprint)
+      view.dataset.motion = data.fingerprint === source.fingerprint ? "restore" : "write";
+    return view;
+  }));
+  lastState = result.state;
   const clean = ["A","B"].filter(k => forks[k]?.fingerprint === source.fingerprint);
   const changed = ["A","B"].filter(k => forks[k] && !clean.includes(k));
   $("verification").textContent = !paired ? "Checkpoint verified. Restore both forks to compare." :
@@ -74,7 +88,7 @@ async function run(action) {
     let result;
     if (action === "pair") {
       const first = await request("fork", {target:"A"});
-      render(first);
+      evidence(first.event);
       result = await request("fork", {target:"B"});
       paired = true;
       $("create").textContent = "Both forks restored";

@@ -70,3 +70,10 @@ The checked-in `vendor/sql-wasm.js` and `vendor/sql-wasm.wasm` are from
 [sql.js 1.17.0](https://www.npmjs.com/package/sql.js/v/1.17.0), with its license
 in `vendor/sql.js-LICENSE`. The specific npm archive was verified against its
 published SHA-512 integrity value before extracting the two assets.
+
+## Motion and explainer
+
+The animated landing walkthrough is optional. Its step buttons still work
+with reduced motion. The short silent MP4 uses on-screen text and has a written
+transcript on the landing page. Rebuild the MP4 and poster with
+`python3 scripts/render-explainer.py` (Pillow, DejaVu Sans Mono, FFmpeg).

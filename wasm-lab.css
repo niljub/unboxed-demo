@@ -31,3 +31,20 @@
   .lab-cards { grid-template-columns: 1fr; }
   .live-lab .lab-states .panel-top { display: grid; justify-items: start; gap: 12px; }
 }
+
+/* Only the fork affected by the completed worker operation moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .lab-card[data-motion] { position: relative; }
+  .lab-card[data-motion]::after {
+    content: ""; pointer-events: none; position: absolute; inset: -1px;
+    color: var(--accent-edge, var(--accent));
+    border: 2px solid currentColor; opacity: 0;
+    animation: lab-verify .7s ease-out;
+  }
+  .lab-card[data-motion="write"]::after,
+  .lab-card[data-motion="rollback"]::after { color: var(--write-edge); }
+  .lab-card[data-motion="write"] .lab-total,
+  .lab-card[data-motion="restore"] .lab-total { animation: lab-count .5s ease-out both; }
+  @keyframes lab-verify { 0% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes lab-count { 0% { opacity: .62; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
+}

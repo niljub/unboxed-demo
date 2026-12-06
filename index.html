@@ -11,7 +11,9 @@
 <link rel="stylesheet" href="./palette.css?v=system">
 <script src="./palette.js?v=system"></script>
 <link rel="stylesheet" href="./terminal.css?v=crt-art">
-<link rel="stylesheet" href="./landing-wasm.css"></head>
+<link rel="stylesheet" href="./landing-wasm.css?v=motion">
+<link rel="stylesheet" href="./landing-motion.css?v=motion">
+<script src="./landing-motion.js?v=motion" defer></script></head>
 <body class="field-landing bento-landing wasm-landing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="console-mast"><div class="wrap console-mast-inner">
@@ -35,7 +37,7 @@
 <div class="field-lead">
 <div class="hero-copy"><h1>Fork the<br>whole app<span class="accent-text">.</span></h1></div>
 <div class="hero-aside"><p class="intro">Give each developer an isolated copy of the same application state. Run the test, see what changed, and leave shared UAT untouched.</p>
-<div class="actions"><a class="button primary" href="./wasm-lab.html">Launch live demo <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a class="button primary" href="./wasm-lab.html">Launch live demo <span aria-hidden="true">→</span></a><a class="button outline watch-explainer" href="#explainer"><span aria-hidden="true">▶</span> Watch the explainer</a></div>
 <p class="fine">Runs on your device · No login · Synthetic data</p></div>
 </div>
 <div class="bento-demo checkpoint-preview" data-stage="capture">
@@ -46,18 +48,19 @@
       <button type="button" data-stage="fork" aria-pressed="false"><span>02</span> Fork</button>
       <button type="button" data-stage="replay" aria-pressed="false"><span>03</span> Replay</button>
     </div>
-    <div class="state-map">
+    <div class="state-map" id="checkpoint-stages">
       <div class="map-source">
         <div class="map-heading"><p class="map-label">SOURCE</p><span class="map-status">READ-ONLY</span></div>
-        <p class="map-title">CP-021</p>
+        <p class="map-title">CP-001</p>
         <dl class="map-components">
-          <div><dt>API</dt><dd>v1.4.2</dd></div>
+          <div><dt>API</dt><dd>v1.0.0</dd></div>
           <div><dt>Database</dt><dd>SQLite</dd></div>
-          <div><dt>Config</dt><dd>Rules v3</dd></div>
+          <div><dt>Config</dt><dd>USD</dd></div>
+          <div><dt>Files</dt><dd>Attachments</dd></div>
         </dl>
         <p class="map-total" data-preview-total>4 orders</p>
       </div>
-      <div class="map-bus" aria-hidden="true"><span></span><i></i><i></i></div>
+      <div class="map-bus" aria-hidden="true"><span></span><i></i><i></i><b class="packet packet-a"></b><b class="packet packet-b"></b></div>
       <div class="map-forks">
         <div class="map-fork" data-fork="a" data-state="pending">
           <div class="map-heading"><p class="map-title">Fork A</p><span class="map-status" data-fork-status>NOT CREATED</span></div>
@@ -70,7 +73,8 @@
       </div>
     </div>
     <figcaption class="drawing-readout">
-      <div role="status"><b id="drawing-outcome">One read-only checkpoint.</b><p id="drawing-note">Pin the API, database, and config together. The checkpoint holds 4 orders.</p></div>
+      <div role="status"><b id="drawing-outcome">One read-only checkpoint.</b><p id="drawing-note">Pin the API, database, config, and files together. The checkpoint holds 4 orders.</p></div>
+      <button class="button outline diagram-play" id="diagram-play" type="button" aria-controls="checkpoint-stages" hidden>Play walkthrough</button>
     </figcaption>
   </figure>
 </div>
@@ -78,16 +82,41 @@
 
 <section class="wrap landing-section" id="workflow">
 <div class="section-title"><p class="label">02 / WORKFLOW</p><h2>From checkpoint to proof.</h2></div>
-<div class="steps">
+<div class="steps" data-enter>
 <article><p class="label">01 / CAPTURE</p><h3>Pin the whole state.</h3><p>Pin the app version, data, config, and files together. Validate that the pieces agree before making a read-only checkpoint available.</p></article>
 <article><p class="label">02 / FORK</p><h3>Keep writes separate.</h3><p>Give each developer a writable copy of the exact checkpoint. Change or reset that copy without touching someone else’s work.</p></article>
 <article><p class="label">03 / RUN</p><h3>Check what changed.</h3><p>Replay a known request, compare your fork with the baseline, and trace the result back to its original checkpoint.</p></article>
 </div>
 </section>
+<section class="wrap landing-section explainer-section" aria-labelledby="explainer-title" id="explainer">
+  <div class="explainer-copy" data-enter>
+    <p class="label">03 / IN MOTION</p>
+    <h2 id="explainer-title">From shared UAT to independent forks.</h2>
+    <p>Watch the checkpoint, fork, and replay workflow, then try it yourself with the live browser lab.</p>
+    <details class="explainer-transcript">
+      <summary>Read the video transcript</summary>
+      <ol>
+        <li>Start with a known state from shared UAT.</li>
+        <li>Capture the app version, config, database, and attachments as one checkpoint.</li>
+        <li>Restore that checkpoint into two separate, writable forks.</li>
+        <li>Replay an order in Fork A. A gets the new order and attachment; Fork B and the original stay unchanged.</li>
+        <li>The live lab really runs SQLite in your browser, using synthetic data. It doesn’t boot a VM or connect to UAT or production.</li>
+      </ol>
+    </details>
+  </div>
+  <div class="explainer-player" data-enter>
+    <div class="verify-head"><b>Checkpoint → Fork → Replay</b><span>EXPLAINER / 01</span></div>
+    <video controls playsinline preload="none" poster="./media/unboxed-explainer-poster.jpg" width="960" height="540" aria-label="Unboxed workflow explainer">
+      <source src="./media/unboxed-explainer.mp4" type="video/mp4">
+      Your browser does not support embedded video. You can read the transcript or download the video below.
+    </video>
+    <a class="explainer-download" href="./media/unboxed-explainer.mp4" download>Download the video <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 <section class="wrap landing-section proof-section" aria-labelledby="proof-title">
-  <div class="proof-layout">
+  <div class="proof-layout" data-enter>
     <div class="proof-copy">
-      <p class="label">03 / LIVE BROWSER LAB</p>
+      <p class="label">04 / LIVE BROWSER LAB</p>
       <h2 id="proof-title">Write to A.<br>Check B.</h2>
       <p>Fork the same Orders checkpoint twice. Run a defined replay in A, then query both copies. Check that the new order and its attachment are visible in A only.</p>
       <a class="button primary" href="./wasm-lab.html">Run the experiment <span aria-hidden="true">→</span></a>
@@ -104,7 +133,7 @@
   </div>
 </section>
 <section class="wrap landing-section scope-section" aria-labelledby="scope-title">
-  <div class="section-title"><p class="label">04 / WHAT RUNS WHERE</p><h2 id="scope-title">Real operations. Small example.</h2></div>
+  <div class="section-title"><p class="label">05 / WHAT RUNS WHERE</p><h2 id="scope-title">Real operations. Small example.</h2></div>
   <div class="scope-grid">
     <article>
       <p class="label">IN THE BROWSER</p>

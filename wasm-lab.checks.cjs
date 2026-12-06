@@ -22,6 +22,8 @@ test("local WebAssembly loads, real replay changes only the selected fork and re
   await page.getByRole("button",{name:"Replay order"}).click();
   await expect(page.locator("#verification")).toContainText("Only Fork A changed");
   await expect(state(page,"Fork A")).toContainText("5 orders · $138.42");
+  await expect(state(page,"Fork A")).toHaveAttribute("data-motion","write");
+  expect(await state(page,"Fork B").getAttribute("data-motion")).toBeNull();
   await expect(state(page,"Fork B")).toContainText("4 orders · $120.00");
   expect(await fingerprint(page,"Fork A")).not.toBe(initial);
   expect(await fingerprint(page,"Fork B")).toBe(initial);
@@ -42,6 +44,8 @@ test("rejects a wrong attachment without changing bytes or leaking a write to ei
   await page.locator("#mismatch").check();
   await page.getByRole("button",{name:"Replay order"}).click();
   await expect(page.locator("#evidence")).toContainText("Attachment hash mismatch. Transaction rolled back.");
+  await expect(state(page,"Fork B")).toHaveAttribute("data-motion","rollback");
+  expect(await state(page,"Fork A").getAttribute("data-motion")).toBeNull();
   expect(await fingerprint(page,"Fork A")).toBe(initial);
   expect(await fingerprint(page,"Fork B")).toBe(initial);
   await page.locator("#mismatch").uncheck();
