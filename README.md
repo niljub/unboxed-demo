@@ -1,16 +1,14 @@
 # Unboxed Pages
 
-The new landing page and `dashboard.html` demonstrate **whole-application
-checkpoints** for a fictional Orders API. Capture sample state, make two writable
-forks, run a predefined replay, and compare the baseline and both forks.
-A refreshed checkpoint does not change existing forks. Reset or reload to clear
-the state. This is a static browser simulation; there is no server, PostgreSQL,
-real data, or connection to the private backend.
+The landing page introduces application checkpoints. The **live demo** restores
+a fictional Orders checkpoint into two independent, writable SQLite databases,
+then replays a job and compares the results. It runs in your browser using
+synthetic data and never connects to the private Unboxed backend.
 
 ## Preview
 
 Run `python3 -m http.server 8080` from this directory and open
-`http://localhost:8080/`. The demo also works from local files.
+`http://localhost:8080/`. Serve over localhost or HTTPS so the worker and WebAssembly can load.
 CI covers the flow at 320, 393 and 1440 pixels.
 
 ## Publish on GitHub Pages
@@ -30,19 +28,18 @@ Official instructions: [Configure a GitHub Pages publishing source](https://docs
 
 ## Earlier demo
 
-`run-lab.html` keeps the previous SQL-focused operations console and its
-role, approvals, logs, configuration, and export flows. The original
+The older simulations are linked under **Earlier prototypes** in Guides:
+the checkpoint preview, operations run lab, incident replay, and run control.
+`dashboard.html` and `demo.html` now open the live demo. The operations console's original
 `dashboard.html#postgres` and `dashboard.html#rehearsal` links redirect there.
 
 ## Shared interface
 
-The six routes share the same static masthead, footer, theme picker, and CRT
-component styles. After editing navigation in `scripts/sync-shell.py`, run
+Product and archive pages share the same static masthead, footer, and fixed CRT Green styles. After editing navigation in `scripts/sync-shell.py`, run
 `python3 scripts/sync-shell.py` and commit the regenerated pages.
 `python3 scripts/sync-shell.py --check` detects markup drift without modifying files.
 
-The navigation uses the cube in `cube-glyph.svg` and colors it with the active
-preset. `mark.svg` is the CRT Green favicon. The interactive walkthrough uses
+The navigation uses the cube in `cube-glyph.svg` and uses a fixed green stroke. `mark.svg` is the CRT Green favicon. The interactive walkthrough uses
 HTML nodes and the same theme tokens as the workspace; `checkpoint-drawing.svg`
 is its standalone, static counterpart.
 

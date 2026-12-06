@@ -34,10 +34,10 @@ function card(label, data, source) {
     return section;
   }
   const exact = data.fingerprint === source.fingerprint;
-  const tag = el("span", label === "Checkpoint" ? "READ ONLY" : exact ? "MATCHES CHECKPOINT" : "CHANGED", "tag");
+  const tag = el("span", label === "Checkpoint" ? "READ ONLY" : exact ? "MATCHES SOURCE" : "CHANGED", "tag");
   if (!exact) tag.classList.add("lab-changed");
   section.append(tag, el("p", `${data.count} orders · ${currency.format(data.cents / 100)}`, "lab-total"),
-    el("p", `${data.orders.length} attachments · ${data.bytes.toLocaleString("en-US")} DB bytes`, "fine"));
+    el("p", `${data.orders.length} attachments · ${data.bytes.toLocaleString("en-US")} DB bytes`, "fine lab-technical"));
   const hash = el("code", data.fingerprint.slice(0, 16), "lab-hash");
   hash.title = data.fingerprint;
   section.append(hash);
@@ -74,6 +74,10 @@ function render(result) {
   $("attachment").hidden = !result.attachment;
   $("attachment").textContent = result.attachment ? JSON.stringify(result.attachment, null, 2) : "";
   evidence(result.event, result.rejected);
+  if (result.rejected) {
+    $("verification").textContent = result.event;
+    $("run-evidence").open = true;
+  }
 }
 function enable() {
   $("create").disabled = failed || !started || busy || paired;
@@ -91,7 +95,8 @@ async function run(action) {
       evidence(first.event);
       result = await request("fork", {target:"B"});
       paired = true;
-      $("create").textContent = "Both forks restored";
+      $("create").hidden = true;
+      $("pair-ready").hidden = false;
     } else {
       result = await request(action, {
         target, cents:Math.round(Number($("amount").value) * 100),
@@ -128,6 +133,7 @@ try {
     enable();
   };
   $("create").addEventListener("click", () => run("pair"));
+  $("replay").addEventListener("invalid", () => { $("replay-options").open = true; }, true);
   $("replay").addEventListener("submit", e => { e.preventDefault(); run("replay"); });
   $("inspect").addEventListener("click", () => run("inspect"));
   $("reset").addEventListener("click", () => run("reset"));

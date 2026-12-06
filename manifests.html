@@ -1,21 +1,12 @@
-<!doctype html><html lang="en" class="terminal-mode theme-alternate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml"><title>Unboxed manifest examples</title><link rel="stylesheet" href="./theme.css">
-<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./palette.css?v=system"><script src="./palette.js?v=system"></script><link rel="stylesheet" href="./terminal.css?v=crt-art"></head><body><a class="skip" href="#main">Skip to content</a><header class="console-mast"><div class="wrap console-mast-inner">
+<!doctype html><html lang="en" class="terminal-mode"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml"><title>Unboxed manifest examples</title><link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./site.css"><link rel="stylesheet" href="./crt.css"><link rel="stylesheet" href="./terminal.css?v=streamlined"></head><body><a class="skip" href="#main">Skip to content</a><header class="console-mast"><div class="wrap console-mast-inner">
   <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
-</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">04 / GUIDES</span></div>
-  <details class="theme-menu" hidden>
-      <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
-      <div class="theme-panel" aria-label="Choose a color preset">
-        <div class="theme-heading"><div><h2>Terminal presets</h2><p>Current: <strong class="theme-now">CRT Green</strong></p></div><button type="button" class="theme-done">Done</button></div>
-        <div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
-      </div>
-    </details>
+</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">03 / GUIDES</span></div>
   <nav class="console-links" aria-label="Product navigation">
-    <a href="./index.html#workflow">Workflow</a> <a href="./dashboard.html">Workspace</a> <a href="./run-lab.html">Run lab</a> <a href="./manifests.html" aria-current="page">Guides</a>
+    <a href="./index.html#workflow">Workflow</a> <a href="./wasm-lab.html">Live demo</a> <a href="./manifests.html" aria-current="page">Guides</a>
   </nav>
-</div></header>
-  <nav class="guide-links" aria-label="Guides"><a href="./manifests.html" aria-current="page">YAML examples</a> <a href="./incident.html">Incident replay</a> <a href="./demo.html">Run control</a></nav>
-<main class="wrap doc" id="main"><div class="doc-intro"><p class="kicker">CONFIGURATION AS CODE</p><h1>One catalog, not seven files.</h1><p class="lede">Ops configures the fixture, runner and limits once. Developers select a revision in the dashboard and don’t edit YAML. This is an example of the compact format; the image ID is a placeholder.</p></div>
+</div></header><main class="wrap doc" id="main"><div class="doc-intro"><p class="kicker">CONFIGURATION AS CODE</p><h1>One catalog, not seven files.</h1><p class="lede">Ops configures the fixture, runner and limits once. Developers select a revision in the dashboard and don’t edit YAML. This is an example of the compact format; the image ID is a placeholder.</p></div>
 <section class="card example"><h2>catalog.yaml</h2><pre tabindex="0">version: 1
 
 runDefaults:
@@ -50,10 +41,19 @@ policies:
     effect: allow
     match: {groups: [developers, operators], classifications: [synthetic]}</pre>
 <p>Networking defaults to off. The source fixture is read-only; each run gets a writable clone. Routine synthetic runs need no manual approval. Keep separate approval policies for workflows that need them.</p></section>
-<p><a class="button primary" href="./dashboard.html#postgres">Try a Postgres run <span aria-hidden="true">→</span></a></p></main><footer class="product-footer"><div class="wrap console-footer">
+<section aria-labelledby="archive-title">
+<h2 id="archive-title">Earlier prototypes</h2>
+<p>These are simulations, not the live WebAssembly demo.</p>
+<ul>
+<li><a href="./checkpoint-preview.html">Checkpoint workspace preview</a></li>
+<li><a href="./run-lab.html">Run lab and approvals</a> · <a href="./run-lab.html#postgres">PostgreSQL branch</a> · <a href="./run-lab.html#rehearsal">Release rehearsal</a></li>
+<li><a href="./incident.html">Incident replay</a></li>
+<li><a href="./run-control.html">Run control</a></li>
+</ul>
+</section></main><footer class="product-footer"><div class="wrap console-footer">
   <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
  <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
 </svg></span>unboxed<span class="brand-dot">.</span></a>
   <span>Browser simulation · sample data only</span>
-  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
+  <a class="footer-end" href="./wasm-lab.html">Open live demo <span aria-hidden="true">→</span></a>
 </div></footer></body></html>

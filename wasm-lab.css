@@ -48,3 +48,38 @@
   @keyframes lab-verify { 0% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes lab-count { 0% { opacity: .62; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
 }
+
+/* One working area: first run stays visible; inspection and options fold away. */
+.live-lab .workspace { max-width: 1032px; padding-block: 25px 48px; }
+.lab-intro { margin-bottom: 20px; }
+.lab-intro h1 { font-size: clamp(2rem,4.7vw,3.8rem); margin-block: 6px 8px; }
+.lab-engine { margin-top: 9px; }
+.lab-verification { margin: 14px 0 0; padding: 9px 12px; border-left: 2px solid var(--accent-edge); background: var(--well); }
+.lab-target { display: flex; align-items: center; gap: 8px; }
+.live-lab .lab-target label { margin: 0; white-space: nowrap; }
+.lab-target select { min-width: 100px; }
+.lab-disclosure { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 4px; }
+.lab-disclosure summary { min-height: 44px; align-content: center; cursor: pointer; font-family: var(--mono); }
+.lab-disclosure summary:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 3px; }
+.lab-disclosure > .fine { margin: 4px 0 12px; }
+@media (max-width: 560px) {
+  .live-lab .workspace { padding-block-start: 18px; }
+  .lab-cards { gap: 5px; }
+  .lab-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; padding: 8px; }
+  .lab-card h3 { margin: 0; font-size: .92rem; }
+  .lab-card .lab-total, .lab-card p.fine, .lab-hash { margin: 0; }
+  .lab-card .tag { grid-column: 2; grid-row: 1; font-size: .63rem; }
+  .lab-card p.fine:has(+ .lab-hash) { grid-row: 3; }
+  .lab-hash { grid-column: 2; grid-row: 2; font-size: .67rem; }
+  .lab-card .lab-total { font-size: .83rem; }
+  .lab-card p.fine { font-size: .71rem; }
+  .lab-inputs { grid-template-columns: 1fr; gap: 0; }
+  .lab-actions > .button { min-height: 44px; }
+}
+.live-lab .lab-states :is(#create,#pair-ready)[hidden] { display: none; }
+.lab-states:not(:has(#run-evidence[open])) :is(.lab-technical,.lab-hash) { display: none; }
+@media (max-width:560px) {
+  .live-lab .lab-states:has(#pair-ready:not([hidden])) .panel-top {
+    grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+  }
+}

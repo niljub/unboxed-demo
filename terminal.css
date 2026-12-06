@@ -71,7 +71,7 @@
 .terminal-mode .console-page .badge:is(.failed,.denied,.cleanup-failed),.terminal-mode .playground .badge[data-status=cancelled]{background:var(--write-bg);color:var(--write)}
 .terminal-mode :is(.console-page,.playground) .badge:is(.running,.approved,.queued,.pending-approval,.require-approval,[data-status=running]){background:var(--console-fill);color:var(--text);border:1px solid var(--edge)}
 .terminal-mode .header-inner nav{align-items:center}
-.terminal-mode .header-inner nav :is(.theme-trigger,.button.small){min-height:44px}
+.terminal-mode .header-inner nav .button.small{min-height:44px}
 
 /* Product shell and common console components. */
 :root.terminal-mode{
@@ -94,19 +94,11 @@
 .terminal-mode :is(.console-mast,.product-footer){box-sizing:border-box;font:400 16px/1.35 var(--mono);color:var(--text);background:var(--bg)}
 .terminal-mode :is(.console-mast,.product-footer,.guide-links) *{box-sizing:border-box}
 .console-mast{border-block-end:1px solid var(--ui-border)}
-.console-mast-inner{position:relative;display:grid;min-height:72px;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+.console-mast-inner{position:relative;display:grid;min-height:72px;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .console-brand{display:flex;align-items:center;gap:14px;min-width:0}
 .console-brand .brand,.console-footer .brand{display:inline-flex;align-items:center;gap:7px;line-height:1;text-decoration:none;color:var(--text);white-space:nowrap;font-size:23px}
 .console-brand .brand-dot,.console-footer .brand-dot{color:var(--accent-fg);margin-left:-7px}
 .console-section{font:400 .69rem/1.35 var(--mono);color:var(--muted);border-inline-start:1px solid var(--ui-border);padding-inline-start:12px;white-space:nowrap}
-.console-mast .theme-menu{margin:0;font:400 .8rem/1.3 var(--mono);color:var(--text)}
-.console-mast .theme-trigger{box-sizing:border-box;min-height:44px;font:600 13px/1.15 var(--mono);padding:5px 10px}
-.console-mast .theme-panel{box-sizing:border-box;z-index:25;top:calc(100% + 1px)}
-.console-mast .theme-heading :is(h2,p),.console-mast .theme-list h3{margin-block:0}
-.console-mast .theme-list h3{margin:10px 0 6px}
-.console-mast .theme-panel section{margin:0}
-.console-mast .theme-panel .theme-option{white-space:normal;width:100%;margin:0;min-height:48px}
-.console-mast .theme-panel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .console-links,.guide-links{display:flex;align-items:stretch;gap:4px}
 .console-links a,.guide-links a{display:flex;justify-content:center;align-items:center;padding:8px 11px;min-height:44px;font:400 13px/1.25 var(--mono);color:var(--muted);text-decoration:none;white-space:nowrap}
 .console-links a:hover,.guide-links a:hover{color:var(--text);background:var(--ui-surface)}
@@ -158,7 +150,7 @@
 .terminal-mode .bento-workspace .work-grid{margin-block:0;align-items:stretch}
 .terminal-mode .bento-workspace #comparison>div[data-outcome=changed]{box-shadow:inset 3px 0 var(--write-edge)}
 .terminal-mode .bento-workspace .evidence-panel #comparison>div{min-width:0}
-.terminal-mode :is(.doc,.playground) :is(.secondary,button:not(.primary,#submit,.theme-option)){min-height:44px}
+.terminal-mode :is(.doc,.playground) :is(.secondary,button:not(.primary,#submit)){min-height:44px}
 .terminal-mode .doc .example{display:block}
 .terminal-mode .doc .example pre{width:100%}
 .terminal-mode .playground .notice{border-color:var(--ui-border);color:var(--muted)}
@@ -171,7 +163,7 @@
 }
 @media(max-width:600px){
  .console-mast-inner{grid-template-columns:1fr auto;min-height:0;padding-block-start:8px;row-gap:5px}
- .console-links{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ui-border);gap:0}
+ .console-links{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ui-border);gap:0}
  .console-links a,.guide-links a{padding-inline:3px;font-size:12px}
  .guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
  .terminal-mode .workspace-title{flex-direction:row;align-items:flex-start;flex-wrap:wrap;gap:14px}
@@ -187,11 +179,9 @@
 .terminal-mode .console-page .badge{background:var(--ui-surface);color:var(--muted)}
 .terminal-mode .console-page .badge:is(.succeeded,.online,.allowed,.cleaned){background:var(--accent);color:var(--accent-ink)}
 .terminal-mode .console-page .badge:is(.failed,.denied,.cleanup-failed){background:var(--write-bg);color:var(--write)}
-@media(max-width:360px){
- .console-mast .theme-trigger-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
-}
 
-/* CRT artwork. All in-page marks and diagram colors come from the active preset. */
+
+/* CRT artwork. All in-page marks and diagram colors use the fixed CRT palette. */
 .cube-mark{
  display:inline-grid;place-items:center;inline-size:31px;block-size:31px;flex:none;
  border:1px solid currentColor;color:var(--accent-fg);background:var(--well);

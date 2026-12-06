@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" class="terminal-mode">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Try Unboxed application checkpoints, isolated forks, and defined runs in a browser simulation.">
+<title>Unboxed · Archived checkpoint preview</title>
+<link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml">
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./checkpoint.css">
+<script src="./checkpoint.js" defer></script>
+<link rel="stylesheet" href="./crt.css">
+
+<link rel="stylesheet" href="./terminal.css?v=streamlined"></head>
+<body class="field-workspace bento-workspace">
+<a class="skip" href="#main">Skip to content</a>
+<header class="console-mast"><div class="wrap console-mast-inner">
+  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">ARCHIVE</span></div>
+  <nav class="console-links" aria-label="Product navigation">
+    <a href="./index.html#workflow">Workflow</a> <a href="./wasm-lab.html">Live demo</a> <a href="./manifests.html" data-section="current">Guides</a>
+  </nav>
+</div></header>
+<main class="wrap workspace" id="main">
+
+<div class="workspace-title"><div><p class="label"><span class="pulse"></span> ARCHIVE / SIMULATION</p><h1>Checkpoint workspace</h1><p class="intro">Start from one checkpoint. Run a job in one fork and verify that the other stays untouched.</p></div><button type="button" class="button small outline" id="reset-demo">Reset demo</button></div>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<noscript><p>This simulation needs JavaScript. No server is involved.</p></noscript>
+<div class="capture-bento">
+<section class="cp-panel cp-source" aria-labelledby="checkpoint-title">
+<div class="panel-top"><div><p class="label">01 / CAPTURE</p><h2 id="checkpoint-title">Choose a checkpoint</h2></div><span class="tag info">READ-ONLY</span></div>
+<div class="control-grid"><div><label for="checkpoint">Sample capture</label><select id="checkpoint"></select></div><button class="button primary" id="fork" type="button" disabled>Create fork <span aria-hidden="true">+</span></button></div>
+<div id="checkpoint-details" class="component-grid"></div>
+<div class="capture-tools"><button class="button small outline" type="button" id="capture">Capture sample state</button><span class="fine">Simulate publishing a refreshed baseline.</span></div>
+</section>
+<section class="cp-panel bento-progress" aria-labelledby="progress-title"><p class="label">THIS EXPERIMENT</p><h2 id="progress-title">Run progress</h2>
+<ol class="workflow-strip" aria-label="Experiment progress">
+<li id="route-capture" data-state="ready"><b>01</b> <span>Checkpoint ready</span></li>
+<li id="route-fork"><b>02</b> <span>Make two forks</span></li>
+<li id="route-run"><b>03</b> <span>Replay a job</span></li>
+<li id="route-verify"><b>04</b> <span>Check isolation</span></li>
+</ol></section>
+</div>
+<div class="work-grid">
+<section class="cp-panel" aria-labelledby="forks-title"><div class="panel-top"><div><p class="label">02 / FORK</p><h2 id="forks-title">Writable forks</h2></div><span class="tag" id="fork-count">0 / 2</span></div><p class="fine">Use two forks from the same checkpoint to compare results.</p><div id="forks"></div></section>
+<section class="cp-panel" aria-labelledby="jobs-title"><div class="panel-top"><div><p class="label">03 / RUN</p><h2 id="jobs-title">Run a job</h2></div><span class="tag">ORDERS API</span></div>
+<form id="run-form"><label for="target">Target fork</label><select id="target" disabled></select><label for="job">Job</label><select id="job"><option value="batch">Replay sample batch</option><option value="inspect">Check environment state</option></select><p class="fine" id="job-note"></p><button class="button primary" id="run" disabled>Run on fork <span aria-hidden="true">→</span></button></form>
+<div id="job-result" class="job-result" hidden></div></section>
+<section class="cp-panel evidence-panel" aria-labelledby="evidence-title"><div class="panel-top"><div><p class="label">04 / VERIFY</p><h2 id="evidence-title">Verify isolation</h2></div><span class="tag" id="proof-label">WAITING</span></div><p class="fine" id="proof-note"></p><div id="comparison" class="component-grid"></div><details><summary>Activity log</summary><ol id="events"></ol></details></section>
+</div>
+</main>
+<footer class="product-footer"><div class="wrap console-footer">
+  <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+ <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg></span>unboxed<span class="brand-dot">.</span></a>
+  <span>Browser simulation · sample data only</span>
+  <a class="footer-end" href="./wasm-lab.html">Open live demo <span aria-hidden="true">→</span></a>
+</div></footer>
+</body></html>

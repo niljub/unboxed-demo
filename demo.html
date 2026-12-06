@@ -1,49 +1,5 @@
 <!doctype html>
-<html lang="en" class="terminal-mode theme-alternate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" href="./mark.svg?v=crt-art" type="image/svg+xml"><title>Unboxed — Interactive playground</title><link rel="stylesheet" href="./theme.css">
-<link rel="stylesheet" href="./demo.css"><script defer src="./demo.js"></script><link rel="stylesheet" href="./palette.css?v=system"><script src="./palette.js?v=system"></script><link rel="stylesheet" href="./terminal.css?v=crt-art"></head>
-<body class="playground"><a class="skip" href="#main">Skip to content</a>
-<header class="console-mast"><div class="wrap console-mast-inner">
-  <div class="console-brand"><a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
- <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
-</svg></span>unboxed<span class="brand-dot">.</span></a><span class="console-section" aria-hidden="true">04 / GUIDES</span></div>
-  <details class="theme-menu" hidden>
-      <summary class="theme-trigger" aria-label="Theme picker"><span class="theme-dot" aria-hidden="true"></span><span class="theme-trigger-label">Theme</span></summary>
-      <div class="theme-panel" aria-label="Choose a color preset">
-        <div class="theme-heading"><div><h2>Terminal presets</h2><p>Current: <strong class="theme-now">CRT Green</strong></p></div><button type="button" class="theme-done">Done</button></div>
-        <div class="theme-list"></div><span class="sr theme-announcer" role="status"></span>
-      </div>
-    </details>
-  <nav class="console-links" aria-label="Product navigation">
-    <a href="./index.html#workflow">Workflow</a> <a href="./dashboard.html">Workspace</a> <a href="./run-lab.html">Run lab</a> <a href="./manifests.html" data-section="current">Guides</a>
-  </nav>
-</div></header>
-  <nav class="guide-links" aria-label="Guides"><a href="./manifests.html">YAML examples</a> <a href="./incident.html">Incident replay</a> <a href="./demo.html" aria-current="page">Run control</a></nav>
-<main class="shell" id="main">
-<div class="intro"><div><p class="eyebrow"><span class="dot"></span> INTERACTIVE PLAYGROUND</p><h1>Run control.</h1><p class="lede">Launch an approved job, follow its output, and see what each role can access.</p></div><button id="reset" type="button" class="secondary">Reset demo</button></div>
-<p class="notice"><strong>Simulation only.</strong> Everything here runs in your browser with fictional data. No containers, Git checkout, credentials, or network requests are involved.</p>
-<div class="role-strip"><div><label for="role">Preview role</label><select id="role"><option value="developer" selected>Developer</option><option value="operator">Operator</option><option value="viewer">Viewer</option></select></div><p id="role-note"></p></div>
-<p id="feedback" aria-live="polite" class="feedback"></p>
-<section class="panel launch" id="launch" aria-labelledby="launch-title">
-  <div><p class="eyebrow">01 / REQUEST</p><h2 id="launch-title">Launch a run</h2></div>
-  <form id="request">
-    <div><label for="template">Approved template</label><select id="template"><option value="regression">Service regression</option><option value="validation">Data validation</option></select></div>
-    <div id="branch-field"><label for="branch">Branch <span>(optional)</span></label><input id="branch" type="text" placeholder="main" maxlength="128" spellcheck="false" autocomplete="off"></div>
-    <button class="primary" type="submit">Launch demo run <span aria-hidden="true">↗</span></button>
-  </form>
-  <p class="template-note" id="template-note"></p>
-</section>
-<div class="grid">
-  <section class="panel" aria-labelledby="history-title"><div class="panel-head"><div><p class="eyebrow">02 / HISTORY</p><h2 id="history-title">Recent runs</h2></div><span class="count" id="run-count"></span></div><ul id="runs" aria-label="Recent runs"></ul></section>
-  <section class="panel" aria-labelledby="detail-title"><div class="panel-head"><div><p class="eyebrow">03 / INSPECT</p><h2 id="detail-title">Run detail</h2></div><span class="badge" id="state" hidden></span></div><p id="empty" class="muted">Select a run to inspect its status.</p>
-    <div id="detail" hidden><dl id="metadata"></dl><button id="cancel" class="danger" type="button" hidden>Cancel run</button><div id="logs-pane"><div class="log-head"><h3>Execution log</h3><span id="stream">Synthetic logs</span></div><pre id="logs" tabindex="0" aria-label="Synthetic execution log"></pre></div><p id="logs-locked" class="muted" hidden>Execution logs require Operator or Developer access.</p></div>
-  </section>
-</div>
-<section class="panel audit" id="audit" hidden aria-labelledby="audit-title"><div class="panel-head"><div><p class="eyebrow">04 / OPERATOR ONLY</p><h2 id="audit-title">Audit trail</h2></div></div><div class="table-wrap"><table><thead><tr><th>Actor</th><th>Event</th><th>Run</th></tr></thead><tbody id="audit-events"></tbody></table></div></section>
-</main><footer class="product-footer"><div class="wrap console-footer">
-  <a class="brand" href="./" aria-label="Unboxed home"><span class="cube-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
- <path d="M18 7.5 28 13.2 18 19 8 13.2 18 7.5Zm-10 5.7v10.1L18 29l10-5.7V13.2M18 19v10" fill="none" stroke="currentColor" stroke-width="2"/>
-</svg></span>unboxed<span class="brand-dot">.</span></a>
-  <span>Browser simulation · sample data only</span>
-  <a class="footer-end" href="./dashboard.html">Open workspace <span aria-hidden="true">→</span></a>
-</div></footer>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unboxed · Live demo</title><link rel="canonical" href="./wasm-lab.html">
+<script>location.replace("./wasm-lab.html");</script><noscript><meta http-equiv="refresh" content="0;url=./wasm-lab.html"></noscript>
+</head><body><p>Open the <a href="./wasm-lab.html">Unboxed live demo</a>.</p></body></html>

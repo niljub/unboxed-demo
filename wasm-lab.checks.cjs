@@ -17,6 +17,8 @@ test("local WebAssembly loads, real replay changes only the selected fork and re
   expect(initial).toMatch(/^[a-f0-9]{64}$/);
   expect(await fingerprint(page,"Fork A")).toBe(initial);
   expect(await fingerprint(page,"Fork B")).toBe(initial);
+  await expect(page.locator("#amount")).toBeHidden();
+  await page.getByText("Replay options",{exact:true}).click();
   await page.locator("#amount").fill("18.42");
   await page.locator("#note").fill("audit fixture");
   await page.getByRole("button",{name:"Replay order"}).click();
@@ -28,6 +30,7 @@ test("local WebAssembly loads, real replay changes only the selected fork and re
   expect(await fingerprint(page,"Fork A")).not.toBe(initial);
   expect(await fingerprint(page,"Fork B")).toBe(initial);
   expect(await fingerprint(page,"Checkpoint")).toBe(initial);
+  await page.getByText("Execution details",{exact:true}).click();
   await page.getByRole("button",{name:"Read latest order"}).click();
   await expect(page.locator("#attachment")).toContainText('"note": "audit fixture"');
   await page.getByRole("button",{name:"Reset selected fork"}).click();
@@ -41,6 +44,7 @@ test("rejects a wrong attachment without changing bytes or leaking a write to ei
   await go(page);
   const initial = await fingerprint(page,"Checkpoint");
   await page.locator("#target").selectOption("B");
+  await page.getByText("Replay options",{exact:true}).click();
   await page.locator("#mismatch").check();
   await page.getByRole("button",{name:"Replay order"}).click();
   await expect(page.locator("#evidence")).toContainText("Attachment hash mismatch. Transaction rolled back.");

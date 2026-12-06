@@ -1,4 +1,4 @@
-/* Landing-only additions; reuse the product shell, fonts and active palette. */
+/* Landing-only additions; reuse the product shell, fonts and fixed CRT palette. */
 .wasm-landing .hero-aside .fine{line-height:1.55}
 .wasm-landing .proof-section{border-block-start:1px solid var(--ui-border)}
 .wasm-landing .proof-layout{
